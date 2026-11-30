@@ -57,8 +57,7 @@ const shouldRateLimit = (pathname: string): boolean => {
   return pathname.startsWith("/api/");
 };
 
-const setSecurityHeaders = (response: NextResponse): void => {
-  const cspHeader = `
+const contentSecurityPolicy = `
     default-src 'self';
     script-src 'self' 'unsafe-inline' 'unsafe-eval' va.vercel-scripts.com;
     style-src 'self' 'unsafe-inline';
@@ -71,28 +70,29 @@ const setSecurityHeaders = (response: NextResponse): void => {
     frame-ancestors 'none';
     block-all-mixed-content;
     upgrade-insecure-requests;
-`;
+`
+  .replace(/\s{2,}/g, " ")
+  .trim();
 
-  const contentSecurityPolicyHeaderValue = cspHeader
-    .replace(/\s{2,}/g, " ")
-    .trim();
-
+const setSecurityHeaders = (response: NextResponse): void => {
   for (const { key, value } of securityHeaders) {
     response.headers.set(key, value);
   }
 
-  response.headers.set(
-    "Content-Security-Policy",
-    contentSecurityPolicyHeaderValue,
-  );
+  response.headers.set("Content-Security-Policy", contentSecurityPolicy);
+};
+
+// Static assets and the PostHog reverse proxy need none of the work below.
+export const config = {
+  matcher: [
+    "/((?!_next/static|_next/image|ph/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|woff2?)$).*)",
+  ],
 };
 
 export async function proxy(
   request: NextRequest,
   event: Pick<NextFetchEvent, "waitUntil">,
 ): Promise<NextResponse> {
-  const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
-
   if (shouldRateLimit(request.nextUrl.pathname)) {
     const identifier = getClientIp(request.headers);
     const { success, pending } = await ratelimit.limit(identifier);
@@ -111,7 +111,6 @@ export async function proxy(
   }
 
   const requestHeaders = new Headers(request.headers);
-  requestHeaders.set("x-nonce", nonce);
 
   const pathname = request.nextUrl.pathname;
   const negotiatedPage = pathname === "/";

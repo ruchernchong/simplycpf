@@ -105,7 +105,7 @@ Hosted by Docs7 at `https://docs.simplycpf.com`, built from `docs/` on `main`:
 - **Configuration**: `docs/docs.json` (Mintlify-compatible Docs7 format) defines navigation, branding and the OpenAPI source
 - **Content**: MDX files in `docs/` organised by category (api, examples, changelog); endpoint pages use `openapi: "METHOD /path"` frontmatter against `docs/openapi.json`
 - **Agent endpoints**: Docs7 serves `llms.txt`, `llms-full.txt`, `.md` pages, search and the sitemap for the docs site
-- **Proxy**: `src/proxy.ts` handles rate limiting, CSP, and LLM markdown negotiation for the homepage (`/` → `/index.md`)
+- **Proxy**: `src/proxy.ts` handles rate limiting, CSP, and LLM markdown negotiation for the homepage (`/` → `/index.md`); its `matcher` skips `/_next/static`, `/_next/image`, static asset files and the `/ph/*` PostHog rewrite
 
 ### Next.js Configuration
 Key `next.config.ts` settings:
