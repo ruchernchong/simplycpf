@@ -17,30 +17,6 @@ const nextConfig: NextConfig = {
     typedEnv: true,
     turbopackRustReactCompiler: true,
   },
-  async redirects() {
-    return [
-      {
-        source: "/developer",
-        destination: "https://docs.simplycpf.com",
-        permanent: true,
-      },
-      {
-        source: "/developer/:path*",
-        destination: "https://docs.simplycpf.com/:path*",
-        permanent: true,
-      },
-      {
-        source: "/docs",
-        destination: "https://docs.simplycpf.com",
-        permanent: true,
-      },
-      {
-        source: "/docs/:path*",
-        destination: "https://docs.simplycpf.com/:path*",
-        permanent: true,
-      },
-    ];
-  },
   async rewrites() {
     return {
       afterFiles: [

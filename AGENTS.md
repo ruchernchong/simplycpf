@@ -101,7 +101,7 @@ The application uses Next.js route groups for organisation:
 - `(main)` - Main application routes (home, calculator, cpf-at-55, accrued-interest, what-if, cpf-life, cpf-cheat-sheet, cpf-check, projection, retirement-readiness, about, privacy, interest-rates, investments, faq)
 
 ### Developer Portal
-Hosted by Docs7 at `https://docs.simplycpf.com`, built from `docs/` on `main` (`/docs/*` and `/developer/*` permanently redirect there):
+Hosted by Docs7 at `https://docs.simplycpf.com`, built from `docs/` on `main`:
 - **Configuration**: `docs/docs.json` (Mintlify-compatible Docs7 format) defines navigation, branding and the OpenAPI source
 - **Content**: MDX files in `docs/` organised by category (api, examples, changelog); endpoint pages use `openapi: "METHOD /path"` frontmatter against `docs/openapi.json`
 - **Agent endpoints**: Docs7 serves `llms.txt`, `llms-full.txt`, `.md` pages, search and the sitemap for the docs site
