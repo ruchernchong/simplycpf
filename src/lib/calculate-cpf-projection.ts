@@ -48,33 +48,36 @@ function getAgeGroupsForCitizenship(citizenship: CitizenshipStatus) {
   }
 }
 
-function calculateExtraInterest(balances: AccountBalances, age: number) {
-  const oaPortion = Math.min(balances.oa, CPF_OA_EXTRA_INTEREST_CAP);
-  const remainingCap = CPF_EXTRA_INTEREST_CAP - oaPortion;
-  const smraPortion = Math.min(
-    balances.sa + balances.ma + balances.ra,
-    remainingCap,
-  );
+// CPF counts balances for extra interest in this order: RA, OA (capped at
+// $20,000), SA, then MA. Extra interest on OA goes to SA below 55 and to RA
+// from 55; extra interest on SA, MA and RA stays in the account that earned it.
+// https://www.cpf.gov.sg/service/article/how-much-extra-interest-can-i-earn-on-my-cpf-savings
+export function calculateExtraInterest(
+  balances: AccountBalances,
+  age: number,
+): AccountBalances {
+  const eligible: [keyof AccountBalances, number][] = [
+    ["ra", balances.ra],
+    ["oa", Math.min(balances.oa, CPF_OA_EXTRA_INTEREST_CAP)],
+    ["sa", balances.sa],
+    ["ma", balances.ma],
+  ];
+  const tierCaps =
+    age >= 55
+      ? [CPF_EXTRA_INTEREST_CAP, CPF_ADDITIONAL_SENIOR_INTEREST_CAP]
+      : [CPF_EXTRA_INTEREST_CAP];
+  const extra: AccountBalances = { oa: 0, sa: 0, ma: 0, ra: 0 };
 
-  const oaExtra = oaPortion * CPF_EXTRA_INTEREST_RATE;
-  const smraExtra = smraPortion * CPF_EXTRA_INTEREST_RATE;
-
-  if (age >= 55) {
-    const seniorOaPortion = Math.min(balances.oa, CPF_OA_EXTRA_INTEREST_CAP);
-    const seniorRemainingCap = Math.max(
-      0,
-      CPF_ADDITIONAL_SENIOR_INTEREST_CAP - seniorOaPortion,
-    );
-    const seniorSmraPortion = Math.min(
-      balances.sa + balances.ma + balances.ra,
-      seniorRemainingCap,
-    );
-    const seniorExtra =
-      (seniorOaPortion + seniorSmraPortion) * CPF_EXTRA_INTEREST_RATE;
-    return { oaExtra: 0, smraExtra: oaExtra + smraExtra + seniorExtra };
+  for (const tierCap of tierCaps) {
+    let remaining = tierCap;
+    for (const [account, balance] of eligible) {
+      const portion = Math.min(Math.max(0, balance), remaining);
+      extra[account] += portion * CPF_EXTRA_INTEREST_RATE;
+      remaining -= portion;
+    }
   }
 
-  return { oaExtra, smraExtra };
+  return extra;
 }
 
 function applyBhsCap(
@@ -260,6 +263,8 @@ export function calculateCpfProjection(
   let totalContributed = 0;
   let totalInterestEarned = 0;
   let saClosed = false;
+  // FRS of the year the member turns 55; caps RA contributions after 55
+  let age55Frs = 0;
 
   for (let i = 0; i <= projectionYears; i++) {
     const projectedAge = currentAge + i;
@@ -299,15 +304,20 @@ export function calculateCpfProjection(
       Math.round(
         monthlyTotal * (ageGroup.distributionRate.MA ?? 0) * 12 * 100,
       ) / 100;
-    const yearlyRaDist =
-      Math.round(
-        monthlyTotal * (ageGroup.distributionRate.RA ?? 0) * 12 * 100,
-      ) / 100;
 
-    balances.oa += yearlyOaDist;
-    if (!saClosed) balances.sa += yearlySaDist;
+    // From 55 the SA share goes to the RA up to the FRS, then to the OA.
+    // https://www.cpf.gov.sg/service/article/what-are-the-cpf-allocation-rates
+    const creditedRaDist = saClosed
+      ? Math.min(yearlySaDist, Math.max(0, age55Frs - balances.ra))
+      : 0;
+    const creditedSaDist = saClosed ? 0 : yearlySaDist;
+    const creditedOaDist =
+      yearlyOaDist + (saClosed ? yearlySaDist - creditedRaDist : 0);
+
+    balances.oa += creditedOaDist;
+    balances.sa += creditedSaDist;
     balances.ma += yearlyMaDist;
-    if (saClosed) balances.ra += yearlyRaDist;
+    balances.ra += creditedRaDist;
 
     balances = applyBhsCap(balances, projectedYear, frs, saClosed);
 
@@ -337,7 +347,10 @@ export function calculateCpfProjection(
     balances = transferResult;
 
     if (!saClosed && projectedAge >= 55) {
-      balances = performSaToRaConversion(balances, frs);
+      age55Frs = getRetirementSumsForYear(
+        projectedYear - (projectedAge - 55),
+      ).frs;
+      balances = performSaToRaConversion(balances, age55Frs);
       saClosed = true;
     }
 
@@ -349,17 +362,19 @@ export function calculateCpfProjection(
     const raInterest = balances.ra * (CPF_INTEREST_FLOOR_RATES.SMRA / 100);
 
     balances.oa += oaInterest;
-    if (!saClosed) balances.sa += saInterest + extraInterest.oaExtra;
-    balances.ma += maInterest;
-    balances.ra += raInterest + extraInterest.smraExtra;
+    balances.ma += maInterest + extraInterest.ma;
+    balances.ra += raInterest + extraInterest.ra;
 
     if (saClosed) {
-      balances.ra += extraInterest.oaExtra;
+      balances.ra += extraInterest.oa + extraInterest.sa;
+    } else {
+      balances.sa += saInterest + extraInterest.oa + extraInterest.sa;
     }
 
     balances = applyBhsCap(balances, projectedYear, frs, saClosed);
 
-    const totalExtraInterest = extraInterest.oaExtra + extraInterest.smraExtra;
+    const totalExtraInterest =
+      extraInterest.oa + extraInterest.sa + extraInterest.ma + extraInterest.ra;
     const yearInterest =
       oaInterest + saInterest + maInterest + raInterest + totalExtraInterest;
     totalInterestEarned += yearInterest;
@@ -375,10 +390,10 @@ export function calculateCpfProjection(
         total: yearlyTotal,
       },
       distribution: {
-        oa: yearlyOaDist,
-        sa: yearlySaDist,
+        oa: Math.round(creditedOaDist * 100) / 100,
+        sa: creditedSaDist,
         ma: yearlyMaDist,
-        ra: yearlyRaDist,
+        ra: Math.round(creditedRaDist * 100) / 100,
       },
       interestEarned: {
         oa: Math.round(oaInterest * 100) / 100,

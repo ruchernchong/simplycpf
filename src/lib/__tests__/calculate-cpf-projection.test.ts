@@ -1,5 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import { calculateCpfProjection } from "../calculate-cpf-projection";
+import {
+  calculateCpfProjection,
+  calculateExtraInterest,
+} from "../calculate-cpf-projection";
 
 vi.mock("@/constants", () => {
   const CPF_INCOME_CEILING: Record<string, number> = {
@@ -285,6 +288,70 @@ describe("calculateCpfProjection", () => {
     const age56Balance = result.yearlyBalances.filter((b) => b.age === 56)[0];
     expect(age56Balance).toBeDefined();
     expect(age56Balance.balances.ra).toBeGreaterThan(0);
+  });
+
+  it("should keep the RA empty before 55", () => {
+    const result = calculateCpfProjection({
+      monthlyIncome: 5000,
+      birthDate: "01/1996",
+      startAge: 30,
+      endAge: 54,
+      citizenship: "citizen",
+    });
+
+    for (const balance of result.yearlyBalances) {
+      expect(balance.balances.ra).toBe(0);
+    }
+  });
+
+  it("should credit OA and SA extra interest to SA and MA extra interest to MA before 55", () => {
+    const result = calculateCpfProjection({
+      monthlyIncome: 5000,
+      birthDate: "01/1996",
+      startAge: 30,
+      endAge: 30,
+      citizenship: "citizen",
+    });
+
+    const [year] = result.yearlyBalances;
+    const { oa, sa, ma } = year.distribution;
+
+    expect(year.interestEarned.extraInterest).toBeCloseTo(
+      (oa + sa + ma) * 0.01,
+      2,
+    );
+    expect(year.balances.sa).toBeCloseTo(sa * 1.04 + (oa + sa) * 0.01, 2);
+    expect(year.balances.ma).toBeCloseTo(ma * 1.05, 2);
+    expect(year.balances.ra).toBe(0);
+  });
+
+  it("should allocate the RA share after 55 to the RA until the FRS, then to the OA", () => {
+    const belowFrs = calculateCpfProjection({
+      monthlyIncome: 3000,
+      birthDate: "01/1971",
+      startAge: 55,
+      endAge: 56,
+      citizenship: "citizen",
+    });
+    const age56BelowFrs = belowFrs.yearlyBalances.find((b) => b.age === 56);
+    expect(age56BelowFrs?.distribution.ra).toBeGreaterThan(0);
+    expect(age56BelowFrs?.distribution.sa).toBe(0);
+
+    const atFrs = calculateCpfProjection({
+      monthlyIncome: 6000,
+      birthDate: "01/1996",
+      startAge: 30,
+      endAge: 56,
+      citizenship: "citizen",
+    });
+    const age56AtFrs = atFrs.yearlyBalances.find((b) => b.age === 56);
+    const contributed = age56AtFrs?.contributions.total ?? 0;
+    // Mocked "Above 55 to 60" rates: OA 0.4577, SA (RA share) 0.1463
+    expect(age56AtFrs?.distribution.ra).toBe(0);
+    expect(age56AtFrs?.distribution.oa).toBeCloseTo(
+      contributed * (0.4577 + 0.1463),
+      0,
+    );
   });
 
   it("should apply BHS cap overflow from MA to SA", () => {
@@ -717,5 +784,35 @@ describe("calculateCpfProjection", () => {
     expect(result.yearlyBalances[1].balances.sa).toBeGreaterThan(
       result.yearlyBalances[0].balances.sa,
     );
+  });
+});
+
+describe("calculateExtraInterest", () => {
+  it.each([
+    {
+      name: "below 55, counts OA up to $20,000 then SA then MA up to $60,000",
+      age: 40,
+      balances: { oa: 50_000, sa: 30_000, ma: 30_000, ra: 0 },
+      expected: { oa: 200, sa: 300, ma: 100, ra: 0 },
+    },
+    {
+      name: "from 55, counts RA first and adds 1% on the first $30,000",
+      age: 60,
+      balances: { oa: 50_000, sa: 0, ma: 40_000, ra: 25_000 },
+      expected: { oa: 250, sa: 0, ma: 150, ra: 500 },
+    },
+    {
+      name: "from 55, an RA above $60,000 uses every tier",
+      age: 60,
+      balances: { oa: 50_000, sa: 0, ma: 40_000, ra: 100_000 },
+      expected: { oa: 0, sa: 0, ma: 0, ra: 900 },
+    },
+  ])("$name", ({ age, balances, expected }) => {
+    const extra = calculateExtraInterest(balances, age);
+
+    expect(extra.oa).toBeCloseTo(expected.oa, 2);
+    expect(extra.sa).toBeCloseTo(expected.sa, 2);
+    expect(extra.ma).toBeCloseTo(expected.ma, 2);
+    expect(extra.ra).toBeCloseTo(expected.ra, 2);
   });
 });
