@@ -1,6 +1,6 @@
 import { persist } from "zustand/middleware";
 import { createStore } from "zustand/vanilla";
-import { findLatestIncomeCeilingDate } from "@/lib/find-latest-income-ceiling-date";
+import { CPF_INCOME_CEILING } from "@/constants";
 import type { Settings } from "@/types";
 
 /**
@@ -53,7 +53,10 @@ export const createCpfStore = () => {
       (set) => ({
         // Initial state
         settings: initialSettings,
-        latestIncomeCeilingDate: findLatestIncomeCeilingDate(),
+        // The latest entry in CPF_INCOME_CEILING. Add a new ceiling on or after its
+        // effective date: reading the clock here would block prerendering.
+        latestIncomeCeilingDate:
+          Object.keys(CPF_INCOME_CEILING).sort().at(-1) ?? "",
 
         // Actions
         updateSettings: (partialSettings) =>

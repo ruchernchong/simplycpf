@@ -1,5 +1,6 @@
 import { buttonVariants, Card, cn, Link, Surface } from "@heroui/react";
 import { KPI } from "@heroui-pro/react/kpi";
+import { cacheLife } from "next/cache";
 import { formatPercentage } from "@/lib/format";
 import type { AgeGroup } from "@/types";
 
@@ -7,7 +8,10 @@ interface CpfAgeSpecificBlockProps {
   ageGroup: AgeGroup;
 }
 
-function CpfAgeSpecificBlock({ ageGroup }: CpfAgeSpecificBlockProps) {
+async function CpfAgeSpecificBlock({ ageGroup }: CpfAgeSpecificBlockProps) {
+  "use cache";
+  cacheLife("max");
+
   const employeeRate = ageGroup.contributionRate.employee;
   const employerRate = ageGroup.contributionRate.employer;
   const totalRate = employeeRate + employerRate;

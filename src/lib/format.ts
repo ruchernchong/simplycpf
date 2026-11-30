@@ -38,6 +38,10 @@ export const formatNumber = (
   }).format(numericValue);
 };
 
+// Fixed reference: the parsed formats are full dates, so the reference never
+// fills a field, and reading the clock here would block prerendering.
+const PARSE_REFERENCE_DATE = new Date(0);
+
 export const formatDate = (
   date: Date | string,
   dateFormat = "dd MMMM yyyy",
@@ -49,10 +53,10 @@ export const formatDate = (
   } else {
     // Try different date formats
     try {
-      dateValue = parse(date, "yyyy-MM-dd", new Date());
+      dateValue = parse(date, "yyyy-MM-dd", PARSE_REFERENCE_DATE);
     } catch (_e) {
       try {
-        dateValue = parse(date, "MM-dd-yyyy", new Date());
+        dateValue = parse(date, "MM-dd-yyyy", PARSE_REFERENCE_DATE);
       } catch (_e) {
         // Last resort, use the JS Date constructor
         dateValue = new Date(date);

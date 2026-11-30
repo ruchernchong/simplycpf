@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { cacheLife } from "next/cache";
 import { ImageResponse } from "next/og";
 import { Wordmark } from "@/components/shared/wordmark-mark";
 import { BRAND } from "@/lib/brand";
@@ -13,16 +14,25 @@ export const contentType = "image/png";
 
 const FONT_DIR = join(process.cwd(), "src/assets/fonts");
 
+async function loadFonts(): Promise<[ArrayBuffer, ArrayBuffer]> {
+  "use cache";
+  cacheLife("max");
+
+  const [regular, semibold] = await Promise.all([
+    readFile(join(FONT_DIR, "Geist-Regular.ttf")),
+    readFile(join(FONT_DIR, "Geist-SemiBold.ttf")),
+  ]);
+
+  return [new Uint8Array(regular).buffer, new Uint8Array(semibold).buffer];
+}
+
 /**
  * Brand-kit OG card on paper. The guidelines forbid gradients and photo
  * backgrounds and cap weights at 600. The disclaimer is mandatory on any card
  * carrying a figure: shortening it is permitted, dropping it is not.
  */
 export default async function Image() {
-  const [regular, semibold] = await Promise.all([
-    readFile(join(FONT_DIR, "Geist-Regular.ttf")),
-    readFile(join(FONT_DIR, "Geist-SemiBold.ttf")),
-  ]);
+  const [regular, semibold] = await loadFonts();
 
   // Fixed chart encoding: OA, SA/RA, MA.
   const accounts = [

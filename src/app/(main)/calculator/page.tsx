@@ -1,6 +1,7 @@
 import { Typography } from "@heroui/react";
 import type { Metadata } from "next";
 import { createSearchParamsCache, parseAsInteger } from "nuqs/server";
+import { Suspense } from "react";
 import type { Graph } from "schema-dts";
 import { CalculatorActions } from "@/components/calculator/calculator-actions";
 import CalculatorContent from "@/components/calculator/calculator-content";
@@ -93,7 +94,7 @@ export async function generateMetadata({
   };
 }
 
-async function CalculatorPage({
+async function CalculatorAgeContent({
   searchParams,
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
@@ -195,21 +196,31 @@ async function CalculatorPage({
   return (
     <>
       <StructuredData data={schema} />
-      <div className="flex flex-col gap-8">
-        <header className="flex flex-col gap-2">
-          <Eyebrow color="muted">This month</Eyebrow>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <Typography type="h1">
-              Where this month&apos;s money went
-            </Typography>
-            <CalculatorActions />
-          </div>
-        </header>
-        <CalculatorContent />
-        {ageGroup && <CpfAgeSpecificBlock ageGroup={ageGroup} />}
-        <IncomeCeilingDefinitionBlock />
-      </div>
+      {ageGroup && <CpfAgeSpecificBlock ageGroup={ageGroup} />}
     </>
+  );
+}
+
+function CalculatorPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  return (
+    <div className="flex flex-col gap-8">
+      <header className="flex flex-col gap-2">
+        <Eyebrow color="muted">This month</Eyebrow>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <Typography type="h1">Where this month&apos;s money went</Typography>
+          <CalculatorActions />
+        </div>
+      </header>
+      <CalculatorContent />
+      <Suspense>
+        <CalculatorAgeContent searchParams={searchParams} />
+      </Suspense>
+      <IncomeCeilingDefinitionBlock />
+    </div>
   );
 }
 

@@ -32,7 +32,10 @@ export type FormStep = 0 | 1 | 2 | 3;
  * @returns The calculated age or 0 if birthDate is empty
  */
 export const selectAge = (state: CpfState): number => {
-  return convertBirthDateToAge(state.settings.birthDate) || 0;
+  const { birthDate } = state.settings;
+  if (!birthDate) return 0;
+
+  return convertBirthDateToAge(birthDate) || 0;
 };
 
 /**
