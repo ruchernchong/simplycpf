@@ -1,3 +1,9 @@
+## [1.23.6](https://github.com/ruchernchong/simplycpf/compare/v1.23.5...v1.23.6) (2026-11-30)
+
+### Bug Fixes
+
+* dedupe @upstash/redis to 1.41.1 ([a9fbcd8](https://github.com/ruchernchong/simplycpf/commit/a9fbcd801e8e71a25c323c7bf926185cd478dfff))
+
 ## [1.23.5](https://github.com/ruchernchong/simplycpf/compare/v1.23.4...v1.23.5) (2026-11-30)
 
 ### Bug Fixes
