@@ -34,6 +34,31 @@ describe("POST /api/cpf/calculate", () => {
     expect(data.contribution.totalContribution).toBe(1850);
   });
 
+  it.each([
+    { date: "2025-06-15", employee: 1480 },
+    { date: "2026-11-30", employee: 1600 },
+  ])(
+    "should cap income at the ceiling in force on $date",
+    async ({ date, employee }) => {
+      const response = await POST(createRequest({ income: 10000, date }));
+      const data = await response.json();
+
+      expect(response.status).toBe(200);
+      expect(data.contribution.employee).toBe(employee);
+    },
+  );
+
+  it("should use the ceiling in force today when date is omitted", async () => {
+    vi.useFakeTimers({ now: new Date("2026-11-30T00:00:00Z") });
+
+    const response = await POST(createRequest({ income: 10000 }));
+    const data = await response.json();
+
+    vi.useRealTimers();
+    expect(response.status).toBe(200);
+    expect(data.contribution.employee).toBe(1600);
+  });
+
   it("should calculate CPF contribution with age parameter", async () => {
     const req = createRequest({ income: 5000, date: "2025-01-01", age: 30 });
     const response = await POST(req);
@@ -51,19 +76,22 @@ describe("POST /api/cpf/calculate", () => {
     [58, 900, 800, 1700, 600.1, 574.94, 524.96],
     [62, 625, 625, 1250, 175, 550, 525],
     [67, 375, 450, 825, 50.08, 249.97, 524.95],
-  ])("applies the 1 Jan 2026 senior rates at age %i", async (age, employee, employer, total, oa, sa, ma) => {
-    const req = createRequest({ income: 5000, date: "2026-01-01", age });
-    const response = await POST(req);
-    const data = await response.json();
+  ])(
+    "applies the 1 Jan 2026 senior rates at age %i",
+    async (age, employee, employer, total, oa, sa, ma) => {
+      const req = createRequest({ income: 5000, date: "2026-01-01", age });
+      const response = await POST(req);
+      const data = await response.json();
 
-    expect(response.status).toBe(200);
-    expect(data.contribution.employee).toBe(employee);
-    expect(data.contribution.employer).toBe(employer);
-    expect(data.contribution.totalContribution).toBe(total);
-    expect(data.distribution.OA).toBe(oa);
-    expect(data.distribution.SA).toBe(sa);
-    expect(data.distribution.MA).toBe(ma);
-  });
+      expect(response.status).toBe(200);
+      expect(data.contribution.employee).toBe(employee);
+      expect(data.contribution.employer).toBe(employer);
+      expect(data.contribution.totalContribution).toBe(total);
+      expect(data.distribution.OA).toBe(oa);
+      expect(data.distribution.SA).toBe(sa);
+      expect(data.distribution.MA).toBe(ma);
+    },
+  );
 
   it("should cap income at ceiling", async () => {
     const req = createRequest({ income: 10000, date: "2025-01-01" });

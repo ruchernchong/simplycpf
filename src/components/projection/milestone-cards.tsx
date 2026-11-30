@@ -47,10 +47,10 @@ export default function MilestoneCards({ result }: MilestoneCardsProps) {
             {milestone.available && milestone.balances ? (
               <div className="flex flex-col gap-4">
                 <div>
-                  <p className="text-muted text-xs uppercase tracking-wide">
+                  <p className="text-muted text-xs tracking-wide uppercase">
                     Total projected CPF
                   </p>
-                  <p className="font-semibold text-2xl text-foreground">
+                  <p className="text-foreground text-2xl font-semibold">
                     {formatCurrency(getTotalBalance(milestone.balances), 0)}
                   </p>
                 </div>

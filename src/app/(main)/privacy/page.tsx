@@ -68,7 +68,7 @@ export default function PrivacyPage() {
               Calculator inputs never leave your device
             </Card.Description>
           </Card.Header>
-          <Card.Content className="flex flex-col gap-4 text-muted">
+          <Card.Content className="text-muted flex flex-col gap-4">
             <p>
               Salary, age, citizenship, and other inputs you enter into the
               calculator, projection, what-if, and CPF LIFE tools are held in
@@ -90,7 +90,7 @@ export default function PrivacyPage() {
               PostHog, routed through a first-party proxy
             </Card.Description>
           </Card.Header>
-          <Card.Content className="flex flex-col gap-4 text-muted">
+          <Card.Content className="text-muted flex flex-col gap-4">
             <p>
               SimplyCPF uses PostHog to understand how the tools are used in
               aggregate. It captures anonymous events such as page views,
@@ -109,7 +109,7 @@ export default function PrivacyPage() {
           <Card.Header>
             <Card.Title>Cookies</Card.Title>
           </Card.Header>
-          <Card.Content className="flex flex-col gap-4 text-muted">
+          <Card.Content className="text-muted flex flex-col gap-4">
             <p>
               A theme preference cookie is set so that your light or dark mode
               choice persists between visits.
@@ -125,7 +125,7 @@ export default function PrivacyPage() {
           <Card.Header>
             <Card.Title>What we do not do</Card.Title>
           </Card.Header>
-          <Card.Content className="flex flex-col gap-4 text-muted">
+          <Card.Content className="text-muted flex flex-col gap-4">
             <p>We do not sell your personal data.</p>
             <p>
               We do not require sign-up to use the CPF calculators and planning

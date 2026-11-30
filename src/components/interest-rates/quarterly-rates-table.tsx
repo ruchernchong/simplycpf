@@ -11,10 +11,10 @@ export function QuarterlyRatesTable() {
   return (
     <Card>
       <Card.Header>
-        <Card.Title className="font-semibold text-base tracking-tight">
+        <Card.Title className="text-base font-semibold tracking-tight">
           Declared quarterly rates
         </Card.Title>
-        <Card.Description className="text-[12.5px] text-muted">
+        <Card.Description className="text-muted text-[12.5px]">
           Per year
         </Card.Description>
       </Card.Header>
@@ -45,7 +45,7 @@ export function QuarterlyRatesTable() {
         </Table>
       </Card.Content>
       <Card.Footer>
-        <p className="text-[12.5px] text-muted leading-relaxed">
+        <p className="text-muted text-[12.5px] leading-relaxed">
           SMRA rates have sat at the 4.00% floor since 2025 Q1. Rates are
           declared each quarter.
         </p>

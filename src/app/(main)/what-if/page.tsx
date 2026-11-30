@@ -106,7 +106,7 @@ export default function WhatIfPage() {
     <>
       <Suspense
         fallback={
-          <div className="min-h-[480px] rounded-lg bg-surface-secondary" />
+          <div className="bg-surface-secondary min-h-[480px] rounded-lg" />
         }
       >
         <WhatIfContent />

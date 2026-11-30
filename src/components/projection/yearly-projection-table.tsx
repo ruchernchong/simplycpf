@@ -20,7 +20,7 @@ export default function YearlyProjectionTable({
       </Card.Header>
       <Card.Content>
         <details className="group">
-          <summary className="cursor-pointer rounded-lg bg-surface-tertiary/50 px-4 py-4 font-medium text-foreground text-sm transition-colors hover:bg-surface-tertiary">
+          <summary className="bg-surface-tertiary/50 text-foreground hover:bg-surface-tertiary cursor-pointer rounded-lg px-4 py-4 text-sm font-medium transition-colors">
             See {yearlyBalances.length} yearly rows
           </summary>
           <div className="pb-2" />

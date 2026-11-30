@@ -52,7 +52,7 @@ export function CalculatorInputs({ ceilingDate }: CalculatorInputsProps) {
 
   return (
     <Card className="sticky top-24 flex flex-col gap-6 p-6">
-      <span className="font-mono text-[10px] text-muted uppercase tracking-[0.12em]">
+      <span className="text-muted font-mono text-[10px] tracking-[0.12em] uppercase">
         Your inputs
       </span>
 

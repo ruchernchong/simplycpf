@@ -128,11 +128,11 @@ const FAQIndex = () => {
                   }
                   className="group"
                 >
-                  <Card className="h-full transition-colors hover:border-accent">
+                  <Card className="hover:border-accent h-full transition-colors">
                     <Card.Header>
                       <Card.Title className="flex items-center justify-between text-lg">
                         {category.title}
-                        <span className="rounded-full bg-accent/10 px-2 py-0.5 font-medium text-accent text-xs">
+                        <span className="bg-accent/10 text-accent rounded-full px-2 py-0.5 text-xs font-medium">
                           {category.count}
                         </span>
                       </Card.Title>

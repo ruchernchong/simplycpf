@@ -80,7 +80,7 @@ async function CpfAgeSpecificBlock({ ageGroup }: CpfAgeSpecificBlockProps) {
                 <KPI.Content>
                   <KPI.Value
                     className={cn(
-                      "font-bold font-mono text-2xl",
+                      "font-mono text-2xl font-bold",
                       tile.accent ? "text-accent" : "text-foreground",
                     )}
                     locale="en-SG"
@@ -94,7 +94,7 @@ async function CpfAgeSpecificBlock({ ageGroup }: CpfAgeSpecificBlockProps) {
           </div>
 
           <div className="flex flex-col gap-4">
-            <h3 className="font-semibold text-sm">OA/SA/MA Distribution</h3>
+            <h3 className="text-sm font-semibold">OA/SA/MA Distribution</h3>
             <div className="grid grid-cols-3 gap-4">
               {(
                 [
@@ -105,7 +105,7 @@ async function CpfAgeSpecificBlock({ ageGroup }: CpfAgeSpecificBlockProps) {
               ).map(([label, rate]) => (
                 <div className="flex flex-col gap-2" key={label}>
                   <span className="text-muted text-xs">{label}</span>
-                  <span className="font-medium font-mono">
+                  <span className="font-mono font-medium">
                     {formatPercentage(rate, { decimalPlaces: 1 })}
                   </span>
                   <span className="text-muted text-xs">of contributions</span>

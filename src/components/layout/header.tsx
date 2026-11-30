@@ -1,7 +1,7 @@
 "use client";
 
-import { Button, cn, Link } from "@heroui/react";
-import { Segment, Sheet } from "@heroui-pro/react";
+import { Button, cn, Link, Sheet } from "@heroui/react";
+import { Segment } from "@heroui-pro/react";
 import { Menu } from "lucide-react";
 import type { Route } from "next";
 import { usePathname, useRouter } from "next/navigation";
@@ -74,7 +74,7 @@ function InputSummary() {
   if (!mounted || formStep < 2) return null;
 
   return (
-    <span className="hidden text-muted text-xs xl:block">
+    <span className="text-muted hidden text-xs xl:block">
       Age {age} · {formatCurrency(income, 0)}/mo
     </span>
   );
@@ -115,7 +115,7 @@ function MobileNav() {
                         className={cn(
                           "rounded-lg px-4 py-2 text-sm no-underline",
                           isActive
-                            ? "bg-accent/10 font-medium text-accent"
+                            ? "bg-accent/10 text-accent font-medium"
                             : "text-muted",
                         )}
                         href={item.href}
@@ -138,10 +138,10 @@ function MobileNav() {
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 w-full border-border border-b bg-background">
+    <header className="border-border bg-background sticky top-0 z-50 w-full border-b">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-foreground"
+        className="focus:bg-accent focus:text-accent-foreground sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:px-4 focus:py-2"
       >
         Skip to content
       </a>
@@ -150,7 +150,7 @@ export function Header() {
 
         <nav aria-label="Main" className="hidden items-center gap-2 lg:flex">
           <NavSegment items={questionNavItems} />
-          <span aria-hidden className="h-5 w-px bg-foreground/15" />
+          <span aria-hidden className="bg-foreground/15 h-5 w-px" />
           <NavSegment items={referenceNavItems} />
         </nav>
 

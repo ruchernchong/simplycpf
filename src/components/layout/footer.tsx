@@ -37,7 +37,7 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="flex flex-col justify-between gap-4 border-separator border-t pt-6 md:flex-row md:items-center">
+        <div className="border-separator flex flex-col justify-between gap-4 border-t pt-6 md:flex-row md:items-center">
           <div className="flex items-center gap-6">
             <Wordmark size="sm" />
             <nav aria-label="More pages" className="flex flex-wrap gap-4">

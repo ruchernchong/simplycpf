@@ -23,7 +23,7 @@ export function AssumptionsCard({
   return (
     <Card className="gap-6 p-6">
       <Card.Header>
-        <Card.Title className="font-semibold text-base tracking-tight">
+        <Card.Title className="text-base font-semibold tracking-tight">
           What this assumes
         </Card.Title>
       </Card.Header>
@@ -35,7 +35,7 @@ export function AssumptionsCard({
               className="flex gap-4 text-[13px] leading-relaxed"
               key={assumption}
             >
-              <span className="font-mono text-[10px] text-muted uppercase tracking-[0.12em]">
+              <span className="text-muted font-mono text-[10px] tracking-[0.12em] uppercase">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <span>{assumption}</span>

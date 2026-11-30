@@ -8,53 +8,6 @@ vi.mock("@heroui/react", async () => {
   const actual =
     await vi.importActual<typeof import("@heroui/react")>("@heroui/react");
 
-  return {
-    ...actual,
-    Button: function ButtonMock({
-      children,
-      ...props
-    }: {
-      children: React.ReactNode;
-      "aria-label"?: string;
-    }) {
-      return (
-        <button type="button" {...props}>
-          {children}
-        </button>
-      );
-    },
-    Link: function LinkMock({
-      children,
-      href,
-      className,
-      "aria-current": ariaCurrent,
-    }: {
-      children: React.ReactNode;
-      href?: string;
-      className?: string;
-      "aria-current"?: React.AriaAttributes["aria-current"];
-    }) {
-      return (
-        <a href={href} className={className} aria-current={ariaCurrent}>
-          {children}
-        </a>
-      );
-    },
-  };
-});
-
-vi.mock("@heroui-pro/react", () => {
-  function Segment({ children }: { children: React.ReactNode }) {
-    return <div role="radiogroup">{children}</div>;
-  }
-  Segment.Item = function SegmentItem({
-    children,
-  }: {
-    children: React.ReactNode;
-  }) {
-    return <button type="button">{children}</button>;
-  };
-
   function Sheet({ children }: { children: React.ReactNode }) {
     return <div data-testid="mobile-nav-sheet">{children}</div>;
   }
@@ -107,7 +60,55 @@ vi.mock("@heroui-pro/react", () => {
     return <button type="button">Close</button>;
   };
 
-  return { Segment, Sheet };
+  return {
+    ...actual,
+    Sheet,
+    Button: function ButtonMock({
+      children,
+      ...props
+    }: {
+      children: React.ReactNode;
+      "aria-label"?: string;
+    }) {
+      return (
+        <button type="button" {...props}>
+          {children}
+        </button>
+      );
+    },
+    Link: function LinkMock({
+      children,
+      href,
+      className,
+      "aria-current": ariaCurrent,
+    }: {
+      children: React.ReactNode;
+      href?: string;
+      className?: string;
+      "aria-current"?: React.AriaAttributes["aria-current"];
+    }) {
+      return (
+        <a href={href} className={className} aria-current={ariaCurrent}>
+          {children}
+        </a>
+      );
+    },
+  };
+});
+
+vi.mock("@heroui-pro/react", () => {
+  function Segment({ children }: { children: React.ReactNode }) {
+    return <div role="radiogroup">{children}</div>;
+  }
+  Segment.Item = function SegmentItem({
+    children,
+  }: {
+    children: React.ReactNode;
+  }) {
+    return <button type="button">{children}</button>;
+  };
+
+  return { Segment };
 });
 
 vi.mock("next/navigation", () => ({

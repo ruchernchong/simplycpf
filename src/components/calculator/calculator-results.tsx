@@ -55,7 +55,7 @@ export function CalculatorResults({ figures }: CalculatorResultsProps) {
     <div className="flex flex-col gap-6">
       <Card className="gap-4 p-6">
         <Card.Header>
-          <span className="font-mono text-[10px] text-muted uppercase tracking-[0.12em]">
+          <span className="text-muted font-mono text-[10px] tracking-[0.12em] uppercase">
             The short answer
           </span>
         </Card.Header>
@@ -89,7 +89,7 @@ export function CalculatorResults({ figures }: CalculatorResultsProps) {
             <KPI.Header>
               <KPI.Title
                 className={cn(
-                  "font-mono text-[10px] uppercase tracking-[0.12em]",
+                  "font-mono text-[10px] tracking-[0.12em] uppercase",
                   tile.tone === "inverse" ? "text-background/70" : "text-muted",
                 )}
               >
@@ -99,7 +99,7 @@ export function CalculatorResults({ figures }: CalculatorResultsProps) {
             <KPI.Content>
               <KPI.Value
                 className={cn(
-                  "font-semibold text-[26px] tracking-tight",
+                  "text-[26px] font-semibold tracking-tight",
                   tile.tone === "accent" && "text-accent",
                   tile.tone === "inverse" && "text-background",
                 )}

@@ -95,7 +95,7 @@ export default function ProjectionForm({
           Start with your income and birth month, then adjust optional CPF
           planning moves.
         </Card.Description>
-        <div className="flex items-center gap-2 rounded-md bg-accent/5 px-4 py-2 text-accent text-xs">
+        <div className="bg-accent/5 text-accent flex items-center gap-2 rounded-md px-4 py-2 text-xs">
           <HugeiconsIcon
             icon={FlashIcon}
             className="size-3.5"

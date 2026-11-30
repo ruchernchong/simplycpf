@@ -7,6 +7,7 @@ This file provides guidance to AI coding agents when working with code in this r
 A Next.js 16.4 application that calculates CPF (Central Provident Fund) contributions and helps users plan CPF outcomes following Singapore's 2023 Budget changes to income ceilings.
 
 ## Build and Test Commands
+
 - `pnpm dev` - Start development server via Portless at `https://simplycpf.localhost`
 - `PORTLESS=0 pnpm dev` - Start development server without Portless (direct `localhost:3000`)
 - `pnpm build` - Build for production
@@ -21,6 +22,7 @@ A Next.js 16.4 application that calculates CPF (Central Provident Fund) contribu
 CI (`.github/workflows/release.yml`) uses a single `pnpm/setup` step that installs pnpm and Node.js from `devEngines` in `package.json`, runs `pnpm install` and caches the pnpm store (`cache: true`). Keep `devEngines` as the source of truth for both versions.
 
 ## Code Style
+
 - **Language**: Use English (Singapore) spelling across documentation and copy
 - **Formatting**: Biome for formatting with 2-space indentation and double quotes
 - **Imports**: Organised via Biome, absolute imports with `@/` prefix
@@ -34,7 +36,9 @@ CI (`.github/workflows/release.yml`) uses a single `pnpm/setup` step that instal
 - **Testing**: Vitest with descriptive test names, use `it.each` for data variations
 
 ## Documentation Maintenance
+
 Keep documentation in sync with code changes:
+
 - **Update AGENTS.md** when making:
   - Architectural changes (new state management patterns, data flow modifications)
   - New build/test commands or workflow changes
@@ -51,7 +55,9 @@ Keep documentation in sync with code changes:
 ## Architecture
 
 ### State Management
+
 Calculator-wide shared state is managed through a Zustand store in `src/stores/`:
+
 - `cpf-store.ts` - Core store holding the shared inputs (monthly income, birth date, citizenship status) and their setters. It is in-memory only: no `persist` middleware, so inputs reset on reload
 - `cpf-store-context.ts` - Store types and context helpers
 - `selectors.ts` - Computed selectors for derived state (age, age group, contribution results, etc.)
@@ -65,13 +71,16 @@ Projection and what-if pages serialise form state into the URL with `nuqs` so re
 Lead magnet flows such as the retirement readiness score use page-local client state and should not introduce new global store slices.
 
 ### CPF Calculation Logic
+
 The core calculation happens in `src/lib/calculate-cpf-contribution.ts`:
+
 - Takes income, year, and optional age group/ceiling preferences
 - Uses age groups from `src/data/index.ts` which define contribution and distribution rates by age brackets
 - Returns `ComputedResult` with employee/employer contributions and OA/SA/MA distributions
 - Income is capped at the ceiling defined in `src/constants/index.ts` based on the year
 
 Career-long projection logic lives in `src/lib/calculate-cpf-projection.ts`:
+
 - Projects yearly balances across OA, SA, MA, and RA from the current age to a chosen end age
 - Applies CPF floor interest rates, extra interest tiers, BHS overflow handling, and the age 55 SA to RA conversion
 - Extra interest counts balances in CPF's order (RA, OA capped at $20,000, SA, MA). OA extra interest goes to SA below 55 and to RA from 55; SA, MA and RA extra interest stays in the account that earned it
@@ -80,18 +89,21 @@ Career-long projection logic lives in `src/lib/calculate-cpf-projection.ts`:
 - Returns `ProjectionResult` with yearly balances, milestone snapshots, and simplified CPF LIFE estimates
 
 ### Key Data Structures
+
 - **Age Groups** (`src/data/index.ts`): 8 age brackets with varying contribution rates (employee/employer) and distribution rates (OA/SA/MA percentages)
 - **Income Ceilings** (`src/constants/index.ts`): Ceiling values by year following the gradual increase from $6000 (pre-Sept 2023) to $8000 (Sept 2026)
 - **Projection Constants** (`src/constants/cpf-retirement-sums.ts`, `src/constants/cpf-bhs.ts`, `src/constants/cpf-interest-tiers.ts`, `src/data/permanent-resident-rates.ts`): Retirement sums, BHS values, extra interest tiers, and PR graduated rates
 - **Types** (`src/types/index.ts`): `AgeGroup`, `ContributionRate`, `DistributionRate`, `ComputedResult`, `ContributionResult`, `ProjectionParams`, `ProjectionResult`, `YearlyBalance`
 
 ### Testing Strategy
+
 - Tests use Vitest with jsdom environment
 - Coverage excludes: `node_modules`, `.next`, `.d.ts` files, config files, `src/proxy.ts`, and presentational UI under `src/components/` (see `vitest.config.ts`)
 - Test files located alongside source in `__tests__` directories
 - React component tests exist but are excluded from main test runs
 
 ### UI Components
+
 - Public product screens use HeroUI v3 OSS (`@heroui/react`) and HeroUI Pro (`@heroui-pro/react`) with no provider; theme tokens live in `src/app/globals.css` using the HeroUI default variable names with SimplyCPF brand values (warm paper/ink/forest, OKLCH)
 - Appearance comes from HeroUI props and theme tokens; `className` on component roots is for composition only (layout, sizing, gaps), never hardcoded colours
 - Shared primitives in `src/components/shared/`: `SplitBar` (segmented proportional bars, fixed chart encoding: chart-1 OA, chart-2 SA/RA, chart-3 MA/employer, chart-4 take-home, chart-5 above-ceiling/clay), `Eyebrow` (from `section-header.tsx`), `StatBand`, `Wordmark`, `Logo`, `ErrorFallback`. Page headings are written inline in each screen (mono eyebrow, `h1`, optional lede), not wrapped in a shared component
@@ -101,18 +113,24 @@ Career-long projection logic lives in `src/lib/calculate-cpf-projection.ts`:
 - Charts use HeroUI Pro chart wrappers (Recharts underneath) where a real chart exists
 
 ### Route Groups
+
 The application uses Next.js route groups for organisation:
+
 - `(main)` - Main application routes (home, calculator, cpf-at-55, accrued-interest, what-if, cpf-life, cpf-cheat-sheet, cpf-check, projection, retirement-readiness, about, privacy, interest-rates, investments, faq)
 
 ### Developer Portal
+
 Hosted by Docs7 at `https://docs.simplycpf.com`, built from `docs/` on `main`:
+
 - **Configuration**: `docs/docs.json` (Mintlify-compatible Docs7 format) defines navigation, branding and the OpenAPI source
 - **Content**: MDX files in `docs/` organised by category (api, examples, changelog); endpoint pages use `openapi: "METHOD /path"` frontmatter against `docs/openapi.json`
 - **Agent endpoints**: Docs7 serves `llms.txt`, `llms-full.txt`, `.md` pages, search and the sitemap for the docs site
 - **Proxy**: `src/proxy.ts` handles rate limiting, CSP, and LLM markdown negotiation for the homepage (`/` → `/index.md`); its `matcher` skips `/_next/static`, `/_next/image`, static asset files and the `/ph/*` PostHog rewrite
 
 ### Next.js Configuration
+
 Key `next.config.ts` settings:
+
 - **Turbopack**: Default bundler (stable since Next.js 16); production build filesystem cache is on by default in 16.3
 - **React Compiler**: Enabled via `reactCompiler: true` with Turbopack Rust (`experimental.turbopackRustReactCompiler: true`); no Babel plugin required
 - **TypeScript**: Project uses TypeScript 7 (`^7`) so `next build` typechecking benefits from the faster local `tsc`
@@ -128,7 +146,9 @@ Key `next.config.ts` settings:
   - Uncached I/O such as `readFile` in OG image routes goes in a `"use cache"` function, or the route turns dynamic
 
 ### API Routes
+
 RESTful API endpoints under `/api/cpf/` provide programmatic access to CPF calculations:
+
 - **Calculation**: `/calculate`, `/calculate/batch`, `/projection`
 - **Age Groups**: `/age-groups`, `/age-group/find`, `/age/from-birthdate`
 - **Income Ceiling**: `/ceiling`, `/ceiling/timeline`
@@ -136,10 +156,13 @@ RESTful API endpoints under `/api/cpf/` provide programmatic access to CPF calcu
 - **Investment**: `/investment-comparison`
 
 Other API routes:
+
 - `/api/resources/cpf-cheat-sheet` - Generates the public cheat sheet PDF
 
 ### LLM Integration Routes
+
 Routes for AI/LLM consumption following the llms.txt specification:
+
 - `/llms.txt` - Concise agent index following the llms.txt file-list format, including when-to-use guidance
 - `/openapi.json` - Public OpenAPI 3.1 document, imported from `docs/openapi.json`, the same file Docs7 renders
 - `/index.md` - Markdown homepage overview using shared CPF constants
@@ -151,13 +174,16 @@ Negotiated HTML and Markdown responses include `Vary: Accept, Accept-Encoding`. 
 Run `node scripts/verify-agent-readiness.mjs https://simplycpf.localhost` with Portless running to verify all machine-readable documents and CPF API operations. Production canonical identity defaults to the apex domain, development follows `PORTLESS_URL`, and `NEXT_PUBLIC_BASE_URL` remains an explicit override.
 
 ### Custom Hooks
+
 Located in `src/hooks/`:
+
 - `use-calculated-cpf.ts` - Hook for accessing calculated CPF contribution results
 - `use-form-step.ts` - Multi-step form navigation helpers
 - `use-animated-number.tsx` - Animated number transitions for displaying results
 - `use-cpf-store.ts` - Hook for accessing the Zustand CPF store
 
 ### Utilities
+
 - `src/lib/cache-headers.ts` - Standardised cache header utilities for API responses
 - `src/lib/calculate-retirement-readiness.ts` - Scoring logic and next-step recommendations for the readiness assessment
 - `src/lib/date-utils.ts` / `src/lib/format-date-input.ts` - Birth-date input formatting and validation
@@ -167,6 +193,7 @@ Located in `src/hooks/`:
 - `src/config/index.ts` - Application configuration constants
 
 ### Key Components
+
 - **CPF Income Ceiling Timeline** (`cpf-income-ceiling-timeline.tsx`): Interactive timeline showing the progression of CPF income ceiling changes from pre-2023 to final 2026 ceiling
 - **PDF Export** (`src/components/pdf/`): Generate and download CPF calculation results as PDF documents using `@react-pdf/renderer`
 - **Retirement Readiness** (`src/components/retirement-readiness/`): On-page readiness score assessment form and result view for `/retirement-readiness`
@@ -197,21 +224,21 @@ Philosophy: **"Push Down, Not Pull Up"**. Elements push content below them rathe
 - **Use `gap-*`** for flex/grid containers
 - **Exception:** `pt-*` allowed only for sticky elements offsetting fixed headers
 
-| Utility | Use When |
-|---------|----------|
-| `gap-*` | Flex/grid containers (preferred) |
-| `mb-*` | Spacing between siblings in non-flex/grid contexts |
-| `pb-*` | Internal padding at bottom of containers |
+| Utility | Use When                                           |
+| ------- | -------------------------------------------------- |
+| `gap-*` | Flex/grid containers (preferred)                   |
+| `mb-*`  | Spacing between siblings in non-flex/grid contexts |
+| `pb-*`  | Internal padding at bottom of containers           |
 
 **8px Grid System:** All spacing must be multiples of 8px.
 
-| Token | Pixels | Use Case |
-|-------|--------|----------|
-| `2` | 8px | Tight (icons, related items) |
-| `4` | 16px | Default (form fields, lists) |
-| `6` | 24px | Sections (card content) |
-| `8` | 32px | Large (between cards) |
-| `12` | 48px | Page sections |
+| Token | Pixels | Use Case                     |
+| ----- | ------ | ---------------------------- |
+| `2`   | 8px    | Tight (icons, related items) |
+| `4`   | 16px   | Default (form fields, lists) |
+| `6`   | 24px   | Sections (card content)      |
+| `8`   | 32px   | Large (between cards)        |
+| `12`  | 48px   | Page sections                |
 
 **Avoid:** `1`, `3`, `5`, `7` (not 8px multiples)
 
@@ -224,8 +251,6 @@ Philosophy: **"Push Down, Not Pull Up"**. Elements push content below them rathe
 ### Off-Limits
 
 - **Dark mode** is fully supported: `.dark` token block in `globals.css` mirrors the light tokens with the brand's dark values
-
-
 
 <!-- BEGIN:nextjs-agent-rules -->
 

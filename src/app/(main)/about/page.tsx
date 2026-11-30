@@ -107,7 +107,7 @@ const About = () => {
               resource. You can read the current disclosure on the{" "}
               <Link
                 href="/privacy"
-                className="text-accent underline underline-offset-2 hover:text-accent/80"
+                className="text-accent hover:text-accent/80 underline underline-offset-2"
               >
                 privacy page
               </Link>
@@ -141,7 +141,7 @@ const About = () => {
               matters, always refer to the{" "}
               <a
                 href="https://www.cpf.gov.sg"
-                className="text-accent underline underline-offset-2 hover:text-accent/80"
+                className="text-accent hover:text-accent/80 underline underline-offset-2"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -182,7 +182,7 @@ const About = () => {
         </Card>
 
         <div className="text-center">
-          <p className="mb-4 font-medium text-foreground text-lg">
+          <p className="text-foreground mb-4 text-lg font-medium">
             Try the calculator. Free, instant, no sign-up required
           </p>
           <Link

@@ -20,6 +20,17 @@ describe("formatDate", () => {
   it("should return the date formatted to the expected output for a instanceof Date provided", () => {
     expect(formatDate(new Date("2023-01-01"))).toBe("01 January 2023");
   });
+
+  it.each([
+    ["yyyy", "2026"],
+    ["MMMM", "September"],
+    ["d MMMM yyyy", "1 September 2026"],
+  ])(
+    "should format a Date with the %s token used in the UI",
+    (token, expected) => {
+      expect(formatDate(new Date(2026, 8, 1), token)).toBe(expected);
+    },
+  );
 });
 
 describe("formatPercentage", () => {

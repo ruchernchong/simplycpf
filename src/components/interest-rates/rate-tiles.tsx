@@ -61,7 +61,7 @@ export function RateTiles() {
           <KPI.Header>
             <KPI.Title
               className={cn(
-                "font-mono text-[10px] uppercase tracking-[0.12em]",
+                "font-mono text-[10px] tracking-[0.12em] uppercase",
                 tile.accent ? "text-accent" : "text-muted",
               )}
             >
@@ -71,7 +71,7 @@ export function RateTiles() {
           <KPI.Content>
             <KPI.Value
               className={cn(
-                "font-semibold text-[30px] leading-none tracking-tight",
+                "text-[30px] leading-none font-semibold tracking-tight",
                 tile.accent ? "text-accent" : "text-foreground",
               )}
               locale="en-SG"
@@ -82,7 +82,7 @@ export function RateTiles() {
               value={tile.value}
             />
           </KPI.Content>
-          <KPI.Footer className="text-[12.5px] text-muted leading-relaxed">
+          <KPI.Footer className="text-muted text-[12.5px] leading-relaxed">
             {tile.note}
           </KPI.Footer>
         </KPI>

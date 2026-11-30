@@ -62,13 +62,13 @@ async function CpfRetirementSumsBlock() {
             {tiles.map((tile) => (
               <KPI className="gap-2" key={tile.label}>
                 <KPI.Header>
-                  <KPI.Title className="font-semibold text-sm">
+                  <KPI.Title className="text-sm font-semibold">
                     {tile.label}
                   </KPI.Title>
                 </KPI.Header>
                 <KPI.Content>
                   <KPI.Value
-                    className="font-bold text-2xl text-foreground"
+                    className="text-foreground text-2xl font-bold"
                     currency="SGD"
                     locale="en-SG"
                     maximumFractionDigits={0}
@@ -86,7 +86,7 @@ async function CpfRetirementSumsBlock() {
           {futureYears.length > 0 && (
             <>
               <p className="font-medium">Retirement Sums for Coming Years:</p>
-              <ul className="flex flex-col gap-2 text-muted text-sm">
+              <ul className="text-muted flex flex-col gap-2 text-sm">
                 {futureYears.map((year) => {
                   const yearSums = getRetirementSumsForYear(year);
                   return (

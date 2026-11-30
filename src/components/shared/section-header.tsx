@@ -23,11 +23,11 @@ export function Eyebrow({
   return (
     <span className={cn("flex items-center gap-2", className)}>
       {withDot && (
-        <span aria-hidden className="size-1.5 rounded-full bg-accent" />
+        <span aria-hidden className="bg-accent size-1.5 rounded-full" />
       )}
       <span
         className={cn(
-          "font-mono text-[10.5px] uppercase tracking-[0.13em]",
+          "font-mono text-[10.5px] tracking-[0.13em] uppercase",
           color === "muted" ? "text-muted" : "text-accent",
         )}
       >

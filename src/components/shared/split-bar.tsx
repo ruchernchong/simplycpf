@@ -97,7 +97,7 @@ export function SplitBar({
           {showLabels && (
             <span
               className={cn(
-                "overflow-hidden whitespace-nowrap pl-2 font-medium text-[12.5px]",
+                "overflow-hidden pl-2 text-[12.5px] font-medium whitespace-nowrap",
                 TEXT_CLASSES[segment.color],
               )}
             >

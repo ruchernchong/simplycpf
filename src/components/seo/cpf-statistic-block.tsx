@@ -50,7 +50,7 @@ function CpfStatisticBlock() {
                 </KPI.Header>
                 <KPI.Content>
                   <KPI.Value
-                    className="font-bold font-mono text-2xl text-foreground"
+                    className="text-foreground font-mono text-2xl font-bold"
                     currency={stat.style === "currency" ? "SGD" : undefined}
                     locale="en-SG"
                     maximumFractionDigits={stat.style === "percent" ? 1 : 0}

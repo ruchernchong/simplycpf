@@ -199,13 +199,13 @@ export default function ProjectionContent() {
             <KPIGroup className="w-full md:grid md:grid-cols-3 md:gap-4">
               <KPI className="gap-2">
                 <KPI.Header>
-                  <KPI.Title className="font-mono text-[10px] text-muted uppercase tracking-[0.12em]">
+                  <KPI.Title className="text-muted font-mono text-[10px] tracking-[0.12em] uppercase">
                     Projected CPF at age {finalBalance.age}
                   </KPI.Title>
                 </KPI.Header>
                 <KPI.Content>
                   <KPI.Value
-                    className="font-semibold text-[26px] tracking-tight"
+                    className="text-[26px] font-semibold tracking-tight"
                     currency="SGD"
                     locale="en-SG"
                     maximumFractionDigits={0}
@@ -217,13 +217,13 @@ export default function ProjectionContent() {
               <KPIGroup.Separator className="md:hidden" />
               <KPI className="gap-2">
                 <KPI.Header>
-                  <KPI.Title className="font-mono text-[10px] text-muted uppercase tracking-[0.12em]">
+                  <KPI.Title className="text-muted font-mono text-[10px] tracking-[0.12em] uppercase">
                     Total contributions
                   </KPI.Title>
                 </KPI.Header>
                 <KPI.Content>
                   <KPI.Value
-                    className="font-semibold text-[26px] tracking-tight"
+                    className="text-[26px] font-semibold tracking-tight"
                     currency="SGD"
                     locale="en-SG"
                     maximumFractionDigits={0}
@@ -235,13 +235,13 @@ export default function ProjectionContent() {
               <KPIGroup.Separator className="md:hidden" />
               <KPI className="gap-2">
                 <KPI.Header>
-                  <KPI.Title className="font-mono text-[10px] text-muted uppercase tracking-[0.12em]">
+                  <KPI.Title className="text-muted font-mono text-[10px] tracking-[0.12em] uppercase">
                     Total interest earned
                   </KPI.Title>
                 </KPI.Header>
                 <KPI.Content>
                   <KPI.Value
-                    className="font-semibold text-[26px] tracking-tight"
+                    className="text-[26px] font-semibold tracking-tight"
                     currency="SGD"
                     locale="en-SG"
                     maximumFractionDigits={0}
@@ -265,7 +265,7 @@ export default function ProjectionContent() {
                 Add your income and birth date to start the projection.
               </Card.Description>
             </Card.Header>
-            <Card.Content className="flex flex-col gap-4 text-muted text-sm">
+            <Card.Content className="text-muted flex flex-col gap-4 text-sm">
               <p>
                 The current model uses CPF floor interest rates, your selected
                 citizenship status, and today&apos;s contribution rules.

@@ -49,13 +49,13 @@ export default function CpfLifeEstimate({ result }: CpfLifeEstimateProps) {
             {payoutOptions.map((option) => (
               <KPI className="gap-2" key={option.label}>
                 <KPI.Header>
-                  <KPI.Title className="font-medium text-foreground text-sm">
+                  <KPI.Title className="text-foreground text-sm font-medium">
                     {option.label}
                   </KPI.Title>
                 </KPI.Header>
                 <KPI.Content>
                   <KPI.Value
-                    className="font-semibold text-2xl text-foreground"
+                    className="text-foreground text-2xl font-semibold"
                     currency="SGD"
                     locale="en-SG"
                     maximumFractionDigits={0}
@@ -65,7 +65,7 @@ export default function CpfLifeEstimate({ result }: CpfLifeEstimateProps) {
                     {(formatted) => (
                       <span className="flex items-baseline gap-2">
                         <span>{formatted}</span>
-                        <span className="font-normal text-muted text-sm">
+                        <span className="text-muted text-sm font-normal">
                           per month
                         </span>
                       </span>
@@ -83,7 +83,7 @@ export default function CpfLifeEstimate({ result }: CpfLifeEstimateProps) {
             className="flex flex-col gap-2 rounded-lg p-4"
             variant="tertiary"
           >
-            <p className="font-medium text-foreground text-sm">
+            <p className="text-foreground text-sm font-medium">
               Your projected RA balance is still below the S$60,000 threshold
               used for the current CPF LIFE estimate.
             </p>

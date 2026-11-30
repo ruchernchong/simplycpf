@@ -277,13 +277,13 @@ export function CpfLifeContent() {
                 aria-hidden
                 className={cn("size-2 rounded-full", plan.swatch)}
               />
-              <Card.Title className="font-semibold text-base tracking-tight">
+              <Card.Title className="text-base font-semibold tracking-tight">
                 {plan.name}
               </Card.Title>
             </Card.Header>
             <Card.Content className="flex flex-col gap-4">
               <p className="flex items-baseline gap-2">
-                <span className="font-semibold text-[32px] leading-none tracking-tight">
+                <span className="text-[32px] leading-none font-semibold tracking-tight">
                   {monthly(plan.value)}
                 </span>
                 <span className="text-muted text-xs">{plan.suffix}</span>
@@ -294,7 +294,7 @@ export function CpfLifeContent() {
                 max={maxBar}
                 values={plan.bars}
               />
-              <div className="flex items-baseline justify-between gap-2 font-mono text-[10.5px] text-muted">
+              <div className="text-muted flex items-baseline justify-between gap-2 font-mono text-[10.5px]">
                 {plan.ages.map((age) => (
                   <span key={age}>{age}</span>
                 ))}
@@ -308,7 +308,7 @@ export function CpfLifeContent() {
       <div className="grid gap-8 md:grid-cols-2">
         <Card>
           <Card.Header>
-            <Card.Title className="font-semibold text-base tracking-tight">
+            <Card.Title className="text-base font-semibold tracking-tight">
               Starting later instead
             </Card.Title>
             <Card.Description>
@@ -319,18 +319,18 @@ export function CpfLifeContent() {
           <Card.Content className="flex flex-col gap-4">
             {deferralRows.map((row) => (
               <div className="flex items-baseline gap-4" key={row.age}>
-                <span className="w-8 font-mono text-[10.5px] text-muted tracking-[0.12em]">
+                <span className="text-muted w-8 font-mono text-[10.5px] tracking-[0.12em]">
                   {row.age}
                 </span>
                 <span
                   className={cn(
-                    "w-28 font-semibold text-xl tracking-tight",
+                    "w-28 text-xl font-semibold tracking-tight",
                     row.accent && "text-accent",
                   )}
                 >
                   {row.value}
                 </span>
-                <span className="flex-1 text-[12.5px] text-muted leading-relaxed">
+                <span className="text-muted flex-1 text-[12.5px] leading-relaxed">
                   {row.note}
                 </span>
               </div>
@@ -340,7 +340,7 @@ export function CpfLifeContent() {
 
         <Card>
           <Card.Header>
-            <Card.Title className="font-semibold text-base tracking-tight">
+            <Card.Title className="text-base font-semibold tracking-tight">
               How these numbers were produced
             </Card.Title>
           </Card.Header>
@@ -348,7 +348,7 @@ export function CpfLifeContent() {
             <ol className="flex flex-col gap-4">
               {method.map((item, index) => (
                 <li className="flex gap-2" key={item}>
-                  <span className="font-mono text-[10.5px] text-muted tracking-[0.12em]">
+                  <span className="text-muted font-mono text-[10.5px] tracking-[0.12em]">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="text-[12.5px] leading-relaxed">{item}</span>
