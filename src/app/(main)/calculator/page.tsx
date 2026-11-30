@@ -12,6 +12,11 @@ import { BASE_URL, WEBSITE_ID } from "@/config";
 import faqCalculatorData from "@/data/faq-calculator.json";
 import { findAgeGroup } from "@/lib/find-age-group";
 
+// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
+// Remove this opt-out after verifying the segment passes validation without it.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
+
 const searchParamsCache = createSearchParamsCache({
   age: parseAsInteger,
 });

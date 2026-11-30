@@ -1,13 +1,20 @@
 import { Card } from "@heroui/react";
 import { KPI } from "@heroui-pro/react/kpi";
+import { cacheLife } from "next/cache";
 import {
   CPF_RETIREMENT_SUMS,
   getRetirementSumsForYear,
 } from "@/constants/cpf-retirement-sums";
 import { formatNumber } from "@/lib/format";
 
-function CpfRetirementSumsBlock() {
-  const currentYear = new Date().getFullYear();
+export async function getCurrentYear(): Promise<number> {
+  "use cache";
+  cacheLife("max");
+  return new Date().getFullYear();
+}
+
+async function CpfRetirementSumsBlock() {
+  const currentYear = await getCurrentYear();
   const sums = getRetirementSumsForYear(currentYear);
 
   // Derived rather than hardcoded: the ERS moved from 3x to 4x the BRS in 2025.

@@ -5,6 +5,11 @@ import { StructuredData } from "@/components/seo/structured-data";
 import WhatIfContent from "@/components/what-if/what-if-content";
 import { BASE_URL, OG_BASE_WITHOUT_IMAGE, WEBSITE_ID } from "@/config";
 
+// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
+// Remove this opt-out after verifying the segment passes validation without it.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
+
 export const metadata: Metadata = {
   title: "CPF What-If Simulator: Compare Salary, Top-Ups and OA to SA Moves",
   description:

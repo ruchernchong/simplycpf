@@ -5,6 +5,11 @@ import ReadinessScoreForm from "@/components/retirement-readiness/readiness-scor
 import { StructuredData } from "@/components/seo/structured-data";
 import { BASE_URL, OG_BASE, WEBSITE_ID } from "@/config";
 
+// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
+// Remove this opt-out after verifying the segment passes validation without it.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
+
 const PAGE_URL = `${BASE_URL}/retirement-readiness`;
 const PAGE_TITLE = "Retirement Readiness Score";
 const PAGE_DESCRIPTION =

@@ -4,8 +4,6 @@ import { CPF_INTEREST_FLOOR_RATES } from "@/constants/cpf-interest-rates";
 import { getRetirementSumsForYear } from "@/constants/cpf-retirement-sums";
 import { markdownResponse } from "@/lib/markdown-response";
 
-export const revalidate = false;
-
 export function GET(): Response {
   const { brs, frs, ers } = getRetirementSumsForYear(2026);
   return markdownResponse(`# SimplyCPF

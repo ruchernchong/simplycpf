@@ -3,8 +3,6 @@ import { notFound } from "next/navigation";
 import { ImageResponse } from "next/og";
 import { getPageImage, source } from "@/app/(docs)/lib/source";
 
-export const revalidate = false;
-
 export async function GET(
   _req: Request,
   { params }: RouteContext<"/docs/og/[...slug]">,

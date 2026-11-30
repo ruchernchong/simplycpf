@@ -13,6 +13,11 @@ import { CPF_INTEREST_FLOOR_RATES } from "@/constants/cpf-interest-rates";
 import { getRetirementSumsForYear } from "@/constants/cpf-retirement-sums";
 import { formatCurrency, formatPercentage } from "@/lib/format";
 
+// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
+// Remove this opt-out after verifying the segment passes validation without it.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
+
 export const metadata: Metadata = {
   // `absolute` opts out of the root title template, which would otherwise
   // append "| SimplyCPF" to a title that already leads with the site name.
