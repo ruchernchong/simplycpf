@@ -1,4 +1,5 @@
 import { Card } from "@heroui/react";
+import { cacheLife } from "next/cache";
 import { CPF_LIFE_AUTO_INCLUSION_BALANCE } from "@/constants/cpf-life";
 import {
   CPF_RETIREMENT_SUMS,
@@ -6,7 +7,10 @@ import {
 } from "@/constants/cpf-retirement-sums";
 import { formatNumber } from "@/lib/format";
 
-const CpfLifeDefinitionBlock = () => {
+async function CpfLifeDefinitionBlock() {
+  "use cache";
+  cacheLife("days");
+
   const currentYear = new Date().getFullYear();
   const currentSums = getRetirementSumsForYear(currentYear);
 
@@ -65,6 +69,6 @@ const CpfLifeDefinitionBlock = () => {
       </Card>
     </section>
   );
-};
+}
 
 export default CpfLifeDefinitionBlock;

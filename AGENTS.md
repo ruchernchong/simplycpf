@@ -119,7 +119,11 @@ Key `next.config.ts` settings:
 - **MCP Server**: The Next.js Model Context Protocol server at `/_next/mcp` is on by default since 16.4; no config flag needed
 - **Strict Route Types**: `experimental.strictRouteTypes` type-checks App Router page props
 - **Logging**: `logging.browserToTerminal` forwards browser errors to terminal; `logging.serverFunctions` logs server action execution in dev
-- **Cache Components / Instant Navigations**: Do **not** enable `cacheComponents` or `partialPrefetching`. Assessed as unnecessary: almost all product pages are already prerendered static shells with client-side Zustand/nuqs calculator islands; there are no server-dynamic holes (`cookies()` / `headers()` / uncached fetch) for Cache Components to stream around, and Partial Prefetching would add little UX gain on fully static pages. Revisit only when all of these hold: real server-driven UI in pages, route `loading.tsx`/Suspense shells for key navigations, documented static-heavy Partial Prefetching support, and a measured `cacheComponents`-only trial before any `partialPrefetching` opt-in.
+- **Cache Components / Partial Prefetching**: `cacheComponents: true` (Partial Prerendering) and `partialPrefetching: true` are on. Rules that keep the build passing:
+  - No `revalidate`, `dynamic` or `fetchCache` route segment exports; they are rejected under Cache Components
+  - No clock reads (`new Date()`, `Date.now()`) during prerender. Server components that need the current year use `"use cache"` with `cacheLife("days")` (see `src/components/seo/cpf-retirement-sums-block.tsx`); client code defers them to an effect or skips them when there is no input (see `CpfStoreProvider`, `selectAge`)
+  - `searchParams` reads go behind `<Suspense>` (see `/calculator`, the only `◐` route); every other page stays fully static
+  - Uncached I/O such as `readFile` in OG image routes goes in a `"use cache"` function, or the route turns dynamic
 
 ### API Routes
 RESTful API endpoints under `/api/cpf/` provide programmatic access to CPF calculations:

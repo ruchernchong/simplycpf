@@ -1,7 +1,5 @@
 import { BASE_URL, description, title } from "@/config";
 
-export const revalidate = false;
-
 export async function GET(): Promise<Response> {
   return new Response(
     `# ${title}

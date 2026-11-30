@@ -1,12 +1,16 @@
 import { Card } from "@heroui/react";
 import { KPI } from "@heroui-pro/react/kpi";
+import { cacheLife } from "next/cache";
 import {
   CPF_RETIREMENT_SUMS,
   getRetirementSumsForYear,
 } from "@/constants/cpf-retirement-sums";
 import { formatNumber } from "@/lib/format";
 
-function CpfRetirementSumsBlock() {
+async function CpfRetirementSumsBlock() {
+  "use cache";
+  cacheLife("days");
+
   const currentYear = new Date().getFullYear();
   const sums = getRetirementSumsForYear(currentYear);
 

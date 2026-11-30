@@ -28,8 +28,6 @@ import {
 } from "@/data/permanent-resident-rates";
 import { formatNumber, formatPercentage } from "@/lib/format";
 
-export const revalidate = false;
-
 const contributionRatesSection = ageGroups
   .map((g) => {
     const emp = g.contributionRate.employee;

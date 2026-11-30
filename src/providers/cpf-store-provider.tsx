@@ -1,7 +1,8 @@
 "use client";
 
-import { type ReactNode, useContext, useState } from "react";
+import { type ReactNode, useContext, useEffect, useState } from "react";
 import { useStoreWithEqualityFn } from "zustand/traditional";
+import { findLatestIncomeCeilingDate } from "@/lib/find-latest-income-ceiling-date";
 import { type CpfStore, createCpfStore } from "@/stores/cpf-store";
 import { CpfStoreContext } from "@/stores/cpf-store-context";
 
@@ -23,6 +24,10 @@ export const CpfStoreProvider = ({ children }: CpfStoreProviderProps) => {
   // Use useState with lazy initialization to ensure store is created only once
   // even during React Strict Mode double-renders
   const [store] = useState(() => createCpfStore());
+
+  useEffect(() => {
+    store.getState().setLatestIncomeCeilingDate(findLatestIncomeCeilingDate());
+  }, [store]);
 
   return (
     <CpfStoreContext.Provider value={store}>
