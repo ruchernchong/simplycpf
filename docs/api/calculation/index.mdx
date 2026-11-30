@@ -100,12 +100,33 @@ curl -X POST https://simplycpf.com/api/cpf/calculate/batch \
 
 ## POST /projection
 
-Generate multi-year CPF contribution projection with cumulative totals.
+Project yearly OA, SA, MA and RA balances with contributions, interest, retirement milestones and simplified CPF LIFE estimates. Every response also includes a `projections` array of yearly contributions with cumulative totals.
+
+The endpoint accepts two request shapes. Use the full request for balance projections with housing, top-up and transfer assumptions. The short request (`income`, `age`, `years`) is kept for backward compatibility.
 
 ### Request Body
 
 ```typescript
 interface ProjectionRequest {
+  monthlyIncome: number;        // Required - Monthly gross income (non-negative)
+  startAge?: number;            // Starting age; required if birthDate is omitted
+  birthDate?: string;           // YYYY-MM-DD; used when startAge is omitted
+  endAge?: number;              // Last age to project (defaults to 65)
+  citizenship?: "citizen" | "spr-year1" | "spr-year2" | "spr-year3-plus"; // Defaults to "citizen"
+  housingWithdrawal?: number;   // Monthly OA housing withdrawal in SGD
+  voluntaryTopUp?: {
+    amount: number;             // Positive amount in SGD
+    account: "SA" | "MA" | "RA";
+    frequency: "monthly" | "yearly";
+  };
+  oaToSaTransfer?: {
+    amount: number;             // Positive amount in SGD
+    timing: "now" | "yearly";
+  };
+}
+
+// Short request (backward compatible)
+interface ShortProjectionRequest {
   income: number;    // Required - Monthly income (non-negative)
   age: number;       // Required - Starting age
   years: number;     // Required - Number of years to project (1-50)
@@ -114,14 +135,47 @@ interface ProjectionRequest {
 
 ### Constraints
 
-- Maximum 50 years per request
-- All fields are required
+- Provide `startAge` or `birthDate`
+- `endAge` must be at least `startAge`
+- Maximum 50 years per request (inclusive of start and end age)
 
 ### Response
 
 ```typescript
+interface AccountBalances {
+  oa: number;
+  sa: number;
+  ma: number;
+  ra: number;
+}
+
 interface ProjectionResponse {
-  input: { income: number; age: number; years: number };
+  input: Record<string, unknown>;      // The request fields you sent
+  projectionInput: ProjectionRequest;  // Normalised input used for the projection
+  yearlyBalances: Array<{
+    year: number;                      // Calendar year
+    age: number;
+    ageGroup: string;
+    balances: AccountBalances;         // End-of-year balances
+    contributions: { employee: number; employer: number; total: number };
+    distribution: AccountBalances;     // Contributions credited to each account
+    interestEarned: AccountBalances & { extraInterest: number };
+    housingWithdrawal?: number;        // Annual OA housing withdrawal
+    voluntaryTopUp?: number;           // Annual voluntary top-up
+  }>;
+  milestones: {
+    age55: AccountBalances;
+    age65: AccountBalances;
+    age70?: AccountBalances;
+  };                                   // Zero when the projection ends before that age
+  cpfLifeEstimate: {
+    standardMonthly: number;
+    escalatingStartMonthly: number;
+    basicMonthly: number;
+    deferredTo70Monthly: number;
+  };
+  totalContributed: number;
+  totalInterestEarned: number;
   projections: Array<{
     year: number;
     age: number;
@@ -141,6 +195,35 @@ interface ProjectionResponse {
 ```
 
 ### Example
+
+Project from age 30 to 65 with a $500 monthly housing withdrawal and an $8,000 yearly SA top-up:
+
+```bash
+curl -X POST https://simplycpf.com/api/cpf/projection \
+  -H "Content-Type: application/json" \
+  -d '{
+    "monthlyIncome": 5000,
+    "startAge": 30,
+    "endAge": 65,
+    "housingWithdrawal": 500,
+    "voluntaryTopUp": { "amount": 8000, "account": "SA", "frequency": "yearly" }
+  }'
+```
+
+The response includes the CPF LIFE estimate at 65:
+
+```json
+{
+  "cpfLifeEstimate": {
+    "standardMonthly": 4975,
+    "escalatingStartMonthly": 3980,
+    "basicMonthly": 4478,
+    "deferredTo70Monthly": 6716
+  }
+}
+```
+
+Short request, returning the same response shape:
 
 ```bash
 curl -X POST https://simplycpf.com/api/cpf/projection \
