@@ -31,4 +31,13 @@ describe("convertBirthDateToAge", () => {
     // Edge case - birth month hasn't occurred yet this year
     expect(convertBirthDateToAge("12/2024")).toBe(0); // December 2024 = 0 years ago
   });
+
+  it.each([
+    "",
+    "13/2000",
+    "00/2000",
+    "ab/cdef",
+  ])("should return NaN for invalid birth date %j", (birthDate) => {
+    expect(convertBirthDateToAge(birthDate)).toBeNaN();
+  });
 });
