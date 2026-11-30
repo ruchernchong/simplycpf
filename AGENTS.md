@@ -52,9 +52,11 @@ Keep documentation in sync with code changes:
 
 ### State Management
 Calculator-wide shared state is managed through a Zustand store in `src/stores/`:
-- `cpf-store.ts` - Core store with settings and actions
+- `cpf-store.ts` - Core store holding the shared inputs (monthly income, birth date, citizenship status) and their setters. It is in-memory only: no `persist` middleware, so inputs reset on reload
 - `cpf-store-context.ts` - Store types and context helpers
 - `selectors.ts` - Computed selectors for derived state (age, age group, contribution results, etc.)
+
+Keep derived and constant data out of store state. The current income ceiling date is `LATEST_INCOME_CEILING_DATE` in `src/constants/index.ts` (the newest `CPF_INCOME_CEILING` key), read directly where needed. Do not compare it with the clock: `new Date()` during prerender fails the Cache Components build.
 
 The React provider lives in `src/providers/cpf-store-provider.tsx` and is composed from `src/app/providers.tsx`. Access the store via `src/hooks/use-cpf-store.ts`.
 

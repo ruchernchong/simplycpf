@@ -1,13 +1,7 @@
-import { persist } from "zustand/middleware";
 import { createStore } from "zustand/vanilla";
-import { CPF_INCOME_CEILING } from "@/constants";
 import type { Settings } from "@/types";
 
-/**
- * Initial/default values matching the current Jotai atom
- */
 const initialSettings: Settings = {
-  shouldStoreInput: false,
   monthlyGrossIncome: 0,
   birthDate: "",
   citizenshipStatus: "citizen",
@@ -18,21 +12,17 @@ const initialSettings: Settings = {
  */
 export interface CpfState {
   settings: Settings;
-  latestIncomeCeilingDate: string;
 }
 
 /**
  * CPF Store Actions interface
  */
 export interface CpfActions {
-  updateSettings: (settings: Partial<Settings>) => void;
   setIncome: (monthlyGrossIncome: number) => void;
   setBirthDate: (birthDate: string) => void;
   setCitizenshipStatus: (
     citizenshipStatus: Settings["citizenshipStatus"],
   ) => void;
-  setShouldStoreInput: (shouldStoreInput: boolean) => void;
-  setLatestIncomeCeilingDate: (date: string) => void;
 }
 
 /**
@@ -41,68 +31,30 @@ export interface CpfActions {
 export type CpfStore = CpfState & CpfActions;
 
 /**
- * Create the CPF Zustand store with persist middleware.
+ * Create the CPF Zustand store.
  *
- * Uses createStore from zustand/vanilla for Next.js compatibility.
- * The persist middleware conditionally persists based on shouldStoreInput,
- * matching the current Jotai behavior.
+ * Uses createStore from zustand/vanilla for Next.js compatibility. The store
+ * lives in memory only: inputs are shared across routes and reset on reload.
  */
 export const createCpfStore = () => {
-  return createStore<CpfStore>()(
-    persist(
-      (set) => ({
-        // Initial state
-        settings: initialSettings,
-        // The latest entry in CPF_INCOME_CEILING. Add a new ceiling on or after its
-        // effective date: reading the clock here would block prerendering.
-        latestIncomeCeilingDate:
-          Object.keys(CPF_INCOME_CEILING).sort().at(-1) ?? "",
+  return createStore<CpfStore>()((set) => ({
+    settings: initialSettings,
 
-        // Actions
-        updateSettings: (partialSettings) =>
-          set((state) => ({
-            settings: { ...state.settings, ...partialSettings },
-          })),
+    setIncome: (monthlyGrossIncome) =>
+      set((state) => ({
+        settings: { ...state.settings, monthlyGrossIncome },
+      })),
 
-        setIncome: (monthlyGrossIncome) =>
-          set((state) => ({
-            settings: { ...state.settings, monthlyGrossIncome },
-          })),
+    setBirthDate: (birthDate) =>
+      set((state) => ({
+        settings: { ...state.settings, birthDate },
+      })),
 
-        setBirthDate: (birthDate) =>
-          set((state) => ({
-            settings: { ...state.settings, birthDate },
-          })),
-
-        setCitizenshipStatus: (citizenshipStatus) =>
-          set((state) => ({
-            settings: { ...state.settings, citizenshipStatus },
-          })),
-
-        setShouldStoreInput: (shouldStoreInput) =>
-          set((state) => ({
-            settings: { ...state.settings, shouldStoreInput },
-          })),
-
-        setLatestIncomeCeilingDate: (date) =>
-          set(() => ({
-            latestIncomeCeilingDate: date,
-          })),
-      }),
-      {
-        name: "cpf-storage",
-        /**
-         * Only persist settings when shouldStoreInput is true.
-         * This matches the current Jotai atomWithStorage behavior.
-         */
-        partialize: (state) => ({
-          settings: state.settings.shouldStoreInput
-            ? state.settings
-            : initialSettings,
-        }),
-      },
-    ),
-  );
+    setCitizenshipStatus: (citizenshipStatus) =>
+      set((state) => ({
+        settings: { ...state.settings, citizenshipStatus },
+      })),
+  }));
 };
 
 /**

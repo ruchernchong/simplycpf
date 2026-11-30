@@ -12,6 +12,12 @@ export const CPF_INCOME_CEILING: CPFIncomeCeiling = {
   "2026-01-01": 8000,
 };
 
+// The newest entry in CPF_INCOME_CEILING. Add a new ceiling on or after its
+// effective date: this is not compared with the clock, which would block
+// prerendering.
+export const LATEST_INCOME_CEILING_DATE: string =
+  Object.keys(CPF_INCOME_CEILING).sort().at(-1) ?? "";
+
 export function getCeilingForYear(year: number): number {
   const yearEnd = new Date(`${year}-12-31`);
   const sortedEntries = Object.entries(CPF_INCOME_CEILING).sort(

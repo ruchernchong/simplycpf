@@ -125,12 +125,10 @@ vi.mock("@/hooks/use-cpf-store", () => ({
   useCpfStore: (selector: (state: unknown) => unknown) =>
     selector({
       settings: {
-        shouldStoreInput: false,
         monthlyGrossIncome: 0,
         birthDate: "",
         citizenshipStatus: "citizen",
       },
-      latestIncomeCeilingDate: "2026-01-01",
     }),
 }));
 

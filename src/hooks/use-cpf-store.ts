@@ -18,7 +18,7 @@ export const useCpfStore = useCpfStoreFromProvider;
  *
  * @example
  * ```tsx
- * const { settings, updateSettings } = useCpfStoreState();
+ * const { settings, setIncome } = useCpfStoreState();
  * ```
  *
  * @returns The full CPF store state and actions

@@ -23,8 +23,5 @@ export {
   selectDistributionResults,
   selectFormStep,
   selectHasCpfContribution,
-  selectIncomeCeiling,
-  selectLatestIncomeCeilingDate,
   selectMonthlyGrossIncome,
-  selectShouldStoreInput,
 } from "./selectors";

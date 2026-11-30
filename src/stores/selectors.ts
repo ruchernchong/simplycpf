@@ -1,4 +1,4 @@
-import { CPF_INCOME_CEILING } from "@/constants";
+import { LATEST_INCOME_CEILING_DATE } from "@/constants";
 import {
   permanentResidentYear1Rates,
   permanentResidentYear2Rates,
@@ -85,16 +85,6 @@ export const selectMonthlyGrossIncome = (state: CpfState): number => {
 };
 
 /**
- * Select whether input should be stored (persisted).
- *
- * @param state - The CPF store state
- * @returns The shouldStoreInput flag
- */
-export const selectShouldStoreInput = (state: CpfState): boolean => {
-  return state.settings.shouldStoreInput;
-};
-
-/**
  * Select the birth date from settings.
  *
  * @param state - The CPF store state
@@ -116,26 +106,6 @@ export const selectCpfCalculationInputs = (state: CpfState) => {
     income: selectMonthlyGrossIncome(state),
     ageGroup: selectAgeGroup(state),
   };
-};
-
-/**
- * Select the latest income ceiling date from state.
- *
- * @param state - The CPF store state
- * @returns The latest income ceiling date string (e.g., "2024-01-01")
- */
-export const selectLatestIncomeCeilingDate = (state: CpfState): string => {
-  return state.latestIncomeCeilingDate;
-};
-
-/**
- * Select the income ceiling value for the latest date.
- *
- * @param state - The CPF store state
- * @returns The income ceiling amount (e.g., 6800)
- */
-export const selectIncomeCeiling = (state: CpfState): number => {
-  return CPF_INCOME_CEILING[state.latestIncomeCeilingDate];
 };
 
 /**
@@ -192,7 +162,7 @@ export const selectProjectionInputs = (state: CpfState) => {
 export const selectContributionResult = (state: CpfState): ComputedResult => {
   return calculateCpfContribution(
     selectMonthlyGrossIncome(state),
-    selectLatestIncomeCeilingDate(state),
+    LATEST_INCOME_CEILING_DATE,
     { ageGroup: selectAgeGroup(state) },
   );
 };
@@ -248,11 +218,10 @@ export const selectCeilingComparison = (
   const currentResult = selectContributionResult(state);
   const income = selectMonthlyGrossIncome(state);
   const ageGroup = selectAgeGroup(state);
-  const currentCeilingDate = selectLatestIncomeCeilingDate(state);
 
   const preSept2023Result = calculateCpfContribution(
     income,
-    currentCeilingDate,
+    LATEST_INCOME_CEILING_DATE,
     { ageGroup, useCeilingBeforeSep2023: true },
   );
 
