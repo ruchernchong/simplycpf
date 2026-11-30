@@ -5,7 +5,7 @@ import { defineConfig, defineDocs } from "fumadocs-mdx/config";
 // import { createFileSystemTypesCache } from "fumadocs-twoslash/cache-fs";
 
 export const docs = defineDocs({
-  dir: "content/docs",
+  dir: "docs",
   docs: {
     postprocess: {
       includeProcessedMarkdown: true,

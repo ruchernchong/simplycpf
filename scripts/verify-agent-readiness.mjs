@@ -109,8 +109,8 @@ for (const path of [
     assert.ok(!result.body.includes("<!DOCTYPE html>"));
   });
 // Check every documentation page, including generated API pages.
-for (const file of readdirSync("content/docs", { recursive: true }).filter(
-  (file) => file.endsWith(".mdx"),
+for (const file of readdirSync("docs", { recursive: true }).filter((file) =>
+  file.endsWith(".mdx"),
 )) {
   const slug = file.replace(/(?:^|\/)index\.mdx$/, "").replace(/\.mdx$/, "");
   check(`Documentation ${file}`, () =>

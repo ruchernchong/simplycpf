@@ -39,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   /*
-   * Every page under content/docs, not just the /docs index. These are
+   * Every page under docs, not just the /docs index. These are
    * enumerable from the Fumadocs loader, so they cannot drift out of sync with
    * the content the way a hand-maintained list would.
    */

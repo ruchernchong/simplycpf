@@ -105,7 +105,7 @@ The application uses Next.js route groups for organisation:
 ### Developer Portal
 Documentation site powered by Fumadocs at `/docs` (`/developer` permanently redirects to `/docs`):
 - **Configuration**: `source.config.ts` defines MDX processing with Twoslash support
-- **Content**: MDX files in `content/docs/` organised by category (api, examples, changelog)
+- **Content**: MDX files in `docs/` organised by category (api, examples, changelog)
 - **Features**: Interactive API documentation with TypeScript code examples, syntax highlighting with Twoslash
 - **Proxy**: `src/proxy.ts` handles rate limiting, CSP, and LLM markdown negotiation (`/` → `/index.md`, `/docs` → `/docs/llms.mdx`)
 

@@ -3,7 +3,7 @@ import { openapi } from "../src/app/(docs)/lib/openapi";
 
 void generateFiles({
   input: openapi,
-  output: "./content/docs/api",
+  output: "./docs/api",
   per: "operation",
   groupBy: "tag",
 });

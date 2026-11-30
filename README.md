@@ -178,8 +178,7 @@ src/
 ├── types/               # TypeScript type definitions
 ├── config/              # Application configuration
 └── proxy.ts             # Rate limit, CSP, LLM markdown negotiation
-content/
-└── docs/                # Developer portal MDX content
+docs/                    # Developer portal MDX content
 ```
 
 ## Contributing
