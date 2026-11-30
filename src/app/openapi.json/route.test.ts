@@ -1,5 +1,5 @@
 import { readdirSync } from "node:fs";
-import spec from "../../../openapi.json";
+import spec from "../../../docs/openapi.json";
 import { GET } from "./route";
 
 describe("public OpenAPI specification", () => {
