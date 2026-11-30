@@ -110,7 +110,7 @@ The endpoint accepts two request shapes. Use the full request for balance projec
 interface ProjectionRequest {
   monthlyIncome: number;        // Required - Monthly gross income (non-negative)
   startAge?: number;            // Starting age; required if birthDate is omitted
-  birthDate?: string;           // YYYY-MM-DD; used when startAge is omitted
+  birthDate?: string;           // MM/YYYY; used when startAge is omitted
   endAge?: number;              // Last age to project (defaults to 65)
   citizenship?: "citizen" | "spr-year1" | "spr-year2" | "spr-year3-plus"; // Defaults to "citizen"
   housingWithdrawal?: number;   // Monthly OA housing withdrawal in SGD
