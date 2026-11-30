@@ -70,6 +70,26 @@ const rates = await getAgeGroupRates(45);
 console.log(`Employee rate: ${rates.contributionRate.employee * 100}%`);
 ```
 
+### Find OA, SA and MA Distribution Rates for an Age
+
+`distributionRate` gives the share of the total contribution credited to each account. For a 34-year-old:
+
+```bash
+curl "https://simplycpf.com/api/cpf/age-group/find?age=34"
+```
+
+```json
+{
+  "description": "35 and below",
+  "minAge": 0,
+  "maxAge": 35,
+  "contributionRate": { "employee": 0.2, "employer": 0.17 },
+  "distributionRate": { "OA": 0.6217, "SA": 0.1621, "MA": 0.2162 }
+}
+```
+
+So 62.17% of the total contribution goes to OA, 16.21% to SA and 21.62% to MA. To get dollar amounts for a salary, call `POST /calculate` with `income` and `age` and read `distribution`.
+
 ---
 
 ## Python
