@@ -817,7 +817,9 @@
               },
               "birthDate": {
                 "type": "string",
-                "format": "date"
+                "pattern": "^\\d{2}/\\d{4}$",
+                "description": "Birth date in MM/YYYY format. Used when startAge is omitted.",
+                "example": "01/1995"
               },
               "startAge": {
                 "type": "number",
@@ -1248,7 +1250,9 @@
           },
           "birthDate": {
             "type": "string",
-            "format": "date"
+            "pattern": "^\\d{2}/\\d{4}$",
+            "description": "Birth date in MM/YYYY format. Used when startAge is omitted.",
+            "example": "01/1995"
           },
           "startAge": {
             "type": "number",
