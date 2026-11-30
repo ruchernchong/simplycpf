@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server";
+import { vi } from "vitest";
 import { POST } from "./route";
 
 const createRequest = (body: unknown): NextRequest => {
@@ -8,6 +9,29 @@ const createRequest = (body: unknown): NextRequest => {
 };
 
 describe("POST /api/cpf/calculate/batch", () => {
+  it("should cap income at the ceiling in force on each scenario date", async () => {
+    vi.useFakeTimers({ now: new Date("2026-11-30T00:00:00Z") });
+
+    const request = createRequest({
+      scenarios: [
+        { income: 10000, date: "2025-06-15" },
+        { income: 10000, date: "2026-11-30" },
+        { income: 10000 },
+      ],
+    });
+    const response = await POST(request);
+    const data = await response.json();
+
+    vi.useRealTimers();
+    expect(response.status).toBe(200);
+    expect(
+      data.map(
+        (result: { contribution: { employee: number } }) =>
+          result.contribution.employee,
+      ),
+    ).toEqual([1480, 1600, 1600]);
+  });
+
   it("should return 400 when scenarios is not provided", async () => {
     const request = createRequest({});
     const response = await POST(request);

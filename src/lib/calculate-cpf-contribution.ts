@@ -24,9 +24,16 @@ export const calculateCpfContribution = (
   const totalCpfContributionRate =
     employeeContributionRate + employerContributionRate;
 
-  const incomeCeiling = useCeilingBeforeSep2023
-    ? CPF_INCOME_CEILING_BEFORE_SEPT_2023
-    : CPF_INCOME_CEILING[year];
+  // The ceiling in force on `year`: the latest entry dated on or before it.
+  const effectiveDate = Object.keys(CPF_INCOME_CEILING)
+    .filter((date) => date <= String(year))
+    .sort()
+    .at(-1);
+
+  const incomeCeiling =
+    useCeilingBeforeSep2023 || !effectiveDate
+      ? CPF_INCOME_CEILING_BEFORE_SEPT_2023
+      : CPF_INCOME_CEILING[effectiveDate];
 
   const distributionRate = ageGroup?.distributionRate;
 

@@ -34,6 +34,31 @@ describe("POST /api/cpf/calculate", () => {
     expect(data.contribution.totalContribution).toBe(1850);
   });
 
+  it.each([
+    { date: "2025-06-15", employee: 1480 },
+    { date: "2026-11-30", employee: 1600 },
+  ])(
+    "should cap income at the ceiling in force on $date",
+    async ({ date, employee }) => {
+      const response = await POST(createRequest({ income: 10000, date }));
+      const data = await response.json();
+
+      expect(response.status).toBe(200);
+      expect(data.contribution.employee).toBe(employee);
+    },
+  );
+
+  it("should use the ceiling in force today when date is omitted", async () => {
+    vi.useFakeTimers({ now: new Date("2026-11-30T00:00:00Z") });
+
+    const response = await POST(createRequest({ income: 10000 }));
+    const data = await response.json();
+
+    vi.useRealTimers();
+    expect(response.status).toBe(200);
+    expect(data.contribution.employee).toBe(1600);
+  });
+
   it("should calculate CPF contribution with age parameter", async () => {
     const req = createRequest({ income: 5000, date: "2025-01-01", age: 30 });
     const response = await POST(req);
