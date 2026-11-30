@@ -39,7 +39,7 @@
     "@upstash/redis": "^1.37.0",
     "@vercel/analytics": "2.0.1",
     "botid": "^1.5.13",
-    "date-fns": "2.30.0",
+    "date-fns": "4.4.0",
     "embla-carousel": "8.6.0",
     "embla-carousel-react": "8.6.0",
     "lucide-react": "1.84.0",
