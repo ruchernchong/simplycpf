@@ -4,7 +4,7 @@ This file provides guidance to AI coding agents when working with code in this r
 
 # SimplyCPF - Development Guide
 
-A Next.js 16.3 application that calculates CPF (Central Provident Fund) contributions and helps users plan CPF outcomes following Singapore's 2023 Budget changes to income ceilings.
+A Next.js 16.4 application that calculates CPF (Central Provident Fund) contributions and helps users plan CPF outcomes following Singapore's 2023 Budget changes to income ceilings.
 
 ## Build and Test Commands
 - `pnpm dev` - Start development server via Portless at `https://simplycpf.localhost`
@@ -116,7 +116,7 @@ Key `next.config.ts` settings:
 - **TypeScript**: Project uses TypeScript 7 (`^7`) so `next build` typechecking benefits from the faster local `tsc`
 - **Typed Routes**: `typedRoutes: true` generates `RouteContext` type for route params
 - **Typed Env**: `experimental.typedEnv` provides type-safe `process.env` access
-- **MCP Server**: `experimental.mcpServer` enables the Next.js Model Context Protocol server
+- **MCP Server**: The Next.js Model Context Protocol server at `/_next/mcp` is on by default since 16.4; no config flag needed
 - **Strict Route Types**: `experimental.strictRouteTypes` type-checks App Router page props
 - **Logging**: `logging.browserToTerminal` forwards browser errors to terminal; `logging.serverFunctions` logs server action execution in dev
 - **Cache Components / Instant Navigations**: Do **not** enable `cacheComponents` or `partialPrefetching`. Assessed as unnecessary: almost all product pages are already prerendered static shells with client-side Zustand/nuqs calculator islands; there are no server-dynamic holes (`cookies()` / `headers()` / uncached fetch) for Cache Components to stream around, and Partial Prefetching would add little UX gain on fully static pages. Revisit only when all of these hold: real server-driven UI in pages, route `loading.tsx`/Suspense shells for key navigations, documented static-heavy Partial Prefetching support, and a measured `cacheComponents`-only trial before any `partialPrefetching` opt-in.

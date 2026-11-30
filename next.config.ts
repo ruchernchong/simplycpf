@@ -12,7 +12,6 @@ const nextConfig: NextConfig = {
   },
   typedRoutes: true,
   experimental: {
-    mcpServer: true,
     strictRouteTypes: true,
     typedEnv: true,
     turbopackRustReactCompiler: true,
