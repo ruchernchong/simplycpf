@@ -53,8 +53,8 @@ export const createCpfStore = () => {
       (set) => ({
         // Initial state
         settings: initialSettings,
-        // No clock read here: the store is created during prerender. CpfStoreProvider
-        // corrects this to the date in effect once mounted in the browser.
+        // The latest entry in CPF_INCOME_CEILING. Add a new ceiling on or after its
+        // effective date: reading the clock here would block prerendering.
         latestIncomeCeilingDate:
           Object.keys(CPF_INCOME_CEILING).sort().at(-1) ?? "",
 
