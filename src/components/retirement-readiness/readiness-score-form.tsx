@@ -2,7 +2,7 @@
 
 import { Alert, Button, Label } from "@heroui/react";
 import { RadioButtonGroup } from "@heroui-pro/react";
-import { useState } from "react";
+import { startTransition, useActionState, useState } from "react";
 import ReadinessScoreResult from "@/components/retirement-readiness/readiness-score-result";
 import { READINESS_QUESTIONS } from "@/data/retirement-readiness-questions";
 import {
@@ -11,32 +11,53 @@ import {
   type ReadinessResult,
 } from "@/lib/calculate-retirement-readiness";
 
+interface ReadinessFormState {
+  result: ReadinessResult | null;
+  error: string | null;
+}
+
+const initialState: ReadinessFormState = { result: null, error: null };
+
 export default function ReadinessScoreForm() {
   const [answers, setAnswers] = useState<Partial<ReadinessAnswers>>({});
-  const [result, setResult] = useState<ReadinessResult | null>(null);
-  const [formError, setFormError] = useState<string | null>(null);
 
-  const handleCalculate = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const hasMissingAnswer = READINESS_QUESTIONS.some(
+    (question) => !answers[question.key],
+  );
 
-    const hasMissingAnswer = READINESS_QUESTIONS.some(
-      (question) => !answers[question.key],
-    );
-
+  function calculateAction(
+    previousState: ReadinessFormState,
+  ): ReadinessFormState {
     if (hasMissingAnswer) {
-      setFormError(
-        "Please answer all 5 questions before calculating your score.",
-      );
-      return;
+      return {
+        result: previousState.result,
+        error: "Please answer all 5 questions before calculating your score.",
+      };
     }
 
-    setFormError(null);
-    setResult(calculateRetirementReadiness(answers as ReadinessAnswers));
-  };
+    return {
+      result: calculateRetirementReadiness(answers as ReadinessAnswers),
+      error: null,
+    };
+  }
+
+  const [{ result, error }, calculate] = useActionState(
+    calculateAction,
+    initialState,
+  );
+  const formError = hasMissingAnswer ? error : null;
 
   return (
     <div className="flex flex-col gap-6">
-      <form className="flex flex-col gap-6" onSubmit={handleCalculate}>
+      <form
+        className="flex flex-col gap-6"
+        onSubmit={(event) => {
+          // A form `action` makes React reset the form afterwards, which
+          // clears the React Aria radio groups, so dispatch from submit instead.
+          event.preventDefault();
+          startTransition(calculate);
+        }}
+      >
         {READINESS_QUESTIONS.map((question) => (
           <RadioButtonGroup
             key={question.key}
@@ -49,7 +70,6 @@ export default function ReadinessScoreForm() {
                 ...current,
                 [question.key]: value as ReadinessAnswers[typeof question.key],
               }));
-              setFormError(null);
             }}
           >
             <Label className="col-span-full font-semibold text-foreground">
