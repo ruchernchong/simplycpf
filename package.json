@@ -4,7 +4,7 @@
   "version": "1.11.2",
   "type": "module",
   "scripts": {
-    "dev": "portless run next dev",
+    "dev": "portless run --name simplycpf next dev",
     "build": "next build",
     "start": "next start",
     "lint": "biome check .",
