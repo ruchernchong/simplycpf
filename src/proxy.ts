@@ -114,12 +114,7 @@ export async function proxy(
   requestHeaders.set("x-nonce", nonce);
 
   const pathname = request.nextUrl.pathname;
-  const negotiatedPage =
-    pathname === "/" ||
-    pathname === "/docs" ||
-    (pathname.startsWith("/docs/") &&
-      !pathname.includes(".") &&
-      !pathname.startsWith("/docs/og/"));
+  const negotiatedPage = pathname === "/";
   // RSC requests are a separate framework representation, not HTML/Markdown.
   const isRsc = request.headers.get("rsc") === "1";
   const preferred = preferredPageType(request.headers.get("accept"));
@@ -146,9 +141,7 @@ export async function proxy(
     ["GET", "HEAD"].includes(request.method) &&
     preferred === "markdown"
   ) {
-    const destination =
-      pathname === "/" ? "/index.md" : `/docs/llms.mdx${pathname.slice(5)}`;
-    response = NextResponse.rewrite(new URL(destination, request.nextUrl), {
+    response = NextResponse.rewrite(new URL("/index.md", request.nextUrl), {
       request: { headers: requestHeaders },
     });
   } else {

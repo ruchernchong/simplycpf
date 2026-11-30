@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { source } from "@/app/(docs)/lib/source";
 import { BASE_URL } from "@/config";
 
 /**
@@ -33,20 +32,8 @@ const routes = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = routes.map((route) => ({
+  return routes.map((route) => ({
     url: `${BASE_URL}${route}`,
     lastModified,
   }));
-
-  /*
-   * Every page under content/docs, not just the /docs index. These are
-   * enumerable from the Fumadocs loader, so they cannot drift out of sync with
-   * the content the way a hand-maintained list would.
-   */
-  const docs = source.getPages().map((page) => ({
-    url: `${BASE_URL}${page.url}`,
-    lastModified,
-  }));
-
-  return [...pages, ...docs];
 }

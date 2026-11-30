@@ -23,10 +23,10 @@ The homepage and documentation support Accept: text/markdown. For other tools, u
 
 ## Developer Portal
 
-- [Developer Portal](${BASE_URL}/docs/llms.mdx): Documentation index in Markdown.
-- [Getting started](${BASE_URL}/docs/llms.mdx/getting-started): API integration guidance.
-- [API reference](${BASE_URL}/docs/llms.mdx/api): API documentation index.
-- [Complete documentation](${BASE_URL}/docs/llms-full.txt): Full documentation text.
+- [Developer Portal](https://docs.simplycpf.com/llms.txt): Documentation index in Markdown.
+- [Getting started](https://docs.simplycpf.com/getting-started.md): API integration guidance.
+- [API reference](https://docs.simplycpf.com/api): API documentation index.
+- [Complete documentation](https://docs.simplycpf.com/llms-full.txt): Full documentation text.
 
 ## API Endpoints
 

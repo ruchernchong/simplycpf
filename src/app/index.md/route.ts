@@ -42,7 +42,7 @@ SimplyCPF is independent and not affiliated with CPF Board. Figures are estimate
 ## For agents
 
 - [When to use SimplyCPF](${BASE_URL}/llms.txt)
-- [Documentation](${BASE_URL}/docs)
+- [Documentation](https://docs.simplycpf.com)
 - [Sitemap](${BASE_URL}/sitemap.xml)
 `);
 }

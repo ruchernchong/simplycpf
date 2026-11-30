@@ -1,14 +1,21 @@
 {
-  "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "SimplyCPF",
+  "$schema": "https://context7.com/schema/docs7.json",
+  "name": "SimplyCPF Developer Portal",
+  "description": "Build applications with the SimplyCPF API",
   "colors": {
     "primary": "#2C5F45",
-    "light": "#5E9B79",
+    "light": "#6FB88F",
     "dark": "#1C4230"
   },
-  "logo": "/images/logo.svg",
-  "favicon": "/images/favicon.svg",
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg",
+    "href": "https://simplycpf.com"
+  },
+  "favicon": "/favicon.svg",
+  "api": {
+    "openapi": "openapi.json"
+  },
   "navigation": {
     "groups": [
       {
@@ -37,10 +44,10 @@
               "api/age-groups/getAgeFromBirthdate"
             ]
           },
-          "api/ceiling/index",
           {
             "group": "Income Ceiling",
             "pages": [
+              "api/ceiling/index",
               "api/income-ceiling/getCeiling",
               "api/income-ceiling/getCeilingTimeline"
             ]
@@ -71,13 +78,9 @@
   },
   "navbar": {
     "primary": {
-      "type": "github",
-      "href": "https://github.com/ruchernchong/simplycpf"
-    }
-  },
-  "footer": {
-    "socials": {
-      "github": "https://github.com/ruchernchong/simplycpf"
+      "type": "button",
+      "label": "SimplyCPF",
+      "href": "https://simplycpf.com"
     }
   }
 }

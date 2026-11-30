@@ -75,15 +75,6 @@ const schema: Graph = {
       description,
       inLanguage: "en-SG",
       publisher: { "@id": ORGANIZATION_ID },
-      potentialAction: {
-        "@type": "SearchAction",
-        target: {
-          "@type": "EntryPoint",
-          urlTemplate: `${BASE_URL}/docs?q={search_term_string}`,
-        },
-        // @ts-expect-error schema-dts types query-input as a Thing property
-        "query-input": "required name=search_term_string",
-      },
     },
     {
       "@type": "WebApplication",
