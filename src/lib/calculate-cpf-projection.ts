@@ -52,7 +52,7 @@ function getAgeGroupsForCitizenship(citizenship: CitizenshipStatus) {
 // $20,000), SA, then MA. Extra interest on OA goes to SA below 55 and to RA
 // from 55; extra interest on SA, MA and RA stays in the account that earned it.
 // https://www.cpf.gov.sg/service/article/how-much-extra-interest-can-i-earn-on-my-cpf-savings
-function calculateExtraInterest(
+export function calculateExtraInterest(
   balances: AccountBalances,
   age: number,
 ): AccountBalances {
@@ -263,6 +263,8 @@ export function calculateCpfProjection(
   let totalContributed = 0;
   let totalInterestEarned = 0;
   let saClosed = false;
+  // FRS of the year the member turns 55; caps RA contributions after 55
+  let age55Frs = 0;
 
   for (let i = 0; i <= projectionYears; i++) {
     const projectedAge = currentAge + i;
@@ -306,7 +308,7 @@ export function calculateCpfProjection(
     // From 55 the SA share goes to the RA up to the FRS, then to the OA.
     // https://www.cpf.gov.sg/service/article/what-are-the-cpf-allocation-rates
     const creditedRaDist = saClosed
-      ? Math.min(yearlySaDist, Math.max(0, frs - balances.ra))
+      ? Math.min(yearlySaDist, Math.max(0, age55Frs - balances.ra))
       : 0;
     const creditedSaDist = saClosed ? 0 : yearlySaDist;
     const creditedOaDist =
@@ -346,6 +348,7 @@ export function calculateCpfProjection(
 
     if (!saClosed && projectedAge >= 55) {
       balances = performSaToRaConversion(balances, frs);
+      age55Frs = frs;
       saClosed = true;
     }
 

@@ -72,6 +72,8 @@ The core calculation happens in `src/lib/calculate-cpf-contribution.ts`:
 Career-long projection logic lives in `src/lib/calculate-cpf-projection.ts`:
 - Projects yearly balances across OA, SA, MA, and RA from the current age to a chosen end age
 - Applies CPF floor interest rates, extra interest tiers, BHS overflow handling, and the age 55 SA to RA conversion
+- Extra interest counts balances in CPF's order (RA, OA capped at $20,000, SA, MA). OA extra interest goes to SA below 55 and to RA from 55; SA, MA and RA extra interest stays in the account that earned it
+- From 55 the `SA` allocation key carries the RA share: it goes to the RA up to the FRS set at age 55, then to the OA
 - Supports optional housing withdrawals, annual voluntary top-ups, and OA to SA transfers
 - Returns `ProjectionResult` with yearly balances, milestone snapshots, and simplified CPF LIFE estimates
 
