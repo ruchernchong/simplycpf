@@ -115,7 +115,7 @@ pnpm test:coverage
 
 ## Developer Portal
 
-The application includes a comprehensive API documentation portal at `/docs` with:
+API documentation is hosted on [Docs7](https://docs.simplycpf.com), built from the `docs/` folder:
 
 - **Getting Started** - Quick start guide for developers
 - **API Reference** - Complete documentation for all 14 CPF endpoints
@@ -130,9 +130,8 @@ The site provides LLM-friendly endpoints following the [llms.txt specification](
 - `/index.md` - Markdown homepage overview
 - `/llms-full.txt` - Extended site reference and CPF background
 - `/cpf-rates.md` - Reference tables generated from application constants
-- `/docs/llms-full.txt` - Complete documentation in plain text format
 
-The homepage and `/docs` pages negotiate HTML or Markdown using the `Accept` header, honour quality values and return `406` when neither representation is acceptable. Both variants include `Vary: Accept, Accept-Encoding`. Missing URLs requested as Markdown return a real `404` with recovery links; browser requests retain the existing error page.
+The homepage negotiates HTML or Markdown using the `Accept` header, honour quality values and return `406` when neither representation is acceptable. Both variants include `Vary: Accept, Accept-Encoding`. Missing URLs requested as Markdown return a real `404` with recovery links; browser requests retain the existing error page.
 
 With `pnpm dev` running through Portless, verify public documents and CPF API operations with:
 
@@ -161,7 +160,6 @@ Search ranking also requires external indexing and brand signals. After deployme
 src/
 ├── app/                 # Next.js App Router (routes, layouts, API)
 │   ├── (main)/          # Product routes
-│   ├── (docs)/          # Developer portal (Fumadocs, URLs under /docs)
 │   └── api/             # REST API route handlers
 ├── components/          # Feature UI (folders match route names)
 │   ├── shared/          # SplitBar, Wordmark, Logo, ErrorFallback, …
@@ -178,7 +176,7 @@ src/
 ├── types/               # TypeScript type definitions
 ├── config/              # Application configuration
 └── proxy.ts             # Rate limit, CSP, LLM markdown negotiation
-docs/                    # Developer portal MDX content
+docs/                    # Developer portal (Docs7: docs.json, MDX, openapi.json)
 ```
 
 ## Contributing
