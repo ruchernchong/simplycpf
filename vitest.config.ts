@@ -23,7 +23,6 @@ export default defineConfig({
         "src/app/not-found.tsx",
         "src/app/providers.tsx",
         "src/app/**/layout.tsx",
-        "**/\\(docs\\)/**",
         "src/proxy.ts",
         "src/types/**",
         // OG/Favicon image generation
@@ -44,8 +43,6 @@ export default defineConfig({
         "src/components/pdf/**",
         // SEO components (static structured data)
         "src/components/seo/**",
-        // Search API (uses fumadocs library)
-        "src/app/api/search/**",
         // New route files (static markdown generation)
         "src/app/cpf-rates.md/**",
         // Engagement components (require browser APIs and context mocking)

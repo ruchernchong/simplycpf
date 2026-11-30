@@ -1,7 +1,4 @@
-import { createMDX } from "fumadocs-mdx/next";
 import type { NextConfig } from "next";
-
-const withMDX = createMDX();
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -13,7 +10,6 @@ const nextConfig: NextConfig = {
     browserToTerminal: "error",
     serverFunctions: true,
   },
-  serverExternalPackages: ["typescript", "twoslash"],
   typedRoutes: true,
   experimental: {
     mcpServer: true,
@@ -25,12 +21,22 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/developer",
-        destination: "/docs",
+        destination: "https://docs.simplycpf.com",
         permanent: true,
       },
       {
         source: "/developer/:path*",
-        destination: "/docs/:path*",
+        destination: "https://docs.simplycpf.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/docs",
+        destination: "https://docs.simplycpf.com",
+        permanent: true,
+      },
+      {
+        source: "/docs/:path*",
+        destination: "https://docs.simplycpf.com/:path*",
         permanent: true,
       },
     ];
@@ -38,11 +44,6 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       afterFiles: [
-        {
-          // Do not rewrite the Markdown handler's own /docs/llms.mdx URL.
-          source: "/docs/:path((?!llms\\.mdx$).*)\\.mdx",
-          destination: "/docs/llms.mdx/:path",
-        },
         {
           source: "/ph/static/:path*",
           destination: "https://eu-assets.i.posthog.com/static/:path*",
@@ -64,4 +65,4 @@ const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
 };
 
-export default withMDX(nextConfig);
+export default nextConfig;

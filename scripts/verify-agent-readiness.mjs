@@ -1,7 +1,6 @@
 /** Run against Portless: node scripts/verify-agent-readiness.mjs https://simplycpf.localhost */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readdirSync } from "node:fs";
 import { setTimeout } from "node:timers/promises";
 
 const origin = process.argv[2] || "https://simplycpf.localhost";
@@ -60,26 +59,18 @@ function markdown(path, status = 200) {
   assert.match(result.headers.get("vary") || "", /\bAccept\b/i);
   assert.match(result.body, /^# /);
   if (status === 404)
-    for (const link of ["/sitemap.xml", "/llms.txt", "/docs", "/openapi.json"])
+    for (const link of [
+      "/sitemap.xml",
+      "/llms.txt",
+      "docs.simplycpf.com",
+      "/openapi.json",
+    ])
       assert.ok(result.body.includes(link));
   return result;
 }
-for (const path of [
-  "/",
-  "/index.md",
-  "/docs",
-  "/docs/llms.mdx",
-  "/docs/getting-started",
-  "/docs/getting-started.mdx",
-  "/cpf-rates.md",
-])
+for (const path of ["/", "/index.md", "/cpf-rates.md"])
   check(`Markdown ${path}`, () => markdown(path));
-for (const path of [
-  "/agent-audit-missing",
-  "/nested/agent-audit-missing",
-  "/docs/agent-audit-missing",
-  "/docs/llms.mdx/agent-audit-missing",
-])
+for (const path of ["/agent-audit-missing", "/nested/agent-audit-missing"])
   check(`404 ${path}`, () => markdown(path, 404));
 check("HTML 404 preserves the product page", () => {
   const result = request("/agent-audit-missing", "text/html");
@@ -97,7 +88,6 @@ check("406 unsupported representation", () =>
 for (const path of [
   "/llms.txt",
   "/llms-full.txt",
-  "/docs/llms-full.txt",
   "/robots.txt",
   "/sitemap.xml",
   "/openapi.json",
@@ -108,15 +98,6 @@ for (const path of [
     assert.ok(result.body.length > 30);
     assert.ok(!result.body.includes("<!DOCTYPE html>"));
   });
-// Check every documentation page, including generated API pages.
-for (const file of readdirSync("docs", { recursive: true }).filter((file) =>
-  file.endsWith(".mdx"),
-)) {
-  const slug = file.replace(/(?:^|\/)index\.mdx$/, "").replace(/\.mdx$/, "");
-  check(`Documentation ${file}`, () =>
-    markdown(`/docs/llms.mdx${slug ? `/${slug}` : ""}`),
-  );
-}
 const spec = JSON.parse(request("/openapi.json").body);
 for (const [path, methods] of Object.entries(spec.paths)) {
   for (const [method, operation] of Object.entries(methods)) {

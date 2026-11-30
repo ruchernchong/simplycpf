@@ -30,7 +30,12 @@ describe("page content negotiation", () => {
     expect(response.headers.get("vary")).toBe("Accept, Accept-Encoding");
     expect(response.headers.get("x-robots-tag")).toBe("noindex");
     const body = await response.text();
-    for (const path of ["/sitemap.xml", "/llms.txt", "/docs", "/openapi.json"])
+    for (const path of [
+      "/sitemap.xml",
+      "/llms.txt",
+      "docs.simplycpf.com",
+      "/openapi.json",
+    ])
       expect(body).toContain(path);
   });
 });

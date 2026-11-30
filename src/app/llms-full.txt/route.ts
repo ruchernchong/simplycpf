@@ -198,9 +198,9 @@ For an employee with monthly income I, age group G, and ceiling C:
 
 ## Developer Portal
 
-- [Developer Portal](${BASE_URL}/docs): API documentation for integrating CPF calculations into applications
-- [Getting Started](${BASE_URL}/docs/getting-started): Quick start guide for using the API
-- [API Reference](${BASE_URL}/docs/api): Complete API documentation
+- [Developer Portal](https://docs.simplycpf.com): API documentation for integrating CPF calculations into applications
+- [Getting Started](https://docs.simplycpf.com/getting-started): Quick start guide for using the API
+- [API Reference](https://docs.simplycpf.com/api): Complete API documentation
 
 ## API Endpoints
 
@@ -222,7 +222,7 @@ For an employee with monthly income I, age group G, and ceiling C:
 ## Machine-Readable Data
 
 - [CPF Rates (Markdown)](${BASE_URL}/cpf-rates.md): Complete CPF contribution rates, distribution rates, interest rates, and ceiling timeline in machine-readable markdown
-- [LLMs Full Text](${BASE_URL}/docs/llms-full.txt): Complete documentation content in plain text format for LLMs
+- [LLMs Full Text](https://docs.simplycpf.com/llms-full.txt): Complete documentation content in plain text format for LLMs
 
 ## About SimplyCPF
 
