@@ -119,7 +119,7 @@ API documentation is hosted on [Docs7](https://docs.simplycpf.com), built from t
 
 - **Getting Started** - Quick start guide for developers
 - **API Reference** - Complete documentation for all 14 CPF endpoints
-- **Examples** - Code samples in JavaScript/TypeScript and Python
+- **[Examples](https://docs.simplycpf.com/examples)** - Code samples in JavaScript/TypeScript and Python, including contribution calculations, batch processing, OA/SA/MA distribution rates by age and multi-year projections
 - **Changelog** - Version history and updates
 
 ### LLM Integration
