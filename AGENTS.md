@@ -17,7 +17,8 @@ A Next.js 16.3 application that calculates CPF (Central Provident Fund) contribu
 - `pnpm test` - Run tests once with coverage
 - `pnpm test:watch` - Run tests in watch mode
 - `pnpm test:coverage` - Run tests with coverage report
-- `pnpm generate:docs` - Generate API documentation
+
+CI (`.github/workflows/release.yml`) uses a single `pnpm/setup` step that installs pnpm and Node.js from `devEngines` in `package.json`, runs `pnpm install` and caches the pnpm store (`cache: true`). Keep `devEngines` as the source of truth for both versions.
 
 ## Code Style
 - **Language**: Use English (Singapore) spelling across documentation and copy
@@ -98,14 +99,13 @@ Career-long projection logic lives in `src/lib/calculate-cpf-projection.ts`:
 ### Route Groups
 The application uses Next.js route groups for organisation:
 - `(main)` - Main application routes (home, calculator, cpf-at-55, accrued-interest, what-if, cpf-life, cpf-cheat-sheet, cpf-check, projection, retirement-readiness, about, privacy, interest-rates, investments, faq)
-- `(docs)` - Developer portal routes powered by Fumadocs (URLs under `/docs`)
 
 ### Developer Portal
-Documentation site powered by Fumadocs at `/docs` (`/developer` permanently redirects to `/docs`):
-- **Configuration**: `source.config.ts` defines MDX processing with Twoslash support
-- **Content**: MDX files in `content/docs/` organised by category (api, examples, changelog)
-- **Features**: Interactive API documentation with TypeScript code examples, syntax highlighting with Twoslash
-- **Proxy**: `src/proxy.ts` handles rate limiting, CSP, and LLM markdown negotiation (`/` → `/index.md`, `/docs` → `/docs/llms.mdx`)
+Hosted by Docs7 at `https://docs.simplycpf.com`, built from `docs/` on `main`:
+- **Configuration**: `docs/docs.json` (Mintlify-compatible Docs7 format) defines navigation, branding and the OpenAPI source
+- **Content**: MDX files in `docs/` organised by category (api, examples, changelog); endpoint pages use `openapi: "METHOD /path"` frontmatter against `docs/openapi.json`
+- **Agent endpoints**: Docs7 serves `llms.txt`, `llms-full.txt`, `.md` pages, search and the sitemap for the docs site
+- **Proxy**: `src/proxy.ts` handles rate limiting, CSP, and LLM markdown negotiation for the homepage (`/` → `/index.md`)
 
 ### Next.js Configuration
 Key `next.config.ts` settings:
@@ -117,7 +117,7 @@ Key `next.config.ts` settings:
 - **MCP Server**: `experimental.mcpServer` enables the Next.js Model Context Protocol server
 - **Strict Route Types**: `experimental.strictRouteTypes` type-checks App Router page props
 - **Logging**: `logging.browserToTerminal` forwards browser errors to terminal; `logging.serverFunctions` logs server action execution in dev
-- **Cache Components / Instant Navigations**: Do **not** enable `cacheComponents` or `partialPrefetching`. Assessed as unnecessary: almost all product pages are already prerendered static shells with client-side Zustand/nuqs calculator islands; there are no server-dynamic holes (`cookies()` / `headers()` / uncached fetch) for Cache Components to stream around, and Partial Prefetching would add little UX gain on fully static pages while risking thinner `/docs` catch-all navigations. Revisit only when all of these hold: real server-driven UI in pages, route `loading.tsx`/Suspense shells for key navigations, documented static-heavy Partial Prefetching support, and a measured `cacheComponents`-only trial before any `partialPrefetching` opt-in.
+- **Cache Components / Instant Navigations**: Do **not** enable `cacheComponents` or `partialPrefetching`. Assessed as unnecessary: almost all product pages are already prerendered static shells with client-side Zustand/nuqs calculator islands; there are no server-dynamic holes (`cookies()` / `headers()` / uncached fetch) for Cache Components to stream around, and Partial Prefetching would add little UX gain on fully static pages. Revisit only when all of these hold: real server-driven UI in pages, route `loading.tsx`/Suspense shells for key navigations, documented static-heavy Partial Prefetching support, and a measured `cacheComponents`-only trial before any `partialPrefetching` opt-in.
 
 ### API Routes
 RESTful API endpoints under `/api/cpf/` provide programmatic access to CPF calculations:
@@ -128,22 +128,19 @@ RESTful API endpoints under `/api/cpf/` provide programmatic access to CPF calcu
 - **Investment**: `/investment-comparison`
 
 Other API routes:
-- `/api/search` - Full-text search across documentation
 - `/api/resources/cpf-cheat-sheet` - Generates the public cheat sheet PDF
 
 ### LLM Integration Routes
 Routes for AI/LLM consumption following the llms.txt specification:
 - `/llms.txt` - Concise agent index following the llms.txt file-list format, including when-to-use guidance
-- `/openapi.json` - Public OpenAPI 3.1 document, imported from the same root `openapi.json` used by Fumadocs
+- `/openapi.json` - Public OpenAPI 3.1 document, imported from `docs/openapi.json`, the same file Docs7 renders
 - `/index.md` - Markdown homepage overview using shared CPF constants
 - `/llms-full.txt` - Extended site reference previously served in llms.txt
 - `/agent-not-found.md` - Markdown 404 recovery body; fallback rewrite applies only after filesystem and dynamic routes fail
-- `/docs/llms-full.txt` - Complete documentation in plain text
-- `/docs/llms.mdx/[...slug]` - Individual documentation pages in MDX format
 
-Negotiated HTML and Markdown responses include `Vary: Accept, Accept-Encoding`. `src/lib/markdown-response.ts` handles media-range specificity, quality values and recovery bodies. Proxy overwrites the internal `x-simplycpf-markdown` request header before the fallback rewrite; it does not change RSC navigation. Keep `/docs/*.mdx` aliases from rewriting the Markdown handler itself.
+Negotiated HTML and Markdown responses include `Vary: Accept, Accept-Encoding`. `src/lib/markdown-response.ts` handles media-range specificity, quality values and recovery bodies. Proxy overwrites the internal `x-simplycpf-markdown` request header before the fallback rewrite; it does not change RSC navigation.
 
-Run `node scripts/verify-agent-readiness.mjs https://simplycpf.localhost` with Portless running to verify all machine-readable documents, documentation pages and CPF API operations. Production canonical identity defaults to the apex domain, development follows `PORTLESS_URL`, and `NEXT_PUBLIC_BASE_URL` remains an explicit override.
+Run `node scripts/verify-agent-readiness.mjs https://simplycpf.localhost` with Portless running to verify all machine-readable documents and CPF API operations. Production canonical identity defaults to the apex domain, development follows `PORTLESS_URL`, and `NEXT_PUBLIC_BASE_URL` remains an explicit override.
 
 ### Custom Hooks
 Located in `src/hooks/`:

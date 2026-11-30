@@ -1,4 +1,4 @@
-import specification from "../../../openapi.json";
+import specification from "../../../docs/openapi.json";
 
 export function GET(): Response {
   return Response.json(specification);

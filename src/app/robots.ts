@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
       // /ph/ is the first-party PostHog proxy, analytics plumbing, not content.
-      disallow: ["/api/", "/docs/og/", "/ph/"],
+      disallow: ["/api/", "/ph/"],
     },
     sitemap: `${BASE_URL}/sitemap.xml`,
   };

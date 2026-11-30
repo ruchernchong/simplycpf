@@ -2,11 +2,6 @@
 @import "@heroui/styles";
 @import "@heroui-pro/react/css";
 
-@import "fumadocs-ui/css/neutral.css";
-@import "fumadocs-ui/css/preset.css";
-@import "fumadocs-twoslash/twoslash.css";
-@import "fumadocs-openapi/css/preset.css";
-
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*

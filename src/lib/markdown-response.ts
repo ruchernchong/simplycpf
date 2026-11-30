@@ -14,7 +14,7 @@ export function markdownResponse(body: string, status = 200): Response {
 
 export function markdownNotFound(): Response {
   return markdownResponse(
-    `# 404 — Page not found\n\nThis URL does not exist on SimplyCPF. Find a valid page or API operation here:\n\n- [Sitemap](${BASE_URL}/sitemap.xml)\n- [Agent guidance](${BASE_URL}/llms.txt)\n- [Documentation](${BASE_URL}/docs)\n- [OpenAPI specification](${BASE_URL}/openapi.json)\n`,
+    `# 404 — Page not found\n\nThis URL does not exist on SimplyCPF. Find a valid page or API operation here:\n\n- [Sitemap](${BASE_URL}/sitemap.xml)\n- [Agent guidance](${BASE_URL}/llms.txt)\n- [Documentation](https://docs.simplycpf.com)\n- [OpenAPI specification](${BASE_URL}/openapi.json)\n`,
     404,
   );
 }

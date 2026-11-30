@@ -17,7 +17,7 @@ describe("Footer", () => {
     ).toBe("/about");
     expect(
       screen.getByText("Developer API").closest("a")?.getAttribute("href"),
-    ).toBe("/docs");
+    ).toBe("https://docs.simplycpf.com");
     expect(screen.getByText("Privacy").closest("a")?.getAttribute("href")).toBe(
       "/privacy",
     );

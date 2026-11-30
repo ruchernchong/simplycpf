@@ -1,3 +1,9 @@
+## [1.23.1](https://github.com/ruchernchong/simplycpf/compare/v1.23.0...v1.23.1) (2026-11-30)
+
+### Bug Fixes
+
+* use HeroUI Pro subpath imports ([0043d37](https://github.com/ruchernchong/simplycpf/commit/0043d37a2d98263114479b3621504fb8df68bda6))
+
 ## [1.23.0](https://github.com/ruchernchong/simplycpf/compare/v1.22.2...v1.23.0) (2026-08-03)
 
 ### Features

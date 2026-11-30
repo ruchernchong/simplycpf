@@ -4,7 +4,7 @@ import { Wordmark } from "@/components/shared/wordmark";
 
 const primaryLinks: { href: Route; label: string }[] = [
   { href: "/about" as Route, label: "Methodology" },
-  { href: "/docs" as Route, label: "Developer API" },
+  { href: "https://docs.simplycpf.com" as Route, label: "Developer API" },
   { href: "/privacy" as Route, label: "Privacy" },
 ];
 

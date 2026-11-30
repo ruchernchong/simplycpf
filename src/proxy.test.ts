@@ -16,15 +16,8 @@ describe("agent-aware proxy", () => {
   );
   it.each([
     ["/", "text/markdown", "/index.md"],
-    ["/docs", "text/markdown", "/docs/llms.mdx"],
-    [
-      "/docs/getting-started",
-      "text/markdown",
-      "/docs/llms.mdx/getting-started",
-    ],
     ["/", "text/html", null],
     ["/", "text/html;q=1,text/markdown;q=0.2", null],
-    ["/docs/llms.mdx", "text/markdown", null],
     ["/api/cpf/ceiling", "text/markdown", null],
   ])("negotiates %s with %s", async (path, accept, rewrite) => {
     const response = await proxy(

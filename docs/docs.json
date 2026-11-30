@@ -1,0 +1,86 @@
+{
+  "$schema": "https://context7.com/schema/docs7.json",
+  "name": "SimplyCPF Developer Portal",
+  "description": "Build applications with the SimplyCPF API",
+  "colors": {
+    "primary": "#2C5F45",
+    "light": "#6FB88F",
+    "dark": "#1C4230"
+  },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg",
+    "href": "https://simplycpf.com"
+  },
+  "favicon": "/favicon.svg",
+  "api": {
+    "openapi": "openapi.json"
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Getting Started",
+        "pages": ["index", "getting-started"]
+      },
+      {
+        "group": "API Reference",
+        "pages": [
+          "api/index",
+          {
+            "group": "Calculation",
+            "pages": [
+              "api/calculation/index",
+              "api/calculation/calculateCpf",
+              "api/calculation/calculateCpfBatch",
+              "api/calculation/calculateProjection"
+            ]
+          },
+          {
+            "group": "Age Groups",
+            "pages": [
+              "api/age-groups/index",
+              "api/age-groups/getAgeGroups",
+              "api/age-groups/findAgeGroup",
+              "api/age-groups/getAgeFromBirthdate"
+            ]
+          },
+          {
+            "group": "Income Ceiling",
+            "pages": [
+              "api/ceiling/index",
+              "api/income-ceiling/getCeiling",
+              "api/income-ceiling/getCeilingTimeline"
+            ]
+          },
+          {
+            "group": "Interest Rates",
+            "pages": [
+              "api/interest-rates/index",
+              "api/interest-rates/getInterestRates",
+              "api/interest-rates/calculateSmra",
+              "api/interest-rates/getInterestRateTrend"
+            ]
+          },
+          {
+            "group": "Investment",
+            "pages": [
+              "api/investment/index",
+              "api/investment/compareInvestments"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Resources",
+        "pages": ["examples/index", "changelog"]
+      }
+    ]
+  },
+  "navbar": {
+    "primary": {
+      "type": "button",
+      "label": "SimplyCPF",
+      "href": "https://simplycpf.com"
+    }
+  }
+}
