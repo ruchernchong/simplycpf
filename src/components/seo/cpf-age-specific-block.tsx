@@ -10,7 +10,7 @@ interface CpfAgeSpecificBlockProps {
 
 async function CpfAgeSpecificBlock({ ageGroup }: CpfAgeSpecificBlockProps) {
   "use cache";
-  cacheLife("days");
+  cacheLife("max");
 
   const employeeRate = ageGroup.contributionRate.employee;
   const employerRate = ageGroup.contributionRate.employer;

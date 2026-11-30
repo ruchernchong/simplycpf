@@ -9,7 +9,7 @@ import { formatNumber } from "@/lib/format";
 
 async function CpfRetirementSumsBlock() {
   "use cache";
-  cacheLife("days");
+  cacheLife("max");
 
   const currentYear = new Date().getFullYear();
   const sums = getRetirementSumsForYear(currentYear);

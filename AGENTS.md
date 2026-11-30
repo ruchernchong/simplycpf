@@ -121,7 +121,7 @@ Key `next.config.ts` settings:
 - **Logging**: `logging.browserToTerminal` forwards browser errors to terminal; `logging.serverFunctions` logs server action execution in dev
 - **Cache Components / Partial Prefetching**: `cacheComponents: true` (Partial Prerendering) and `partialPrefetching: true` are on. Rules that keep the build passing:
   - No `revalidate`, `dynamic` or `fetchCache` route segment exports; they are rejected under Cache Components
-  - No clock reads (`new Date()`, `Date.now()`) during prerender. Server components that need the current year use `"use cache"` with `cacheLife("days")` (see `src/components/seo/cpf-retirement-sums-block.tsx`); client code defers them to an effect or skips them when there is no input (see `CpfStoreProvider`, `selectAge`)
+  - No clock reads (`new Date()`, `Date.now()`) during prerender. Server components that need the current year use `"use cache"` with `cacheLife("max")` (see `src/components/seo/cpf-retirement-sums-block.tsx`); client code defers them to an effect or skips them when there is no input (see `CpfStoreProvider`, `selectAge`)
   - `searchParams` reads go behind `<Suspense>` (see `/calculator`, the only `◐` route); every other page stays fully static
   - Uncached I/O such as `readFile` in OG image routes goes in a `"use cache"` function, or the route turns dynamic
 
