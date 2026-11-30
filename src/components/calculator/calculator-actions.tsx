@@ -8,6 +8,7 @@ import {
   CPF_ACCOUNT_MAP,
   CPF_ADDITIONAL_WAGE_CEILING,
   CPF_INCOME_CEILING,
+  LATEST_INCOME_CEILING_DATE,
 } from "@/constants";
 import { useCpfStore } from "@/hooks/use-cpf-store";
 import { calculateCpfContribution } from "@/lib/calculate-cpf-contribution";
@@ -15,7 +16,6 @@ import {
   selectAge,
   selectAgeGroup,
   selectFormStep,
-  selectLatestIncomeCeilingDate,
   selectMonthlyGrossIncome,
 } from "@/stores/selectors";
 import {
@@ -28,7 +28,6 @@ export function CalculatorActions() {
   const [isCopied, setIsCopied] = useState(false);
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
 
-  const ceilingDate = useCpfStore(selectLatestIncomeCeilingDate);
   const formStep = useCpfStore(selectFormStep);
   const income = useCpfStore(selectMonthlyGrossIncome);
   const age = useCpfStore(selectAge);
@@ -57,10 +56,10 @@ export function CalculatorActions() {
             income,
             age,
             ageGroup,
-            ceilingDate,
+            ceilingDate: LATEST_INCOME_CEILING_DATE,
             isIllustrative: false,
           })
-        : buildIllustrativeFigures(ceilingDate);
+        : buildIllustrativeFigures(LATEST_INCOME_CEILING_DATE);
 
     const previousDate = findPreviousCeilingDate(figures.ceilingDate);
     const previousResult = calculateCpfContribution(

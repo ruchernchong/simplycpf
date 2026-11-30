@@ -61,7 +61,6 @@ export interface FAQ {
 
 // Interface for user settings
 export interface Settings {
-  shouldStoreInput: boolean;
   monthlyGrossIncome: number;
   birthDate: string;
   citizenshipStatus: CitizenshipStatus;

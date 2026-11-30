@@ -18,16 +18,14 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Eyebrow } from "@/components/shared/section-header";
 import { SplitBar } from "@/components/shared/split-bar";
+import { LATEST_INCOME_CEILING_DATE } from "@/constants";
 import { useCpfStore } from "@/hooks/use-cpf-store";
 import { calculateCpfContribution } from "@/lib/calculate-cpf-contribution";
 import { convertBirthDateToAge } from "@/lib/convert-birth-date-to-age";
 import { formatDateInput, isValidDateFormat } from "@/lib/date-utils";
 import { findAgeGroup } from "@/lib/find-age-group";
 import { formatCurrency } from "@/lib/format";
-import {
-  selectAgeGroup,
-  selectLatestIncomeCeilingDate,
-} from "@/stores/selectors";
+import { selectAgeGroup } from "@/stores/selectors";
 import type { AgeGroup, CitizenshipStatus } from "@/types";
 
 /** Illustrative figures shown before anyone types anything. */
@@ -67,7 +65,6 @@ export function HomeHero() {
     (state) => state.settings.citizenshipStatus,
   );
   const storeAgeGroup = useCpfStore(selectAgeGroup);
-  const ceilingDate = useCpfStore(selectLatestIncomeCeilingDate);
 
   const setIncome = useCpfStore((state) => state.setIncome);
   const setBirthDate = useCpfStore((state) => state.setBirthDate);
@@ -85,7 +82,9 @@ export function HomeHero() {
   const gross = hasIncome ? monthlyGrossIncome : EXAMPLE_INCOME;
   const isExample = !(hasBirthDate && hasIncome);
 
-  const result = calculateCpfContribution(gross, ceilingDate, { ageGroup });
+  const result = calculateCpfContribution(gross, LATEST_INCOME_CEILING_DATE, {
+    ageGroup,
+  });
   const { employee, employer, totalContribution } = result.contribution;
   const takeHome = result.afterCpfContribution;
   const totalPackage = gross + employer;
