@@ -1,3 +1,11 @@
+## [1.23.3](https://github.com/ruchernchong/simplycpf/compare/v1.23.2...v1.23.3) (2026-11-30)
+
+### Bug Fixes
+
+* cap post-55 ra contributions at age-55 frs ([dc2753e](https://github.com/ruchernchong/simplycpf/commit/dc2753e08d1628f87575f8fcd0cab8247b7d37da))
+* route cpf extra interest and post-55 contributions correctly ([891c0ba](https://github.com/ruchernchong/simplycpf/commit/891c0bae068a9afeca15723300464b34d88055ca))
+* use cohort frs when projection starts after 55 ([f57088e](https://github.com/ruchernchong/simplycpf/commit/f57088e9ecae3c6b910ccfc9812d2b2748809d45))
+
 ## [1.23.2](https://github.com/ruchernchong/simplycpf/compare/v1.23.1...v1.23.2) (2026-11-30)
 
 ### Performance Improvements
