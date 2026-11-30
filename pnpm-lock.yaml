@@ -2169,9 +2169,6 @@ packages:
     peerDependencies:
       '@upstash/redis': ^1.41.1
 
-  '@upstash/redis@1.38.3':
-    resolution: {integrity: sha512-vtS0BonQHU6kDSWvHTISh+LOuLIEk+jeMXebv20CDJ/aHGOG085SGa8OpI+I+Ow8WgPFhqH23XG8kQ2LXXRnag==}
-
   '@upstash/redis@1.41.1':
     resolution: {integrity: sha512-HT5ixMRbylOM058GETYbh1DKV0Q5qL5bRf7YpOzpp3VR2YZNoYqsWznPvFWNFQEBTPcGANWoCDvA1+M2f6ub4w==}
 
@@ -6909,16 +6906,12 @@ snapshots:
 
   '@upstash/core-analytics@0.0.10':
     dependencies:
-      '@upstash/redis': 1.38.3
+      '@upstash/redis': 1.41.1
 
   '@upstash/ratelimit@2.2.3(@upstash/redis@1.41.1)':
     dependencies:
       '@upstash/core-analytics': 0.0.10
       '@upstash/redis': 1.41.1
-
-  '@upstash/redis@1.38.3':
-    dependencies:
-      uncrypto: 0.1.3
 
   '@upstash/redis@1.41.1':
     dependencies:
