@@ -347,8 +347,10 @@ export function calculateCpfProjection(
     balances = transferResult;
 
     if (!saClosed && projectedAge >= 55) {
-      balances = performSaToRaConversion(balances, frs);
-      age55Frs = frs;
+      age55Frs = getRetirementSumsForYear(
+        projectedYear - (projectedAge - 55),
+      ).frs;
+      balances = performSaToRaConversion(balances, age55Frs);
       saClosed = true;
     }
 
