@@ -1,3 +1,9 @@
+## [1.23.5](https://github.com/ruchernchong/simplycpf/compare/v1.23.4...v1.23.5) (2026-11-30)
+
+### Bug Fixes
+
+* resolve income ceiling in force on the requested date ([dd4d250](https://github.com/ruchernchong/simplycpf/commit/dd4d25094c86a0e0c3656394108e544194acf38b))
+
 ## [1.23.4](https://github.com/ruchernchong/simplycpf/compare/v1.23.3...v1.23.4) (2026-11-30)
 
 ### Performance Improvements
