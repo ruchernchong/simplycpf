@@ -1,3 +1,11 @@
+## [1.23.4](https://github.com/ruchernchong/simplycpf/compare/v1.23.3...v1.23.4) (2026-11-30)
+
+### Performance Improvements
+
+* cache year blocks with max profile ([29430cc](https://github.com/ruchernchong/simplycpf/commit/29430cccad833fc245f0b881b4848270c77113cb))
+* drop ceiling date effect ([b49c3f8](https://github.com/ruchernchong/simplycpf/commit/b49c3f8d6c1d6c45c9423aa69b2f2c74e072c54e))
+* enable cache components ([1cbad52](https://github.com/ruchernchong/simplycpf/commit/1cbad52030a46944a8d513d592b734a2f5c67b3c))
+
 ## [1.23.3](https://github.com/ruchernchong/simplycpf/compare/v1.23.2...v1.23.3) (2026-11-30)
 
 ### Bug Fixes
