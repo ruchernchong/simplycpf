@@ -8,10 +8,10 @@ export function AllocationByAge() {
   return (
     <Card>
       <Card.Header>
-        <Card.Title className="font-semibold text-base tracking-tight">
+        <Card.Title className="text-base font-semibold tracking-tight">
           Where each dollar is allocated, by age
         </Card.Title>
-        <Card.Description className="text-[12.5px] text-muted">
+        <Card.Description className="text-muted text-[12.5px]">
           OA dark · SA mid · MediSave pale
         </Card.Description>
       </Card.Header>
@@ -22,7 +22,7 @@ export function AllocationByAge() {
 
             return (
               <li key={group.description} className="flex items-center gap-4">
-                <span className="w-[150px] shrink-0 text-[12.5px] text-muted">
+                <span className="text-muted w-[150px] shrink-0 text-[12.5px]">
                   {group.description}
                 </span>
                 <SplitBar
@@ -37,7 +37,7 @@ export function AllocationByAge() {
                     formatPercentage(value, { decimalPlaces: 1 })
                   }
                 />
-                <span className="w-[112px] shrink-0 text-right font-mono text-[11.5px] text-muted">
+                <span className="text-muted w-[112px] shrink-0 text-right font-mono text-[11.5px]">
                   {formatNumber(OA * 100, 1)} / {formatNumber(SA * 100, 1)} /{" "}
                   {formatNumber(MA * 100, 1)}
                 </span>
@@ -47,7 +47,7 @@ export function AllocationByAge() {
         </ul>
       </Card.Content>
       <Card.Footer>
-        <p className="text-[12.5px] text-muted leading-relaxed">
+        <p className="text-muted text-[12.5px] leading-relaxed">
           For members aged 55 and above the middle share goes to the Retirement
           Account, since the Special Account no longer receives contributions.
         </p>

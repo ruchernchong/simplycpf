@@ -53,15 +53,15 @@ export function HomeConfusions() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {confusions.map((confusion) => (
           <Link key={confusion.eyebrow} className="group" href={confusion.href}>
-            <Card className="h-full transition-colors group-hover:border-accent">
+            <Card className="group-hover:border-accent h-full transition-colors">
               <Card.Header className="flex flex-1 flex-col gap-2">
-                <span className="font-mono text-[10px] text-muted uppercase tracking-[0.12em]">
+                <span className="text-muted font-mono text-[10px] tracking-[0.12em] uppercase">
                   {confusion.eyebrow}
                 </span>
-                <Card.Title className="font-semibold text-[15px]">
+                <Card.Title className="text-[15px] font-semibold">
                   {confusion.title}
                 </Card.Title>
-                <Card.Description className="text-[13px] text-muted leading-relaxed">
+                <Card.Description className="text-muted text-[13px] leading-relaxed">
                   {confusion.body}
                 </Card.Description>
               </Card.Header>

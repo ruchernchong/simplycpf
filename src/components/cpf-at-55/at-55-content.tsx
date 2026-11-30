@@ -99,7 +99,7 @@ function AccountRow({
     <Surface
       className={cn(
         "flex flex-col gap-2 rounded-lg p-4",
-        highlight && "border border-accent/25 bg-accent/10",
+        highlight && "border-accent/25 bg-accent/10 border",
       )}
       variant={highlight ? "transparent" : "tertiary"}
     >
@@ -112,9 +112,9 @@ function AccountRow({
           >
             <Chip.Label className={MONO_LABEL}>{code}</Chip.Label>
           </Chip>
-          <span className="font-medium text-sm">{label}</span>
+          <span className="text-sm font-medium">{label}</span>
         </span>
-        <span className="font-semibold text-lg tracking-tight">
+        <span className="text-lg font-semibold tracking-tight">
           {money(amount)}
         </span>
       </div>
@@ -141,7 +141,7 @@ function MovesDivider(): ReactNode {
         orientation="vertical"
         variant="secondary"
       />
-      <span className={cn(MONO_LABEL, "whitespace-nowrap text-muted")}>
+      <span className={cn(MONO_LABEL, "text-muted whitespace-nowrap")}>
         moves
       </span>
       <Separator className="flex-1 md:hidden" variant="secondary" />
@@ -158,7 +158,7 @@ function BalancesCard({ figures }: { figures: At55Figures }): ReactNode {
   return (
     <Card>
       <Card.Header className="flex flex-wrap items-start justify-between gap-4">
-        <Card.Title className="font-semibold text-base tracking-tight">
+        <Card.Title className="text-base font-semibold tracking-tight">
           Your projected balances the day before, and the day after
         </Card.Title>
         <span className={cn(MONO_LABEL, "text-muted")}>
@@ -214,7 +214,7 @@ function BalancesCard({ figures }: { figures: At55Figures }): ReactNode {
           </div>
         </div>
         <Surface
-          className="rounded-lg p-4 text-[13px] text-muted leading-relaxed"
+          className="text-muted rounded-lg p-4 text-[13px] leading-relaxed"
           variant="tertiary"
         >
           Nothing is lost in the move: the same {money(figures.total)} is still
@@ -255,7 +255,7 @@ function ChangedCard(): ReactNode {
   return (
     <Card>
       <Card.Header>
-        <Card.Title className="font-semibold text-base tracking-tight">
+        <Card.Title className="text-base font-semibold tracking-tight">
           What changed, and what did not
         </Card.Title>
         <Card.Description className="text-muted text-sm leading-relaxed">
@@ -314,7 +314,7 @@ function RetirementSumsCard({ figures }: { figures: At55Figures }): ReactNode {
   return (
     <Card>
       <Card.Header>
-        <Card.Title className="font-semibold text-base tracking-tight">
+        <Card.Title className="text-base font-semibold tracking-tight">
           The three retirement sums, in your cohort's dollars
         </Card.Title>
         <Card.Description className="text-muted text-sm leading-relaxed">
@@ -346,7 +346,7 @@ function RetirementSumsCard({ figures }: { figures: At55Figures }): ReactNode {
                 </span>
                 <span
                   className={cn(
-                    "font-semibold text-lg tracking-tight",
+                    "text-lg font-semibold tracking-tight",
                     row.highlight && "text-accent",
                   )}
                 >
@@ -357,7 +357,7 @@ function RetirementSumsCard({ figures }: { figures: At55Figures }): ReactNode {
             </li>
           ))}
         </ul>
-        <p className="max-w-[64ch] text-[12px] text-muted leading-relaxed">
+        <p className="text-muted max-w-[64ch] text-[12px] leading-relaxed">
           Sums for the cohort turning 55 in {figures.year55}, projected from
           published figures at 3.5% a year beyond 2026. Balances projected from
           a zero starting balance today, with your salary held flat; housing use
@@ -378,7 +378,7 @@ function PromptCard({
   return (
     <Card>
       <Card.Header>
-        <Card.Title className="font-semibold text-base tracking-tight">
+        <Card.Title className="text-base font-semibold tracking-tight">
           {title}
         </Card.Title>
       </Card.Header>

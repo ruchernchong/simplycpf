@@ -27,6 +27,7 @@ A modern web application to calculate CPF (Central Provident Fund) contributions
 ## About
 
 Following the Ministry of Finance announcement at Singapore Budget 2023 (13 February 2023), the CPF income ceiling is being progressively raised:
+
 - **Previous ceiling**: $6,000 (before September 2023)
 - **Current target**: $8,000 (by September 2026)
 
@@ -125,6 +126,7 @@ API documentation is hosted on [Docs7](https://docs.simplycpf.com), built from t
 ### LLM Integration
 
 The site provides LLM-friendly endpoints following the [llms.txt specification](https://llmstxt.org/):
+
 - `/llms.txt` - Agent index with when-to-use guidance, API examples and limits
 - `/openapi.json` - OpenAPI 3.1 specification for all 14 public CPF endpoints
 - `/index.md` - Markdown homepage overview
@@ -145,14 +147,14 @@ Search ranking also requires external indexing and brand signals. After deployme
 
 ### API Endpoints
 
-| Category | Endpoints |
-|----------|-----------|
-| Calculation | `/calculate`, `/calculate/batch`, `/projection` |
-| Age Groups | `/age-groups`, `/age-group/find`, `/age/from-birthdate` |
-| Retirement reference | `/retirement-sums`, `/bhs` |
-| Income Ceiling | `/ceiling`, `/ceiling/timeline` |
-| Interest Rates | `/interest-rates`, `/interest-rates/smra`, `/interest-rates/trend` |
-| Investment | `/investment-comparison` |
+| Category             | Endpoints                                                          |
+| -------------------- | ------------------------------------------------------------------ |
+| Calculation          | `/calculate`, `/calculate/batch`, `/projection`                    |
+| Age Groups           | `/age-groups`, `/age-group/find`, `/age/from-birthdate`            |
+| Retirement reference | `/retirement-sums`, `/bhs`                                         |
+| Income Ceiling       | `/ceiling`, `/ceiling/timeline`                                    |
+| Interest Rates       | `/interest-rates`, `/interest-rates/smra`, `/interest-rates/trend` |
+| Investment           | `/investment-comparison`                                           |
 
 ## Project Structure
 

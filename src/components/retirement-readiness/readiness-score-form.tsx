@@ -52,14 +52,14 @@ export default function ReadinessScoreForm() {
               setFormError(null);
             }}
           >
-            <Label className="col-span-full font-semibold text-foreground">
+            <Label className="text-foreground col-span-full font-semibold">
               {question.label}
             </Label>
             {question.options.map((choice) => (
               <RadioButtonGroup.Item key={choice.value} value={choice.value}>
                 <RadioButtonGroup.Indicator />
                 <RadioButtonGroup.ItemContent className="flex flex-col gap-2">
-                  <span className="font-medium text-foreground">
+                  <span className="text-foreground font-medium">
                     {choice.label}
                   </span>
                   <span className="text-muted text-sm">

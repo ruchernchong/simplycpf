@@ -34,7 +34,7 @@ async function CpfLifeDefinitionBlock() {
             When you turn 65, you can start receiving monthly payouts from your
             CPF LIFE plan. The amount you receive depends on:
           </p>
-          <ul className="flex flex-col gap-2 text-muted">
+          <ul className="text-muted flex flex-col gap-2">
             <li>
               <strong>Your Retirement Account (RA) balance</strong>, built from
               CPF savings and top-ups

@@ -29,13 +29,13 @@ function CpfInterestTiersBlock() {
           <div className="grid gap-4 md:grid-cols-2">
             <KPI className="gap-2">
               <KPI.Header>
-                <KPI.Title className="font-semibold text-sm">
+                <KPI.Title className="text-sm font-semibold">
                   Under Age 55
                 </KPI.Title>
               </KPI.Header>
               <KPI.Content>
                 <KPI.Value
-                  className="font-bold text-2xl text-foreground"
+                  className="text-foreground text-2xl font-bold"
                   locale="en-SG"
                   maximumFractionDigits={0}
                   signDisplay="always"
@@ -43,7 +43,7 @@ function CpfInterestTiersBlock() {
                   value={CPF_EXTRA_INTEREST_RATE}
                 />
               </KPI.Content>
-              <KPI.Footer className="flex flex-col gap-2 text-muted text-sm">
+              <KPI.Footer className="text-muted flex flex-col gap-2 text-sm">
                 <span>
                   On the first S${formatNumber(CPF_EXTRA_INTEREST_CAP)} of
                   combined OA + SA + MA balances
@@ -60,14 +60,14 @@ function CpfInterestTiersBlock() {
             </KPI>
             <KPI className="gap-2">
               <KPI.Header>
-                <KPI.Title className="font-semibold text-sm">
+                <KPI.Title className="text-sm font-semibold">
                   Age 55 and Above
                 </KPI.Title>
               </KPI.Header>
               <KPI.Content>
                 <div className="flex items-baseline gap-2">
                   <KPI.Value
-                    className="font-bold text-2xl text-foreground"
+                    className="text-foreground text-2xl font-bold"
                     locale="en-SG"
                     maximumFractionDigits={0}
                     signDisplay="always"
@@ -76,12 +76,12 @@ function CpfInterestTiersBlock() {
                   />
                   <span
                     aria-hidden="true"
-                    className="font-bold text-2xl text-foreground"
+                    className="text-foreground text-2xl font-bold"
                   >
                     +
                   </span>
                   <KPI.Value
-                    className="font-bold text-2xl text-foreground"
+                    className="text-foreground text-2xl font-bold"
                     locale="en-SG"
                     maximumFractionDigits={0}
                     signDisplay="always"
@@ -90,7 +90,7 @@ function CpfInterestTiersBlock() {
                   />
                 </div>
               </KPI.Content>
-              <KPI.Footer className="flex flex-col gap-2 text-muted text-sm">
+              <KPI.Footer className="text-muted flex flex-col gap-2 text-sm">
                 <span>
                   Base tier: +
                   {formatPercentage(CPF_EXTRA_INTEREST_RATE, {

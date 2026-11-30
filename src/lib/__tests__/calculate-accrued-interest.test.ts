@@ -6,21 +6,20 @@ describe("calculateAccruedInterest", () => {
     { oaUsed: 150_000, years: 5, expectedTotal: 150_000 * 1.025 ** 5 },
     { oaUsed: 250_000, years: 10, expectedTotal: 250_000 * 1.025 ** 10 },
     { oaUsed: 400_000, years: 20, expectedTotal: 400_000 * 1.025 ** 20 },
-  ])("compounds $oaUsed at the OA floor rate over $years years", ({
-    oaUsed,
-    years,
-    expectedTotal,
-  }) => {
-    const result = calculateAccruedInterest(oaUsed, years);
+  ])(
+    "compounds $oaUsed at the OA floor rate over $years years",
+    ({ oaUsed, years, expectedTotal }) => {
+      const result = calculateAccruedInterest(oaUsed, years);
 
-    expect(result.totalOwed).toBeCloseTo(expectedTotal, 6);
-    expect(result.accruedInterest).toBeCloseTo(expectedTotal - oaUsed, 6);
-    expect(result.yearlyRows).toHaveLength(years);
-    expect(result.yearlyRows.at(-1)?.cumulativeInterest).toBeCloseTo(
-      expectedTotal - oaUsed,
-      6,
-    );
-  });
+      expect(result.totalOwed).toBeCloseTo(expectedTotal, 6);
+      expect(result.accruedInterest).toBeCloseTo(expectedTotal - oaUsed, 6);
+      expect(result.yearlyRows).toHaveLength(years);
+      expect(result.yearlyRows.at(-1)?.cumulativeInterest).toBeCloseTo(
+        expectedTotal - oaUsed,
+        6,
+      );
+    },
+  );
 
   it("builds strictly increasing cumulative interest rows", () => {
     const { yearlyRows } = calculateAccruedInterest(250_000, 10);

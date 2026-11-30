@@ -48,11 +48,11 @@ export function CeilingComparisonCard({ figures }: CeilingComparisonCardProps) {
   return (
     <Card className="gap-6 p-6">
       <Card.Header className="flex-row flex-wrap items-baseline justify-between gap-2">
-        <Card.Title className="font-semibold text-base tracking-tight">
+        <Card.Title className="text-base font-semibold tracking-tight">
           Why {formatDate(figures.ceilingDate, "MMMM")}&apos;s pay looked
           different
         </Card.Title>
-        <span className="font-mono text-[10px] text-muted uppercase tracking-[0.12em]">
+        <span className="text-muted font-mono text-[10px] tracking-[0.12em] uppercase">
           {formatCurrency(previousCeiling, 0)} →{" "}
           {formatCurrency(figures.ceiling, 0)}
         </span>
@@ -62,12 +62,12 @@ export function CeilingComparisonCard({ figures }: CeilingComparisonCardProps) {
         <div className="grid gap-6 sm:grid-cols-2">
           {rows.map((row) => (
             <div className="flex flex-col gap-2" key={row.label}>
-              <span className="font-mono text-[10px] text-muted uppercase tracking-[0.12em]">
+              <span className="text-muted font-mono text-[10px] tracking-[0.12em] uppercase">
                 {row.label}
               </span>
               <div className="flex flex-col items-start gap-2">
                 <span className="flex items-center gap-2">
-                  <span className="font-semibold text-xl tracking-tight">
+                  <span className="text-xl font-semibold tracking-tight">
                     {formatCurrency(row.current)}
                   </span>
                   <Chip size="sm" variant="soft">

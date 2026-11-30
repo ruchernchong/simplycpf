@@ -208,7 +208,7 @@ function ValueRow({ label, value, delta, isAccent }: ValueRowProps) {
             {formatDelta(delta)}
           </span>
         )}
-        <span className="font-semibold text-sm">
+        <span className="text-sm font-semibold">
           {formatCurrency(value, 0)}
         </span>
       </span>

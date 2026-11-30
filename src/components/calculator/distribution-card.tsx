@@ -42,7 +42,7 @@ export function DistributionCard({ figures }: DistributionCardProps) {
   return (
     <Card className="gap-6 p-6">
       <Card.Header className="flex-row flex-wrap items-baseline justify-between gap-2">
-        <Card.Title className="font-semibold text-base tracking-tight">
+        <Card.Title className="text-base font-semibold tracking-tight">
           How {formatCurrency(figures.total)} is distributed
         </Card.Title>
         <Chip size="sm" variant="tertiary">
@@ -84,12 +84,12 @@ export function DistributionCard({ figures }: DistributionCardProps) {
                     aria-hidden
                     className={cn("size-2 rounded-[2px]", account.swatch)}
                   />
-                  <span className="font-semibold text-sm">{account.name}</span>
+                  <span className="text-sm font-semibold">{account.name}</span>
                 </div>
-                <span className="font-semibold text-[23px] tracking-tight">
+                <span className="text-[23px] font-semibold tracking-tight">
                   {formatCurrency(account.amount)}
                 </span>
-                <p className="text-[12.5px] text-muted leading-relaxed">
+                <p className="text-muted text-[12.5px] leading-relaxed">
                   {account.body}
                 </p>
               </div>

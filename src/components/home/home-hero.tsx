@@ -129,7 +129,7 @@ export function HomeHero() {
               >
                 <Label className={EYEBROW_LABEL}>Monthly salary</Label>
                 <NumberField.Group className="h-auto w-full grid-cols-1">
-                  <NumberField.Input className="w-full font-semibold text-2xl leading-tight tracking-tight" />
+                  <NumberField.Input className="w-full text-2xl leading-tight font-semibold tracking-tight" />
                 </NumberField.Group>
               </NumberField>
             </Card.Content>
@@ -159,7 +159,7 @@ export function HomeHero() {
                 />
               </TextField>
               <div className="flex flex-col">
-                <span className="font-semibold text-[28px] tracking-tight">
+                <span className="text-[28px] font-semibold tracking-tight">
                   {age}
                 </span>
                 <span className="text-muted text-xs">
@@ -216,7 +216,7 @@ export function HomeHero() {
             )}
           </div>
 
-          <p className="text-pretty text-[19px] leading-[1.45]">
+          <p className="text-[19px] leading-[1.45] text-pretty">
             You keep <span className="font-semibold">{currency(takeHome)}</span>{" "}
             of your {currency(gross)} salary.{" "}
             <span className="font-semibold">{currency(totalContribution)}</span>{" "}
@@ -234,7 +234,7 @@ export function HomeHero() {
                 { label: "Employer", value: employer, color: "chart-3" },
               ]}
             />
-            <div className="flex justify-between gap-4 text-muted text-xs">
+            <div className="text-muted flex justify-between gap-4 text-xs">
               <span>{currency(takeHome)} in your bank</span>
               <span>{currency(totalPackage)} total value of the month</span>
             </div>
@@ -256,14 +256,14 @@ export function HomeHero() {
               >
                 <div className="flex items-baseline justify-between gap-4">
                   <span className="flex items-baseline gap-2">
-                    <span className="font-medium text-sm">{account.key}</span>
+                    <span className="text-sm font-medium">{account.key}</span>
                     <span className="text-muted text-xs">{account.note}</span>
                   </span>
-                  <span className="font-semibold text-sm">
+                  <span className="text-sm font-semibold">
                     {formatCurrency(account.value)}
                   </span>
                 </div>
-                <Meter.Track className="h-1.5 rounded-full bg-foreground/10">
+                <Meter.Track className="bg-foreground/10 h-1.5 rounded-full">
                   <Meter.Fill className={cn("h-1.5", account.fill)} />
                 </Meter.Track>
               </Meter>

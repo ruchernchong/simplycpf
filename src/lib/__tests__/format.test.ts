@@ -25,9 +25,12 @@ describe("formatDate", () => {
     ["yyyy", "2026"],
     ["MMMM", "September"],
     ["d MMMM yyyy", "1 September 2026"],
-  ])("should format a Date with the %s token used in the UI", (token, expected) => {
-    expect(formatDate(new Date(2026, 8, 1), token)).toBe(expected);
-  });
+  ])(
+    "should format a Date with the %s token used in the UI",
+    (token, expected) => {
+      expect(formatDate(new Date(2026, 8, 1), token)).toBe(expected);
+    },
+  );
 });
 
 describe("formatPercentage", () => {

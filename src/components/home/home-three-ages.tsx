@@ -24,7 +24,7 @@ export function HomeThreeAges() {
   return (
     <Card>
       <Card.Header className="flex flex-col gap-2">
-        <Card.Title className="font-semibold text-base tracking-tight">
+        <Card.Title className="text-base font-semibold tracking-tight">
           Three ages, and they are not the same age
         </Card.Title>
         <Card.Description className="text-muted text-sm">
@@ -43,7 +43,7 @@ export function HomeThreeAges() {
             )}
             <div className="flex flex-1 flex-col gap-2">
               <span className="flex items-baseline gap-2">
-                <span className="font-semibold text-[34px] tracking-tight">
+                <span className="text-[34px] font-semibold tracking-tight">
                   {age.figure}
                 </span>
                 {age.note && (
@@ -52,7 +52,7 @@ export function HomeThreeAges() {
                   </Chip>
                 )}
               </span>
-              <span className="font-semibold text-sm">{age.label}</span>
+              <span className="text-sm font-semibold">{age.label}</span>
               <Typography color="muted" type="body-sm">
                 {age.body}
               </Typography>

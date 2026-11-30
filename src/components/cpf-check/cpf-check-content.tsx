@@ -80,10 +80,10 @@ function CheckCard({ item, isTicked, onToggle }: CheckCardProps): ReactNode {
               <Checkbox.Indicator />
             </Checkbox.Control>
             <span className="flex flex-col gap-2">
-              <span className="font-semibold text-base tracking-tight">
+              <span className="text-base font-semibold tracking-tight">
                 {item.title}
               </span>
-              <span className="max-w-[64ch] text-muted text-sm leading-relaxed">
+              <span className="text-muted max-w-[64ch] text-sm leading-relaxed">
                 {item.body}
               </span>
             </span>
@@ -102,7 +102,7 @@ function PointerRow({ item }: { item: CheckItem }): ReactNode {
         variant="tertiary"
       >
         <span>{item.linkLabel}</span>
-        <ArrowRight aria-hidden className="size-4 shrink-0 text-accent" />
+        <ArrowRight aria-hidden className="text-accent size-4 shrink-0" />
       </Surface>
     </Link>
   );
@@ -151,7 +151,7 @@ export default function CpfCheckContent(): ReactNode {
 
         <Card className="lg:sticky lg:top-24">
           <Card.Content className="flex flex-col gap-6">
-            <span className="font-mono text-[10px] text-muted uppercase tracking-[0.12em]">
+            <span className="text-muted font-mono text-[10px] tracking-[0.12em] uppercase">
               Where to read the rest
             </span>
             <Typography>

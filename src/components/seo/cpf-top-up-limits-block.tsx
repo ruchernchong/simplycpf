@@ -48,13 +48,13 @@ function CpfTopUpLimitsBlock() {
           <div className="grid gap-4 md:grid-cols-2">
             <KPI className="gap-2">
               <KPI.Header>
-                <KPI.Title className="font-semibold text-sm">
+                <KPI.Title className="text-sm font-semibold">
                   Top-Up to Your Own Account
                 </KPI.Title>
               </KPI.Header>
               <KPI.Content>
                 <KPI.Value
-                  className="font-bold text-2xl text-foreground"
+                  className="text-foreground text-2xl font-bold"
                   currency="SGD"
                   locale="en-SG"
                   maximumFractionDigits={0}
@@ -62,7 +62,7 @@ function CpfTopUpLimitsBlock() {
                   value={TAX_RELIEF_SELF}
                 />
               </KPI.Content>
-              <KPI.Footer className="flex flex-col gap-2 text-muted text-xs">
+              <KPI.Footer className="text-muted flex flex-col gap-2 text-xs">
                 <span>
                   Cash top-up to your SA (under 55) or RA (55+) qualifies for
                   tax relief
@@ -75,13 +75,13 @@ function CpfTopUpLimitsBlock() {
             </KPI>
             <KPI className="gap-2">
               <KPI.Header>
-                <KPI.Title className="font-semibold text-sm">
+                <KPI.Title className="text-sm font-semibold">
                   Top-Up for Family Members
                 </KPI.Title>
               </KPI.Header>
               <KPI.Content>
                 <KPI.Value
-                  className="font-bold text-2xl text-foreground"
+                  className="text-foreground text-2xl font-bold"
                   currency="SGD"
                   locale="en-SG"
                   maximumFractionDigits={0}
@@ -89,7 +89,7 @@ function CpfTopUpLimitsBlock() {
                   value={TAX_RELIEF_FAMILY}
                 />
               </KPI.Content>
-              <KPI.Footer className="flex flex-col gap-2 text-muted text-xs">
+              <KPI.Footer className="text-muted flex flex-col gap-2 text-xs">
                 <span>
                   Top-up parents, parents-in-law, grandparents, spouse, or
                   siblings
@@ -105,7 +105,7 @@ function CpfTopUpLimitsBlock() {
           <p>
             <strong>How the tax relief works:</strong>
           </p>
-          <ul className="flex flex-col gap-2 text-muted text-sm">
+          <ul className="text-muted flex flex-col gap-2 text-sm">
             <li>
               The relief goes to the person making the top-up, not the person
               receiving it
@@ -131,7 +131,7 @@ function CpfTopUpLimitsBlock() {
           <p>
             <strong>Matched Retirement Savings Scheme (MRSS):</strong>
           </p>
-          <ul className="flex flex-col gap-2 text-muted text-sm">
+          <ul className="text-muted flex flex-col gap-2 text-sm">
             <li>
               A separate government matching grant, dollar for dollar, on cash
               top-ups to eligible members&rsquo; retirement savings

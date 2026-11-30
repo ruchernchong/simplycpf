@@ -36,11 +36,11 @@ export function Wordmark({
         style={{ gap: isSmall ? 2.5 : 3 }}
       >
         <span
-          className="flex-1 rounded-full bg-foreground"
+          className="bg-foreground flex-1 rounded-full"
           style={{ height: isSmall ? 2 : 2.5 }}
         />
         <span
-          className="rounded-full bg-accent"
+          className="bg-accent rounded-full"
           style={{ height: isSmall ? 2 : 2.5, width: isSmall ? 16 : 22 }}
         />
       </span>

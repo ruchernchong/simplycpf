@@ -18,7 +18,7 @@ const CpfProjectionIntroBlock = () => (
           age, income, and contribution patterns.
         </p>
         <p>The projection accounts for:</p>
-        <ul className="flex flex-col gap-2 text-muted">
+        <ul className="text-muted flex flex-col gap-2">
           <li>
             <strong>Your CPF contributions</strong>, Employee and employer
             contributions based on your income and age group

@@ -22,7 +22,7 @@ function SheetRow({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div className="flex items-baseline justify-between gap-4 text-[12.5px]">
       <span className="text-muted">{label}</span>
-      <span className="shrink-0 font-medium text-foreground">{value}</span>
+      <span className="text-foreground shrink-0 font-medium">{value}</span>
     </div>
   );
 }
@@ -30,7 +30,7 @@ function SheetRow({ label, value }: { label: string; value: ReactNode }) {
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-2">
-      <h3 className="font-mono text-[10px] text-accent uppercase tracking-[0.12em]">
+      <h3 className="text-accent font-mono text-[10px] tracking-[0.12em] uppercase">
         {title}
       </h3>
       <div className="flex flex-col gap-2">{children}</div>
@@ -68,11 +68,11 @@ export function CheatSheetCard() {
       <Card.Header className="flex flex-row flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-2">
           <Logo className="size-[22px]" />
-          <Card.Title className="font-semibold text-[13px] text-foreground">
+          <Card.Title className="text-foreground text-[13px] font-semibold">
             CPF reference sheet · 2026
           </Card.Title>
         </div>
-        <Card.Description className="font-mono text-[11px] text-muted">
+        <Card.Description className="text-muted font-mono text-[11px]">
           Effective 1 January 2026
         </Card.Description>
       </Card.Header>
@@ -153,7 +153,7 @@ export function CheatSheetCard() {
 
           <div className="flex flex-1 flex-col gap-6">
             <section className="flex flex-col gap-2">
-              <h3 className="font-mono text-[10px] text-accent uppercase tracking-[0.12em]">
+              <h3 className="text-accent font-mono text-[10px] tracking-[0.12em] uppercase">
                 Retirement sums
               </h3>
               <Table variant="secondary">
@@ -205,13 +205,13 @@ export function CheatSheetCard() {
       <Separator />
 
       <Card.Footer className="flex flex-wrap items-end justify-between gap-4 text-[11.5px]">
-        <p className="max-w-[76ch] text-muted leading-relaxed">
+        <p className="text-muted max-w-[76ch] leading-relaxed">
           Figures as published by the CPF Board; employee share stated first.
           Retirement sums apply to the cohort turning 55 in that year and stay
           fixed for life. Independent tool, estimates only, not financial
           advice.
         </p>
-        <span className="font-mono text-muted">simplycpf.com</span>
+        <span className="text-muted font-mono">simplycpf.com</span>
       </Card.Footer>
     </Card>
   );

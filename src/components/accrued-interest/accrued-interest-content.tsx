@@ -75,7 +75,7 @@ export function AccruedInterestContent() {
     <div className="grid gap-8 lg:grid-cols-[280px_minmax(0,1fr)]">
       <Card>
         <Card.Header>
-          <Card.Title className="font-semibold text-base tracking-tight">
+          <Card.Title className="text-base font-semibold tracking-tight">
             Your situation
           </Card.Title>
         </Card.Header>
@@ -163,7 +163,7 @@ export function AccruedInterestContent() {
       <div className="flex flex-col gap-8">
         <Card>
           <Card.Header>
-            <Card.Title className="font-semibold text-base tracking-tight">
+            <Card.Title className="text-base font-semibold tracking-tight">
               The short answer
             </Card.Title>
           </Card.Header>
@@ -181,30 +181,30 @@ export function AccruedInterestContent() {
             <div className="grid gap-4 sm:grid-cols-3">
               <Card variant="tertiary">
                 <Card.Content className="flex flex-col gap-2">
-                  <span className="font-mono text-[10px] text-muted uppercase tracking-[0.12em]">
+                  <span className="text-muted font-mono text-[10px] tracking-[0.12em] uppercase">
                     OA used
                   </span>
-                  <span className="font-semibold text-2xl tracking-tight">
+                  <span className="text-2xl font-semibold tracking-tight">
                     {formatCurrency(result.principal, 0)}
                   </span>
                 </Card.Content>
               </Card>
               <Card variant="tertiary">
                 <Card.Content className="flex flex-col gap-2">
-                  <span className="font-mono text-[10px] text-muted uppercase tracking-[0.12em]">
+                  <span className="text-muted font-mono text-[10px] tracking-[0.12em] uppercase">
                     Accrued interest
                   </span>
-                  <span className="font-semibold text-2xl tracking-tight">
+                  <span className="text-2xl font-semibold tracking-tight">
                     {formatCurrency(result.accruedInterest, 0)}
                   </span>
                 </Card.Content>
               </Card>
               <Card className="border-accent/25 bg-accent/10">
                 <Card.Content className="flex flex-col gap-2">
-                  <span className="font-mono text-[10px] text-muted uppercase tracking-[0.12em]">
+                  <span className="text-muted font-mono text-[10px] tracking-[0.12em] uppercase">
                     Refundable on sale
                   </span>
-                  <span className="font-semibold text-2xl text-accent tracking-tight">
+                  <span className="text-accent text-2xl font-semibold tracking-tight">
                     {formatCurrency(result.totalOwed, 0)}
                   </span>
                 </Card.Content>
@@ -215,7 +215,7 @@ export function AccruedInterestContent() {
 
         <Card>
           <Card.Header className="flex-row flex-wrap items-center justify-between gap-2">
-            <Card.Title className="font-semibold text-base tracking-tight">
+            <Card.Title className="text-base font-semibold tracking-tight">
               How the tab grows, year by year
             </Card.Title>
             <Chip size="sm" variant="soft">
@@ -244,7 +244,7 @@ export function AccruedInterestContent() {
               </BarChart.Bar>
             </BarChart>
             <Separator />
-            <div className="flex items-baseline justify-between gap-4 font-mono text-[11px] text-muted">
+            <div className="text-muted flex items-baseline justify-between gap-4 font-mono text-[11px]">
               <span>Year 1</span>
               <span>Interest accrued each year, cumulative</span>
               <span>{`Year ${result.yearsHeld}`}</span>
@@ -255,7 +255,7 @@ export function AccruedInterestContent() {
         <div className="grid gap-8 md:grid-cols-2">
           <Card>
             <Card.Header>
-              <Card.Title className="font-semibold text-base tracking-tight">
+              <Card.Title className="text-base font-semibold tracking-tight">
                 Where the sale money goes first
               </Card.Title>
             </Card.Header>
@@ -276,7 +276,7 @@ export function AccruedInterestContent() {
                 ]}
                 size="md"
               />
-              <div className="flex items-baseline justify-between gap-4 text-muted text-xs">
+              <div className="text-muted flex items-baseline justify-between gap-4 text-xs">
                 <span>{`${formatCurrency(result.refundToCpf, 0)} refunded`}</span>
                 <span>{`${formatCurrency(result.cashProceeds, 0)} in hand`}</span>
               </div>
@@ -291,7 +291,7 @@ export function AccruedInterestContent() {
 
           <Card>
             <Card.Header>
-              <Card.Title className="font-semibold text-base tracking-tight">
+              <Card.Title className="text-base font-semibold tracking-tight">
                 What this does not model
               </Card.Title>
             </Card.Header>
@@ -299,7 +299,7 @@ export function AccruedInterestContent() {
               <ol className="flex flex-col gap-4">
                 {NOT_MODELLED.map((item, index) => (
                   <li className="flex gap-2" key={item}>
-                    <span className="font-mono text-[10.5px] text-muted tracking-[0.12em]">
+                    <span className="text-muted font-mono text-[10.5px] tracking-[0.12em]">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="text-[12.5px] leading-relaxed">

@@ -44,7 +44,7 @@ export const calculateCpfContribution = (
   };
 
   const calculateContribution = (income: number): ComputedResult => {
-    const cappedIncome = income >= incomeCeiling ? incomeCeiling : income;
+    const cappedIncome = Math.min(income, incomeCeiling);
     const employee = Number.parseFloat(
       (employeeContributionRate * cappedIncome).toFixed(2),
     );

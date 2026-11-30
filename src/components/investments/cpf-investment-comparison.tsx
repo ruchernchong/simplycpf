@@ -240,7 +240,7 @@ export function CPFInvestmentComparison() {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex flex-col gap-2">
-                      <span className="font-semibold text-sm">
+                      <span className="text-sm font-semibold">
                         {scenario.name}
                       </span>
                       <span className="text-muted text-xs">
@@ -354,9 +354,9 @@ export function CPFInvestmentComparison() {
                         <Table.Cell
                           className={
                             gainVsCpfOa > 0
-                              ? "text-right font-medium text-success"
+                              ? "text-success text-right font-medium"
                               : gainVsCpfOa < 0
-                                ? "text-right font-medium text-danger"
+                                ? "text-danger text-right font-medium"
                                 : "text-right font-medium"
                           }
                         >

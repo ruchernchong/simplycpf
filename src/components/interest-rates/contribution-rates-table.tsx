@@ -23,10 +23,10 @@ export function ContributionRatesTable() {
   return (
     <Card>
       <Card.Header>
-        <Card.Title className="font-semibold text-base tracking-tight">
+        <Card.Title className="text-base font-semibold tracking-tight">
           Contribution rates by age
         </Card.Title>
-        <Card.Description className="text-[12.5px] text-muted">
+        <Card.Description className="text-muted text-[12.5px]">
           Citizens and PRs from the 3rd year · wages above $750
         </Card.Description>
       </Card.Header>
@@ -54,7 +54,7 @@ export function ContributionRatesTable() {
                     <Table.Cell className="text-right font-semibold">
                       {row.total}
                     </Table.Cell>
-                    <Table.Cell className="text-right text-accent">
+                    <Table.Cell className="text-accent text-right">
                       {row.total2027}
                     </Table.Cell>
                   </Table.Row>
@@ -65,7 +65,7 @@ export function ContributionRatesTable() {
         </Table>
       </Card.Content>
       <Card.Footer>
-        <p className="text-[12.5px] text-muted leading-relaxed">
+        <p className="text-muted text-[12.5px] leading-relaxed">
           Rates for ages above 55 to 65 rose on 1 January 2026 and are
           legislated to rise again in 2027, moving senior rates towards the
           under-55 rate.

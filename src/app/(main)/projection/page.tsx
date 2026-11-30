@@ -141,7 +141,7 @@ export default function ProjectionPage() {
         </div>
         <Suspense
           fallback={
-            <div className="min-h-[480px] rounded-lg bg-surface-tertiary/30" />
+            <div className="bg-surface-tertiary/30 min-h-[480px] rounded-lg" />
           }
         >
           <ProjectionContent />

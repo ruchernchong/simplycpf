@@ -3,7 +3,7 @@ packages:
 
 allowBuilds:
   "@heroui-pro/react": true
-  '@zowe/secrets-for-zowe-sdk': false
+  "@zowe/secrets-for-zowe-sdk": false
   core-js: false
   esbuild: false
   heroui-native-pro: true
@@ -13,8 +13,8 @@ allowBuilds:
   sharp: false
 
 minimumReleaseAgeExclude:
-  - '@posthog/core@1.69.3'
-  - '@posthog/types@1.428.0'
+  - "@posthog/core@1.69.3"
+  - "@posthog/types@1.428.0"
   - posthog-node@6.2.1
 
 savePrefix: ""
