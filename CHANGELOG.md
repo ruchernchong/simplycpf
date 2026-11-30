@@ -1,3 +1,9 @@
+## [1.23.2](https://github.com/ruchernchong/simplycpf/compare/v1.23.1...v1.23.2) (2026-11-30)
+
+### Performance Improvements
+
+* skip proxy for static assets and posthog ([5c5c235](https://github.com/ruchernchong/simplycpf/commit/5c5c23544a01cf457b9d2f460f5a683f0d706626))
+
 ## [1.23.1](https://github.com/ruchernchong/simplycpf/compare/v1.23.0...v1.23.1) (2026-11-30)
 
 ### Bug Fixes
