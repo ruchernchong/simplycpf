@@ -17,9 +17,10 @@ const baseProjection: ProjectionParams = {
 
 describe("calculateSalaryChangeScenario", () => {
   it("should improve age 65 outcomes when income rises", () => {
+    // Low enough that the RA stays below the FRS at 55, so a raise lifts payouts
     const result = calculateSalaryChangeScenario({
-      projection: baseProjection,
-      newMonthlyIncome: 6500,
+      projection: { ...baseProjection, monthlyIncome: 1500 },
+      newMonthlyIncome: 2000,
     });
 
     expect(result.scenario.totalContributed).toBeGreaterThan(
