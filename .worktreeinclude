@@ -1,0 +1,3 @@
+# Gitignored files copied into new git worktrees
+.env*
+.vercel/
