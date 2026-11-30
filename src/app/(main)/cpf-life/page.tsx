@@ -9,6 +9,9 @@ import { Eyebrow } from "@/components/shared/section-header";
 import { BASE_URL, OG_BASE, OG_IMAGE, WEBSITE_ID } from "@/config";
 import faqCpfLifeData from "@/data/faq-cpf-life.json";
 
+// Retirement sum blocks read the current year; regenerate daily so they roll over on 1 January.
+export const revalidate = 86400;
+
 export const metadata: Metadata = {
   title: "CPF LIFE Estimator: Estimate Your Monthly Payout",
   description:

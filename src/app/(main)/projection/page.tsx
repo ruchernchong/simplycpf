@@ -11,6 +11,9 @@ import { StructuredData } from "@/components/seo/structured-data";
 import { BASE_URL, OG_BASE_WITHOUT_IMAGE, WEBSITE_ID } from "@/config";
 import faqProjectionData from "@/data/faq-projection.json";
 
+// Retirement sum blocks read the current year; regenerate daily so they roll over on 1 January.
+export const revalidate = 86400;
+
 export const metadata: Metadata = {
   title: "CPF Projection Calculator: Project Your CPF to Age 55, 65 and 70",
   description:
