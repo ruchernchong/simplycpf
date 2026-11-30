@@ -19,6 +19,8 @@ A Next.js 16.3 application that calculates CPF (Central Provident Fund) contribu
 - `pnpm test:coverage` - Run tests with coverage report
 - `pnpm generate:docs` - Generate API documentation
 
+CI (`.github/workflows/release.yml`) uses a single `pnpm/setup` step that installs pnpm and Node.js from `devEngines` in `package.json`, runs `pnpm install` and caches the pnpm store (`cache: true`). Keep `devEngines` as the source of truth for both versions.
+
 ## Code Style
 - **Language**: Use English (Singapore) spelling across documentation and copy
 - **Formatting**: Biome for formatting with 2-space indentation and double quotes
