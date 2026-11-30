@@ -12,9 +12,4 @@ allowBuilds:
   protobufjs: false
   sharp: false
 
-minimumReleaseAgeExclude:
-  - "@posthog/core@1.69.3"
-  - "@posthog/types@1.428.0"
-  - posthog-node@6.2.1
-
 savePrefix: ""
