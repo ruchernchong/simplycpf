@@ -4,13 +4,14 @@ This file provides guidance to AI coding agents when working with code in this r
 
 # SimplyCPF - Development Guide
 
-A Next.js 16.4 application that calculates CPF (Central Provident Fund) contributions and helps users plan CPF outcomes following Singapore's 2023 Budget changes to income ceilings.
+A Next.js 16.5 application that calculates CPF (Central Provident Fund) contributions and helps users plan CPF outcomes following Singapore's 2023 Budget changes to income ceilings.
 
 ## Build and Test Commands
 
 - `pnpm dev` - Start development server via Portless at `https://simplycpf.localhost`
 - `PORTLESS=0 pnpm dev` - Start development server without Portless (direct `localhost:3000`)
 - `pnpm build` - Build for production
+- `pnpm build:analyze` (alias `pnpm build:analyse`) - Production build that also writes the Turbopack bundle report (`next build --analyze`), no second compile
 - `pnpm start` - Start production server
 - `pnpm lint` - Run Biome linting
 - `pnpm format` - Format code with Biome
@@ -131,11 +132,12 @@ Hosted by Docs7 at `https://docs.simplycpf.com`, built from `docs/` on `main`:
 
 Key `next.config.ts` settings:
 
-- **Turbopack**: Default bundler (stable since Next.js 16); production build filesystem cache is on by default in 16.3
+- **Turbopack**: Default bundler (stable since Next.js 16); production build filesystem cache is on by default in 16.3, and its disk cache garbage collector (`experimental.turbopackGc`) is on by default since 16.5
 - **React Compiler**: Enabled via `reactCompiler: true` with Turbopack Rust (`experimental.turbopackRustReactCompiler: true`); no Babel plugin required
 - **TypeScript**: Project uses TypeScript 7 (`^7`) so `next build` typechecking benefits from the faster local `tsc`
 - **Typed Routes**: `typedRoutes: true` generates `RouteContext` type for route params
 - **Typed Env**: `experimental.typedEnv` provides type-safe `process.env` access
+- **Request Insights**: `experimental.requestInsights: true` adds the Request Insights panel to Next.js DevTools and the `next experimental-request-insights` CLI (dev only; timelines for the last 500 requests)
 - **MCP Server**: The Next.js Model Context Protocol server at `/_next/mcp` is on by default since 16.4; no config flag needed
 - **Strict Route Types**: `experimental.strictRouteTypes` type-checks App Router page props
 - **Logging**: `logging.browserToTerminal` forwards browser errors to terminal; `logging.serverFunctions` logs server action execution in dev

@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
     strictRouteTypes: true,
     typedEnv: true,
     turbopackRustReactCompiler: true,
+    requestInsights: true,
   },
   async rewrites() {
     return {
