@@ -1,3 +1,9 @@
+## [1.23.7](https://github.com/ruchernchong/simplycpf/compare/v1.23.6...v1.23.7) (2026-12-06)
+
+### Bug Fixes
+
+* bump pnpm to 12.26.0 for CVE-2026-145650 ([0a5b47c](https://github.com/ruchernchong/simplycpf/commit/0a5b47c8c4ee485d196dfd12f7980973abb15ffc))
+
 ## [1.23.6](https://github.com/ruchernchong/simplycpf/compare/v1.23.5...v1.23.6) (2026-11-30)
 
 ### Bug Fixes
