@@ -2,8 +2,17 @@ import {
   DEFAULT_EMPLOYEE_CONTRIBUTION_RATE,
   DEFAULT_EMPLOYER_CONTRIBUTION_RATE,
 } from "@/config";
-import type { AgeGroup } from "@/types";
-import { seniorDistributionRates } from "./senior-distribution-rates";
+import type { AgeGroup, CitizenshipStatus, ContributionRate } from "@/types";
+import {
+  permanentResidentYear1Rates,
+  permanentResidentYear1Rates2027,
+  permanentResidentYear2Rates,
+  permanentResidentYear2Rates2027,
+} from "./permanent-resident-rates";
+import {
+  seniorDistributionRates,
+  seniorDistributionRates2027,
+} from "./senior-distribution-rates";
 
 /**
  * Contribution and allocation rates for Singapore Citizens and PRs from the
@@ -89,3 +98,74 @@ export const ageGroups: AgeGroup[] = [
     distributionRate: seniorDistributionRates["Above 70"],
   },
 ];
+
+const contributionRates2027: Record<string, ContributionRate> = {
+  "Above 55 to 60": { employee: 0.19, employer: 0.165 },
+  "Above 60 to 65": { employee: 0.13, employer: 0.13 },
+};
+
+/**
+ * Citizen and 3rd-year-onwards PR rates from 1 January 2027 (Table 1). Only the
+ * bands above 55 to 65 change; their increase goes to the RA up to the FRS,
+ * then to the OA.
+ *
+ * Contribution rates: CPF Contribution Rate Table from 1 January 2027
+ * https://www.cpf.gov.sg/content/dam/web/employer/employer-obligations/documents/jan2027cpfcontributionrates.pdf
+ *
+ * Allocation rates: CPF Allocation Rates from 1 January 2027
+ * https://www.cpf.gov.sg/content/dam/web/employer/employer-obligations/documents/jan2027cpfallocationrates.pdf
+ */
+export const ageGroups2027: AgeGroup[] = ageGroups.map((group) => ({
+  ...group,
+  contributionRate:
+    contributionRates2027[group.description] ?? group.contributionRate,
+  distributionRate:
+    seniorDistributionRates2027[group.description] ?? group.distributionRate,
+}));
+
+interface CpfRateTable {
+  /** First day the table applies, as YYYY-MM-DD. */
+  effectiveDate: string;
+  ageGroups: Record<CitizenshipStatus, AgeGroup[]>;
+}
+
+/**
+ * Contribution and allocation tables in effective-date order. A date before
+ * the first entry uses the first table; a date after the last entry keeps
+ * using the last one until a newer table is added.
+ */
+export const CPF_RATE_TABLES: CpfRateTable[] = [
+  {
+    effectiveDate: "2026-01-01",
+    ageGroups: {
+      citizen: ageGroups,
+      "spr-year1": permanentResidentYear1Rates,
+      "spr-year2": permanentResidentYear2Rates,
+      "spr-year3-plus": ageGroups,
+    },
+  },
+  {
+    effectiveDate: "2027-01-01",
+    ageGroups: {
+      citizen: ageGroups2027,
+      "spr-year1": permanentResidentYear1Rates2027,
+      "spr-year2": permanentResidentYear2Rates2027,
+      "spr-year3-plus": ageGroups2027,
+    },
+  },
+];
+
+/**
+ * The age groups in force on a date (YYYY-MM-DD) or in a calendar year.
+ */
+export function getAgeGroupsForDate(
+  date: string | number,
+  citizenship: CitizenshipStatus = "citizen",
+): AgeGroup[] {
+  const isoDate = typeof date === "number" ? `${date}-01-01` : date;
+  const table =
+    CPF_RATE_TABLES.findLast((entry) => entry.effectiveDate <= isoDate) ??
+    CPF_RATE_TABLES[0];
+
+  return table.ageGroups[citizenship];
+}

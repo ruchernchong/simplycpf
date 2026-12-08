@@ -1,20 +1,22 @@
 import { Card, Table } from "@heroui/react";
-import { CPF_TOTAL_CONTRIBUTION_RATES_2027 } from "@/constants/cpf-contribution-rates-2027";
-import { ageGroups } from "@/data";
+import { ageGroups, ageGroups2027 } from "@/data";
 import { formatPercentage } from "@/lib/format";
 
-const rows = ageGroups.map((group) => {
+const rows = ageGroups.map((group, index) => {
   const { employee, employer } = group.contributionRate;
-  const rate2027 = CPF_TOTAL_CONTRIBUTION_RATES_2027[group.description];
+  const total = employee + employer;
+  const rates2027 = ageGroups2027[index].contributionRate;
+  const total2027 = rates2027.employee + rates2027.employer;
 
   return {
     band: group.description,
     employee: formatPercentage(employee, { decimalPlaces: 1 }),
     employer: formatPercentage(employer, { decimalPlaces: 1 }),
-    total: formatPercentage(employee + employer, { decimalPlaces: 1 }),
-    total2027: rate2027
-      ? formatPercentage(rate2027 / 100, { decimalPlaces: 1 })
-      : "no change",
+    total: formatPercentage(total, { decimalPlaces: 1 }),
+    total2027:
+      total2027 !== total
+        ? formatPercentage(total2027, { decimalPlaces: 1 })
+        : "no change",
   };
 });
 

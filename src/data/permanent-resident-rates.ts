@@ -1,5 +1,8 @@
 import type { AgeGroup } from "@/types";
-import { seniorDistributionRates } from "./senior-distribution-rates";
+import {
+  seniorDistributionRates,
+  seniorDistributionRates2027,
+} from "./senior-distribution-rates";
 
 /**
  * Graduated (G/G) contribution rates for Permanent Residents in their 1st and
@@ -134,3 +137,24 @@ export const permanentResidentYear2Rates: AgeGroup[] = [
     distributionRate: seniorDistributionRates["Above 70"],
   },
 ];
+
+/**
+ * From 1 January 2027 the graduated contribution rates are unchanged, but the
+ * age-based allocation ratios for ages above 55 to 65 change for every member.
+ * https://www.cpf.gov.sg/content/dam/web/employer/employer-obligations/documents/jan2027cpfcontributionrates.pdf
+ */
+function withDistributionRates2027(groups: AgeGroup[]): AgeGroup[] {
+  return groups.map((group) => ({
+    ...group,
+    distributionRate:
+      seniorDistributionRates2027[group.description] ?? group.distributionRate,
+  }));
+}
+
+export const permanentResidentYear1Rates2027 = withDistributionRates2027(
+  permanentResidentYear1Rates,
+);
+
+export const permanentResidentYear2Rates2027 = withDistributionRates2027(
+  permanentResidentYear2Rates,
+);

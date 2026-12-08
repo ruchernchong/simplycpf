@@ -93,6 +93,34 @@ describe("POST /api/cpf/calculate", () => {
     },
   );
 
+  it.each([
+    // date, age, total
+    ["2026-12-31", 58, 1700],
+    ["2027-01-01", 58, 1775],
+    ["2027-01-01", 62, 1300],
+  ])(
+    "uses the rate table in force on %s at age %i",
+    async (date, age, total) => {
+      const response = await POST(createRequest({ income: 5000, date, age }));
+      const data = await response.json();
+
+      expect(response.status).toBe(200);
+      expect(data.contribution.totalContribution).toBe(total);
+    },
+  );
+
+  it("defaults to today's Singapore date for the rate table", async () => {
+    // 00:30 on 1 Jan 2027 in Singapore, still 31 Dec 2026 in UTC.
+    vi.useFakeTimers({ now: new Date("2026-12-31T16:30:00Z") });
+
+    const response = await POST(createRequest({ income: 5000, age: 58 }));
+    const data = await response.json();
+
+    vi.useRealTimers();
+    expect(data.contribution.employee).toBe(950);
+    expect(data.contribution.employer).toBe(825);
+  });
+
   it("should cap income at ceiling", async () => {
     const req = createRequest({ income: 10000, date: "2025-01-01" });
     const response = await POST(req);

@@ -1,11 +1,8 @@
 import { LATEST_INCOME_CEILING_DATE } from "@/constants";
-import {
-  permanentResidentYear1Rates,
-  permanentResidentYear2Rates,
-} from "@/data/permanent-resident-rates";
+import { getAgeGroupsForDate } from "@/data";
 import { calculateCpfContribution } from "@/lib/calculate-cpf-contribution";
 import { convertBirthDateToAge } from "@/lib/convert-birth-date-to-age";
-import { isValidDateFormat } from "@/lib/date-utils";
+import { getSingaporeDate, isValidDateFormat } from "@/lib/date-utils";
 import { findAgeGroup } from "@/lib/find-age-group";
 import type {
   AgeGroup,
@@ -49,11 +46,15 @@ export const selectCitizenshipStatus = (state: CpfState): CitizenshipStatus => {
 };
 
 /**
- * Select the appropriate age group based on age and citizenship status.
+ * Select the appropriate age group based on age and citizenship status, from
+ * the rate table in force on today's Singapore date.
  *
  * - SPR Year 1: Uses reduced contribution rates for first-year PRs
  * - SPR Year 2: Uses graduated contribution rates for second-year PRs
  * - SPR Year 3+ and Citizens: Uses full citizen rates
+ *
+ * The clock is only read once a birth date is entered, so prerendering with
+ * empty inputs stays clock-free (age 0 is in the same band in every table).
  *
  * @param state - The CPF store state
  * @returns The matching AgeGroup
@@ -61,17 +62,9 @@ export const selectCitizenshipStatus = (state: CpfState): CitizenshipStatus => {
 export const selectAgeGroup = (state: CpfState): AgeGroup => {
   const age = selectAge(state);
   const citizenshipStatus = selectCitizenshipStatus(state);
+  const date = state.settings.birthDate ? getSingaporeDate() : 0;
 
-  if (citizenshipStatus === "spr-year1") {
-    return findAgeGroup(age, permanentResidentYear1Rates);
-  }
-
-  if (citizenshipStatus === "spr-year2") {
-    return findAgeGroup(age, permanentResidentYear2Rates);
-  }
-
-  // SPR Year 3+ and citizens use full citizen rates
-  return findAgeGroup(age);
+  return findAgeGroup(age, getAgeGroupsForDate(date, citizenshipStatus));
 };
 
 /**
