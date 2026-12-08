@@ -40,7 +40,8 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
 
 /**
  * The printable reference sheet: three hairline-separated columns of 2026
- * figures, all sourced from the shared cheat sheet data.
+ * figures plus the bands that change on 1 January 2027, all sourced from the
+ * shared cheat sheet data.
  */
 export function CheatSheetCard() {
   const data = getCpfCheatSheetData();
@@ -53,8 +54,19 @@ export function CheatSheetCard() {
     return rows.find((row) => row[0] === "35 and below");
   }
 
-  const contributionRows = rowsOf("CPF Contribution Rates by Age");
-  const allocationRows = rowsOf("OA / SA / MA Distribution");
+  const contributionRows = rowsOf(
+    "CPF Contribution Rates by Age from 1 January 2026",
+  );
+  const allocationRows = rowsOf(
+    "OA / SA / MA Distribution from 1 January 2026",
+  );
+  // Bands whose rates differ on 1 January 2027, shown with that date.
+  const contributionRows2027 = rowsOf(
+    "CPF Contribution Rates by Age from 1 January 2027",
+  ).filter((row, index) => row.join() !== contributionRows[index]?.join());
+  const allocationRows2027 = rowsOf(
+    "OA / SA / MA Distribution from 1 January 2027",
+  ).filter((row, index) => row.join() !== allocationRows[index]?.join());
   const retirementSumRows = rowsOf("Retirement Sums");
   const bhsRows = rowsOf("Basic Healthcare Sum").slice(-BHS_YEARS_SHOWN);
   const prYear1 = youngestBand(rowsOf("PR Graduated Rates: Year 1"));
@@ -137,6 +149,29 @@ export function CheatSheetCard() {
               {allocationRows.map(([band, oa, sa, ma]) => (
                 <SheetRow
                   key={band}
+                  label={band}
+                  value={
+                    <span className="font-mono text-[11.5px]">
+                      {stripPercent(oa)} / {stripPercent(sa)} /{" "}
+                      {stripPercent(ma)}
+                    </span>
+                  }
+                />
+              ))}
+            </Block>
+            <Block title="From 1 Jan 2027 · you + employer">
+              {contributionRows2027.map(([band, employee, employer]) => (
+                <SheetRow
+                  key={`contribution-${band}`}
+                  label={band}
+                  value={`${employee} + ${employer}`}
+                />
+              ))}
+            </Block>
+            <Block title="From 1 Jan 2027 · OA / RA / MA">
+              {allocationRows2027.map(([band, oa, sa, ma]) => (
+                <SheetRow
+                  key={`allocation-${band}`}
                   label={band}
                   value={
                     <span className="font-mono text-[11.5px]">

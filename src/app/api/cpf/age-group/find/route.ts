@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
-import { CACHE_HEADERS } from "@/lib/cache-headers";
+import { getAgeGroupsForDate, getNextRateChange } from "@/data";
+import { rateTableCacheHeaders } from "@/lib/cache-headers";
+import { getSingaporeDate } from "@/lib/date-utils";
 import { findAgeGroup } from "@/lib/find-age-group";
 import { loadSearchParams } from "./search-params";
 
@@ -17,10 +19,13 @@ export const GET = async (request: Request): Promise<NextResponse> => {
     );
   }
 
-  const ageGroup = findAgeGroup(age);
+  // Same table as /api/cpf/age-groups for the same instant.
+  const now = new Date();
+  const today = getSingaporeDate(now);
+  const ageGroup = findAgeGroup(age, getAgeGroupsForDate(today));
 
   return NextResponse.json(ageGroup, {
     status: 200,
-    headers: CACHE_HEADERS.static,
+    headers: rateTableCacheHeaders(now, getNextRateChange(today)),
   });
 };

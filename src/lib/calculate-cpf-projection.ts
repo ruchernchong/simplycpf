@@ -10,6 +10,7 @@ import {
 import { CPF_LIFE_AUTO_INCLUSION_BALANCE } from "@/constants/cpf-life";
 import { getRetirementSumsForYear } from "@/constants/cpf-retirement-sums";
 import { getAgeGroupsForDate } from "@/data";
+import { getSingaporeDate } from "@/lib/date-utils";
 import { findAgeGroup } from "@/lib/find-age-group";
 import type {
   AccountBalances,
@@ -232,8 +233,12 @@ export function calculateCpfProjection(
     citizenship,
   } = params;
 
-  const currentYear = new Date().getFullYear();
-  const currentAge = overrideStartAge ?? calculateAgeFromBirthDate(birthDate);
+  // One Singapore calendar date drives both the starting year and age, so the
+  // rate-table cutover follows SGT midnight whatever the host's time zone.
+  const today = getSingaporeDate();
+  const currentYear = Number(today.slice(0, 4));
+  const currentAge =
+    overrideStartAge ?? calculateAgeFromBirthDate(birthDate, today);
   const projectionYears = overrideEndAge - currentAge;
 
   let balances: AccountBalances = { oa: 0, sa: 0, ma: 0, ra: 0 };
@@ -418,15 +423,14 @@ export function calculateCpfProjection(
   };
 }
 
-function calculateAgeFromBirthDate(birthDate: string): number {
+function calculateAgeFromBirthDate(birthDate: string, today: string): number {
   if (!birthDate) return 0;
   const [month, year] = birthDate.split("/").map(Number);
   if (!month || !year) return 0;
 
-  const now = new Date();
-  const birthDateObj = new Date(year, month - 1);
-  let age = now.getFullYear() - birthDateObj.getFullYear();
-  if (now.getMonth() < birthDateObj.getMonth()) {
+  const [todayYear, todayMonth] = today.split("-").map(Number);
+  let age = todayYear - year;
+  if (todayMonth < month) {
     age--;
   }
   return Math.max(0, age);

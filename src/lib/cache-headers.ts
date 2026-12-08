@@ -25,3 +25,31 @@ export const CACHE_HEADERS = {
       "public, max-age=31536000, s-maxage=31536000, stale-while-revalidate=31536000",
   },
 } as const;
+
+const ONE_YEAR_SECONDS = 31_536_000;
+
+/**
+ * Cache headers for responses that depend on the CPF rate table in force.
+ * Before a known rate change the response expires at that Singapore midnight,
+ * so no cache serves the old table past the boundary. With no change ahead it
+ * uses the long `static` policy, without `immutable`, so a deploy that adds a
+ * newer table is picked up on revalidation.
+ */
+export function rateTableCacheHeaders(
+  now: Date,
+  nextChange: Date | undefined,
+): { "Cache-Control": string } {
+  if (!nextChange) return CACHE_HEADERS.static;
+
+  const maxAge = Math.max(
+    0,
+    Math.min(
+      ONE_YEAR_SECONDS,
+      Math.floor((nextChange.getTime() - now.getTime()) / 1000),
+    ),
+  );
+
+  return {
+    "Cache-Control": `public, max-age=${maxAge}, s-maxage=${maxAge}`,
+  };
+}
