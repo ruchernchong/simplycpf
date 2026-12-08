@@ -1,3 +1,9 @@
+## [1.25.0](https://github.com/ruchernchong/simplycpf/compare/v1.24.0...v1.25.0) (2026-12-08)
+
+### Features
+
+* cut over CPF rate tables at Singapore midnight ([f57e1bb](https://github.com/ruchernchong/simplycpf/commit/f57e1bb01845332741600aa08f0c14c6d233fdcc))
+
 ## [1.24.0](https://github.com/ruchernchong/simplycpf/compare/v1.23.7...v1.24.0) (2026-12-08)
 
 ### Features
