@@ -1,3 +1,9 @@
+## [1.24.0](https://github.com/ruchernchong/simplycpf/compare/v1.23.7...v1.24.0) (2026-12-08)
+
+### Features
+
+* apply 1 Jan 2027 CPF rates by projected year ([4b50093](https://github.com/ruchernchong/simplycpf/commit/4b50093c30ef7dd3f56551be8f1b836c30f90f3b))
+
 ## [1.23.7](https://github.com/ruchernchong/simplycpf/compare/v1.23.6...v1.23.7) (2026-12-06)
 
 ### Bug Fixes
