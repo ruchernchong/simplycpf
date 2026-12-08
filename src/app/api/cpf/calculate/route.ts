@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { ageGroups } from "@/data";
+import { getAgeGroupsForDate } from "@/data";
 import { calculateCpfContribution } from "@/lib/calculate-cpf-contribution";
+import { getSingaporeDate } from "@/lib/date-utils";
 
 interface CalculateRequest {
   income: number;
@@ -8,8 +9,8 @@ interface CalculateRequest {
   age?: number;
 }
 
-const findAgeGroup = (age: number) => {
-  return ageGroups.find((group) => {
+const findAgeGroup = (age: number, date: string) => {
+  return getAgeGroupsForDate(date).find((group) => {
     if (group.maxAge === undefined) {
       return age >= group.minAge;
     }
@@ -43,8 +44,8 @@ export const POST = async (request: NextRequest): Promise<NextResponse> => {
       );
     }
 
-    const year = date ?? new Date().toISOString().split("T")[0];
-    const ageGroup = age !== undefined ? findAgeGroup(age) : undefined;
+    const year = date ?? getSingaporeDate();
+    const ageGroup = age !== undefined ? findAgeGroup(age, year) : undefined;
 
     const result = calculateCpfContribution(income, year, { ageGroup });
 

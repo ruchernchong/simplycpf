@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { ageGroups } from "@/data";
+import { getAgeGroupsForDate } from "@/data";
 import { calculateCpfContribution } from "@/lib/calculate-cpf-contribution";
+import { getSingaporeDate } from "@/lib/date-utils";
 
 interface Scenario {
   income: number;
@@ -14,8 +15,8 @@ interface BatchRequest {
 
 const MAX_SCENARIOS = 100;
 
-const findAgeGroup = (age: number) => {
-  return ageGroups.find((group) => {
+const findAgeGroup = (age: number, date: string) => {
+  return getAgeGroupsForDate(date).find((group) => {
     if (group.maxAge === undefined) {
       return age >= group.minAge;
     }
@@ -78,9 +79,11 @@ export const POST = async (request: NextRequest): Promise<NextResponse> => {
     }
 
     const results = scenarios.map((scenario) => {
-      const year = scenario.date ?? new Date().toISOString().split("T")[0];
+      const year = scenario.date ?? getSingaporeDate();
       const ageGroup =
-        scenario.age !== undefined ? findAgeGroup(scenario.age) : undefined;
+        scenario.age !== undefined
+          ? findAgeGroup(scenario.age, year)
+          : undefined;
 
       return calculateCpfContribution(scenario.income, year, { ageGroup });
     });

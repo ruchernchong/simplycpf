@@ -9,15 +9,10 @@ import {
 } from "@/constants/cpf-interest-tiers";
 import { CPF_LIFE_AUTO_INCLUSION_BALANCE } from "@/constants/cpf-life";
 import { getRetirementSumsForYear } from "@/constants/cpf-retirement-sums";
-import { ageGroups } from "@/data";
-import {
-  permanentResidentYear1Rates,
-  permanentResidentYear2Rates,
-} from "@/data/permanent-resident-rates";
+import { getAgeGroupsForDate } from "@/data";
 import { findAgeGroup } from "@/lib/find-age-group";
 import type {
   AccountBalances,
-  CitizenshipStatus,
   CpfLifeEstimate,
   OaToSaTransfer,
   ProjectionParams,
@@ -36,17 +31,6 @@ const CPF_LIFE_BASIC_RATIO = 0.9;
 const CPF_LIFE_DEFER_ANNUAL_INCREASE = 0.07;
 const CPF_LIFE_MAX_DEFER_YEARS = 5;
 const TAX_RELIEF_SELF = 8_000;
-
-function getAgeGroupsForCitizenship(citizenship: CitizenshipStatus) {
-  switch (citizenship) {
-    case "spr-year1":
-      return permanentResidentYear1Rates;
-    case "spr-year2":
-      return permanentResidentYear2Rates;
-    default:
-      return ageGroups;
-  }
-}
 
 // CPF counts balances for extra interest in this order: RA, OA (capped at
 // $20,000), SA, then MA. Extra interest on OA goes to SA below 55 and to RA
@@ -251,7 +235,6 @@ export function calculateCpfProjection(
   const currentYear = new Date().getFullYear();
   const currentAge = overrideStartAge ?? calculateAgeFromBirthDate(birthDate);
   const projectionYears = overrideEndAge - currentAge;
-  const applicableAgeGroups = getAgeGroupsForCitizenship(citizenship);
 
   let balances: AccountBalances = { oa: 0, sa: 0, ma: 0, ra: 0 };
   const yearlyBalances: YearlyBalance[] = [];
@@ -269,7 +252,11 @@ export function calculateCpfProjection(
   for (let i = 0; i <= projectionYears; i++) {
     const projectedAge = currentAge + i;
     const projectedYear = currentYear + i;
-    const ageGroup = findAgeGroup(projectedAge, applicableAgeGroups);
+    // Rate tables change by calendar year; the latest table carries forward.
+    const ageGroup = findAgeGroup(
+      projectedAge,
+      getAgeGroupsForDate(projectedYear, citizenship),
+    );
 
     const incomeCeiling = getCeilingForYear(projectedYear);
     const cappedIncome = Math.min(monthlyIncome, incomeCeiling);

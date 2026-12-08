@@ -65,8 +65,10 @@ vi.mock("@/constants/cpf-bhs", () => ({
   },
 }));
 
-vi.mock("@/data", () => ({
-  ageGroups: [
+vi.mock("@/data", async () => {
+  const { permanentResidentYear1Rates, permanentResidentYear2Rates } =
+    await import("@/data/permanent-resident-rates");
+  const ageGroups = [
     {
       description: "55 and below",
       minAge: 0,
@@ -101,8 +103,18 @@ vi.mock("@/data", () => ({
       contributionRate: { employee: 0.05, employer: 0.05 },
       distributionRate: { OA: 0.08, SA: 0.08, MA: 0.64 },
     },
-  ],
-}));
+  ];
+  // One table for every year; date-based selection is covered in
+  // cpf-rate-tables.test.ts against the real tables.
+  return {
+    ageGroups,
+    getAgeGroupsForDate: (_date: number, citizenship: string) => {
+      if (citizenship === "spr-year1") return permanentResidentYear1Rates;
+      if (citizenship === "spr-year2") return permanentResidentYear2Rates;
+      return ageGroups;
+    },
+  };
+});
 
 vi.mock("@/data/permanent-resident-rates", () => ({
   permanentResidentYear1Rates: [

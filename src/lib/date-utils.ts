@@ -27,3 +27,10 @@ export const isValidDateFormat = (date: string): boolean => {
 
   return month >= 1 && month <= 12 && year > 1900 && year <= currentYear;
 };
+
+/** Today's date in Singapore as YYYY-MM-DD, whatever the host's time zone. */
+export function getSingaporeDate(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Singapore",
+  }).format(now);
+}
