@@ -126,6 +126,8 @@ export const ageGroups2027: AgeGroup[] = ageGroups.map((group) => ({
 interface CpfRateTable {
   /** First day the table applies, as YYYY-MM-DD. */
   effectiveDate: string;
+  /** Human-readable effective date, for labelling published tables. */
+  label: string;
   ageGroups: Record<CitizenshipStatus, AgeGroup[]>;
 }
 
@@ -137,6 +139,7 @@ interface CpfRateTable {
 export const CPF_RATE_TABLES: CpfRateTable[] = [
   {
     effectiveDate: "2026-01-01",
+    label: "1 January 2026",
     ageGroups: {
       citizen: ageGroups,
       "spr-year1": permanentResidentYear1Rates,
@@ -146,6 +149,7 @@ export const CPF_RATE_TABLES: CpfRateTable[] = [
   },
   {
     effectiveDate: "2027-01-01",
+    label: "1 January 2027",
     ageGroups: {
       citizen: ageGroups2027,
       "spr-year1": permanentResidentYear1Rates2027,
@@ -168,4 +172,13 @@ export function getAgeGroupsForDate(
     CPF_RATE_TABLES[0];
 
   return table.ageGroups[citizenship];
+}
+
+/**
+ * The instant the next rate table takes effect after `date` (YYYY-MM-DD,
+ * Singapore), at Singapore midnight, or undefined when no newer table is known.
+ */
+export function getNextRateChange(date: string): Date | undefined {
+  const next = CPF_RATE_TABLES.find((entry) => entry.effectiveDate > date);
+  return next ? new Date(`${next.effectiveDate}T00:00:00+08:00`) : undefined;
 }

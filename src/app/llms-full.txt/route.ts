@@ -21,30 +21,57 @@ import {
   CPF_OA_EXTRA_INTEREST_CAP,
 } from "@/constants/cpf-interest-tiers";
 import { CPF_RETIREMENT_SUMS } from "@/constants/cpf-retirement-sums";
-import { ageGroups } from "@/data";
+import { CPF_RATE_TABLES } from "@/data";
 import {
   permanentResidentYear1Rates,
   permanentResidentYear2Rates,
 } from "@/data/permanent-resident-rates";
 import { formatNumber, formatPercentage } from "@/lib/format";
 
-const contributionRatesSection = ageGroups
-  .map((g) => {
-    const emp = g.contributionRate.employee;
-    const empR = g.contributionRate.employer;
-    const total = emp + empR;
-    return `| ${g.description} | ${formatPercentage(emp, { decimalPlaces: 1 })} | ${formatPercentage(empR, { decimalPlaces: 1 })} | ${formatPercentage(total, { decimalPlaces: 1 })} |`;
-  })
-  .join("\n");
+// One labelled section per effective date, so the document needs no clock.
+const rateTableSections = CPF_RATE_TABLES.map(
+  ({ label, ageGroups: { citizen: ageGroups } }) => {
+    const contributionRows = ageGroups
+      .map((g) => {
+        const emp = g.contributionRate.employee;
+        const empR = g.contributionRate.employer;
+        const total = emp + empR;
+        return `| ${g.description} | ${formatPercentage(emp, { decimalPlaces: 1 })} | ${formatPercentage(empR, { decimalPlaces: 1 })} | ${formatPercentage(total, { decimalPlaces: 1 })} |`;
+      })
+      .join("\n");
 
-const distributionRatesSection = ageGroups
-  .map((g) => {
-    const oa = g.distributionRate.OA;
-    const sa = g.distributionRate.SA;
-    const ma = g.distributionRate.MA;
-    return `| ${g.description} | ${formatPercentage(oa, { decimalPlaces: 1 })} | ${formatPercentage(sa, { decimalPlaces: 1 })} | ${formatPercentage(ma, { decimalPlaces: 1 })} |`;
-  })
-  .join("\n");
+    const distributionRows = ageGroups
+      .map((g) => {
+        const oa = g.distributionRate.OA;
+        const sa = g.distributionRate.SA;
+        const ma = g.distributionRate.MA;
+        return `| ${g.description} | ${formatPercentage(oa, { decimalPlaces: 1 })} | ${formatPercentage(sa, { decimalPlaces: 1 })} | ${formatPercentage(ma, { decimalPlaces: 1 })} |`;
+      })
+      .join("\n");
+
+    return { label, contributionRows, distributionRows };
+  },
+);
+
+const contributionRatesSection = rateTableSections
+  .map(
+    ({ label, contributionRows }) => `### From ${label}
+
+| Age Group | Employee | Employer | Total |
+|-----------|----------|----------|-------|
+${contributionRows}`,
+  )
+  .join("\n\n");
+
+const distributionRatesSection = rateTableSections
+  .map(
+    ({ label, distributionRows }) => `### From ${label}
+
+| Age Group | OA | SA | MA |
+|-----------|----|----|----|
+${distributionRows}`,
+  )
+  .join("\n\n");
 
 const ceilingEntries = Object.entries(CPF_INCOME_CEILING)
   .map(([date, ceiling]) => `| ${date} | S$${formatNumber(ceiling)} |`)
@@ -87,8 +114,8 @@ CPF (Central Provident Fund) is Singapore's mandatory savings scheme for Citizen
 
 ## CPF Contribution Rates by Age Group
 
-| Age Group | Employee | Employer | Total |
-|-----------|----------|----------|-------|
+Each table is labelled with the date it takes effect. Use the latest table dated on or before the month the wages are for.
+
 ${contributionRatesSection}
 
 - Employees aged 55 and below: ${formatPercentage(DEFAULT_EMPLOYEE_CONTRIBUTION_RATE, { decimalPlaces: 1 })} employee + ${formatPercentage(DEFAULT_EMPLOYER_CONTRIBUTION_RATE, { decimalPlaces: 1 })} employer = ${formatPercentage(DEFAULT_EMPLOYEE_CONTRIBUTION_RATE + DEFAULT_EMPLOYER_CONTRIBUTION_RATE, { decimalPlaces: 1 })} total
@@ -97,8 +124,6 @@ ${contributionRatesSection}
 
 ## CPF Distribution Rates by Age Group
 
-| Age Group | OA | SA | MA |
-|-----------|----|----|----|
 ${distributionRatesSection}
 
 - Younger workers have more allocated to OA (housing, education, investment)
@@ -148,6 +173,8 @@ ${retirementSumsSection}
 ${bhsSection}
 
 ## PR Graduated CPF Rates
+
+Graduated contribution rates are unchanged on 1 January 2027 (and since 1 January 2016). Allocation follows the age-based distribution rates above.
 
 ### 1st Year PR
 

@@ -11,7 +11,7 @@ import {
   CPF_OA_EXTRA_INTEREST_CAP,
 } from "@/constants/cpf-interest-tiers";
 import { CPF_RETIREMENT_SUMS } from "@/constants/cpf-retirement-sums";
-import { ageGroups } from "@/data";
+import { CPF_RATE_TABLES } from "@/data";
 import {
   permanentResidentYear1Rates,
   permanentResidentYear2Rates,
@@ -52,37 +52,47 @@ export function getCpfCheatSheetData(): CheatSheetData {
       { label: "Latest payout start", value: "70" },
     ],
     sections: [
-      {
-        title: "CPF Contribution Rates by Age",
-        description:
-          "Employee and employer contribution rates for Singapore Citizens and PRs on full rates.",
-        columns: ["Age Group", "Employee", "Employer", "Total"],
-        rows: ageGroups.map((group) => [
-          group.description,
-          formatPercentage(group.contributionRate.employee, {
-            decimalPlaces: 1,
-          }),
-          formatPercentage(group.contributionRate.employer, {
-            decimalPlaces: 1,
-          }),
-          formatPercentage(
-            group.contributionRate.employee + group.contributionRate.employer,
-            { decimalPlaces: 1 },
-          ),
-        ]),
-      },
-      {
-        title: "OA / SA / MA Distribution",
-        description:
-          "How the total CPF contribution is distributed across your main accounts by age group.",
-        columns: ["Age Group", "OA", "SA", "MA"],
-        rows: ageGroups.map((group) => [
-          group.description,
-          formatPercentage(group.distributionRate.OA, { decimalPlaces: 1 }),
-          formatPercentage(group.distributionRate.SA, { decimalPlaces: 1 }),
-          formatPercentage(group.distributionRate.MA, { decimalPlaces: 1 }),
-        ]),
-      },
+      // One labelled pair per effective date, so the sheet needs no clock.
+      ...CPF_RATE_TABLES.flatMap(
+        ({ label, ageGroups: { citizen: ageGroups } }) => [
+          {
+            title: `CPF Contribution Rates by Age from ${label}`,
+            description: `Employee and employer contribution rates for Singapore Citizens and PRs on full rates, effective ${label}.`,
+            columns: ["Age Group", "Employee", "Employer", "Total"],
+            rows: ageGroups.map((group) => [
+              group.description,
+              formatPercentage(group.contributionRate.employee, {
+                decimalPlaces: 1,
+              }),
+              formatPercentage(group.contributionRate.employer, {
+                decimalPlaces: 1,
+              }),
+              formatPercentage(
+                group.contributionRate.employee +
+                  group.contributionRate.employer,
+                { decimalPlaces: 1 },
+              ),
+            ]),
+          },
+          {
+            title: `OA / SA / MA Distribution from ${label}`,
+            description: `How the total CPF contribution is distributed across your main accounts by age group, effective ${label}. From 55 the SA share goes to the RA.`,
+            columns: ["Age Group", "OA", "SA", "MA"],
+            rows: ageGroups.map((group) => [
+              group.description,
+              formatPercentage(group.distributionRate.OA, {
+                decimalPlaces: 1,
+              }),
+              formatPercentage(group.distributionRate.SA, {
+                decimalPlaces: 1,
+              }),
+              formatPercentage(group.distributionRate.MA, {
+                decimalPlaces: 1,
+              }),
+            ]),
+          },
+        ],
+      ),
       {
         title: "Income Ceiling Timeline",
         description:
@@ -102,7 +112,7 @@ export function getCpfCheatSheetData(): CheatSheetData {
       {
         title: "PR Graduated Rates: Year 1",
         description:
-          "The first year after becoming a Singapore Permanent Resident uses lower graduated CPF rates.",
+          "The first year after becoming a Singapore Permanent Resident uses lower graduated CPF rates, unchanged on 1 January 2027.",
         columns: ["Age Group", "Employee", "Employer"],
         rows: permanentResidentYear1Rates.map((group) => [
           group.description,
@@ -117,7 +127,7 @@ export function getCpfCheatSheetData(): CheatSheetData {
       {
         title: "PR Graduated Rates: Year 2",
         description:
-          "The second year increases the rates again before full rates apply from Year 3 onwards.",
+          "The second year increases the rates again before full rates apply from Year 3 onwards. Unchanged on 1 January 2027.",
         columns: ["Age Group", "Employee", "Employer"],
         rows: permanentResidentYear2Rates.map((group) => [
           group.description,

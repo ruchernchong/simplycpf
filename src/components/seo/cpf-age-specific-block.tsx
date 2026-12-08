@@ -5,16 +5,30 @@ import { formatPercentage } from "@/lib/format";
 import type { AgeGroup } from "@/types";
 
 interface CpfAgeSpecificBlockProps {
+  /** The band in the 1 January 2026 table. */
   ageGroup: AgeGroup;
+  /** The same band in the 1 January 2027 table, shown when it differs. */
+  ageGroup2027?: AgeGroup;
 }
 
-async function CpfAgeSpecificBlock({ ageGroup }: CpfAgeSpecificBlockProps) {
+async function CpfAgeSpecificBlock({
+  ageGroup,
+  ageGroup2027,
+}: CpfAgeSpecificBlockProps) {
   "use cache";
   cacheLife("max");
 
   const employeeRate = ageGroup.contributionRate.employee;
   const employerRate = ageGroup.contributionRate.employer;
   const totalRate = employeeRate + employerRate;
+  const change2027 =
+    ageGroup2027 &&
+    (JSON.stringify(ageGroup2027.contributionRate) !==
+      JSON.stringify(ageGroup.contributionRate) ||
+      JSON.stringify(ageGroup2027.distributionRate) !==
+        JSON.stringify(ageGroup.distributionRate))
+      ? ageGroup2027
+      : undefined;
 
   // Extract a representative age from the age group for the projection link
   const representativeAge = ageGroup.minAge + 5;
@@ -54,7 +68,7 @@ async function CpfAgeSpecificBlock({ ageGroup }: CpfAgeSpecificBlockProps) {
           </Card.Title>
           <Card.Description>
             Contribution and distribution rates for employees{" "}
-            {ageGroup.description.toLowerCase()}
+            {ageGroup.description.toLowerCase()}, effective 1 January 2026
           </Card.Description>
         </Card.Header>
         <Card.Content className="flex flex-col gap-6">
@@ -113,6 +127,33 @@ async function CpfAgeSpecificBlock({ ageGroup }: CpfAgeSpecificBlockProps) {
               ))}
             </div>
           </div>
+
+          {change2027 && (
+            <p className="text-muted text-sm">
+              From 1 January 2027:{" "}
+              {formatPercentage(change2027.contributionRate.employee, {
+                decimalPlaces: 1,
+              })}{" "}
+              employee +{" "}
+              {formatPercentage(change2027.contributionRate.employer, {
+                decimalPlaces: 1,
+              })}{" "}
+              employer, allocated OA{" "}
+              {formatPercentage(change2027.distributionRate.OA, {
+                decimalPlaces: 1,
+              })}{" "}
+              / RA{" "}
+              {formatPercentage(change2027.distributionRate.SA, {
+                decimalPlaces: 1,
+              })}{" "}
+              / MA{" "}
+              {formatPercentage(change2027.distributionRate.MA, {
+                decimalPlaces: 1,
+              })}
+              . The increase goes to the RA up to the Full Retirement Sum, then
+              to the OA.
+            </p>
+          )}
 
           <Surface
             className="flex flex-col items-start justify-between gap-4 rounded-lg p-4 sm:flex-row sm:items-center"

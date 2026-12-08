@@ -5,7 +5,7 @@ describe("convertBirthDateToAge", () => {
   beforeEach(() => {
     // Mock the Date constructor to return a fixed date
     vi.useFakeTimers();
-    vi.setSystemTime(new Date(2025, 0, 1)); // January 1, 2025
+    vi.setSystemTime(new Date("2025-01-01T04:00:00Z")); // 1 January 2025 in Singapore
   });
 
   afterEach(() => {
@@ -30,6 +30,13 @@ describe("convertBirthDateToAge", () => {
   it("should calculate age correctly for birth month after current month", () => {
     // Edge case - birth month hasn't occurred yet this year
     expect(convertBirthDateToAge("12/2024")).toBe(0); // December 2024 = 0 years ago
+  });
+
+  it("uses the Singapore date across UTC midnight", () => {
+    vi.setSystemTime(new Date("2026-12-31T16:00:00Z")); // 1 Jan 2027 SGT
+    expect(convertBirthDateToAge("01/1970")).toBe(57);
+    vi.setSystemTime(new Date("2026-12-31T15:59:59Z")); // 31 Dec 2026 SGT
+    expect(convertBirthDateToAge("01/1970")).toBe(56);
   });
 
   it.each(["", "13/2000", "00/2000", "ab/cdef"])(

@@ -24,26 +24,45 @@ import {
   CPF_OA_EXTRA_INTEREST_CAP,
 } from "@/constants/cpf-interest-tiers";
 import { CPF_RETIREMENT_SUMS } from "@/constants/cpf-retirement-sums";
-import { ageGroups } from "@/data";
+import { CPF_RATE_TABLES } from "@/data";
 import {
   permanentResidentYear1Rates,
   permanentResidentYear2Rates,
 } from "@/data/permanent-resident-rates";
 import { formatNumber, formatPercentage } from "@/lib/format";
 
-const contributionRows = ageGroups
-  .map((g) => {
-    const emp = g.contributionRate.employee;
-    const empR = g.contributionRate.employer;
-    return `| ${g.description} | ${formatPercentage(emp, { decimalPlaces: 1 })} | ${formatPercentage(empR, { decimalPlaces: 1 })} | ${formatPercentage(emp + empR, { decimalPlaces: 1 })} |`;
-  })
-  .join("\n");
+// One labelled section per effective date, so the document needs no clock.
+const rateTableSections = CPF_RATE_TABLES.map(
+  ({ label, ageGroups: { citizen: ageGroups } }) => {
+    const contributionRows = ageGroups
+      .map((g) => {
+        const emp = g.contributionRate.employee;
+        const empR = g.contributionRate.employer;
+        return `| ${g.description} | ${formatPercentage(emp, { decimalPlaces: 1 })} | ${formatPercentage(empR, { decimalPlaces: 1 })} | ${formatPercentage(emp + empR, { decimalPlaces: 1 })} |`;
+      })
+      .join("\n");
 
-const distributionRows = ageGroups
-  .map((g) => {
-    return `| ${g.description} | ${formatPercentage(g.distributionRate.OA, { decimalPlaces: 1 })} | ${formatPercentage(g.distributionRate.SA, { decimalPlaces: 1 })} | ${formatPercentage(g.distributionRate.MA, { decimalPlaces: 1 })} |`;
-  })
-  .join("\n");
+    const distributionRows = ageGroups
+      .map((g) => {
+        return `| ${g.description} | ${formatPercentage(g.distributionRate.OA, { decimalPlaces: 1 })} | ${formatPercentage(g.distributionRate.SA, { decimalPlaces: 1 })} | ${formatPercentage(g.distributionRate.MA, { decimalPlaces: 1 })} |`;
+      })
+      .join("\n");
+
+    return `## Contribution Rates by Age Group (from ${label})
+
+| Age Group | Employee Rate | Employer Rate | Total Rate |
+|-----------|--------------|--------------|-----------|
+${contributionRows}
+
+## Distribution Rates by Age Group (from ${label})
+
+For ages above 55, the SA column is the Retirement Account share: it goes to the RA up to the Full Retirement Sum, then to the OA.
+
+| Age Group | OA Rate | SA Rate | MA Rate |
+|-----------|---------|---------|---------|
+${distributionRows}`;
+  },
+).join("\n\n");
 
 const ceilingRows = Object.entries(CPF_INCOME_CEILING)
   .map(([date, ceiling]) => `| ${date} | S$${formatNumber(ceiling)} |`)
@@ -92,17 +111,7 @@ The CPF income ceiling is the maximum amount of monthly salary subject to CPF co
 
 ---
 
-## Contribution Rates by Age Group
-
-| Age Group | Employee Rate | Employer Rate | Total Rate |
-|-----------|--------------|--------------|-----------|
-${contributionRows}
-
-## Distribution Rates by Age Group
-
-| Age Group | OA Rate | SA Rate | MA Rate |
-|-----------|---------|---------|---------|
-${distributionRows}
+${rateTableSections}
 
 ## Income Ceiling Timeline
 
@@ -136,6 +145,8 @@ ${quarterlyRows}
 - OA portion eligible for the extra interest is capped at the first S$${formatNumber(CPF_OA_EXTRA_INTEREST_CAP)}
 
 ## PR Graduated Rates
+
+Graduated contribution rates are unchanged on 1 January 2027 (and since 1 January 2016). Allocation follows the age-based distribution rates above.
 
 ### 1st Year PR Rates
 

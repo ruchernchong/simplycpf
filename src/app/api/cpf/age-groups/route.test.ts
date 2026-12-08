@@ -1,4 +1,11 @@
+import { vi } from "vitest";
 import { GET } from "./route";
+
+// `connection()` needs a request scope, which unit tests do not have.
+vi.mock("next/server", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/server")>()),
+  connection: vi.fn(async () => {}),
+}));
 
 describe("GET /api/cpf/age-groups", () => {
   it("should return all 8 age groups", async () => {

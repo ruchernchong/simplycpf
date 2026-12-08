@@ -10,6 +10,7 @@ import IncomeCeilingDefinitionBlock from "@/components/seo/income-ceiling-defini
 import { StructuredData } from "@/components/seo/structured-data";
 import { Eyebrow } from "@/components/shared/section-header";
 import { BASE_URL, WEBSITE_ID } from "@/config";
+import { ageGroups2027, CPF_RATE_TABLES } from "@/data";
 import faqCalculatorData from "@/data/faq-calculator.json";
 import { findAgeGroup } from "@/lib/find-age-group";
 
@@ -61,20 +62,33 @@ export async function generateMetadata({
   }
 
   const ageGroup = findAgeGroup(age);
-  const totalRate =
-    (ageGroup.contributionRate.employee + ageGroup.contributionRate.employer) *
-    100;
+  // Date-labelled rather than clock-based: e.g. "34% (35.5% from 1 January 2027)".
+  const totals = CPF_RATE_TABLES.map(({ label, ageGroups }) => {
+    const { employee, employer } = findAgeGroup(
+      age,
+      ageGroups.citizen,
+    ).contributionRate;
+    return { label, total: Math.round((employee + employer) * 1000) / 10 };
+  });
+  const totalRate = totals
+    .map(({ label, total }, index) => {
+      if (index === 0) return `${total}%`;
+      return total === totals[index - 1].total
+        ? ""
+        : ` (${total}% from ${label})`;
+    })
+    .join("");
 
   return {
     title: `CPF Calculator for ${ageGroup.description} | Singapore`,
-    description: `Calculate CPF contributions for employees ${ageGroup.description.toLowerCase()}. See ${totalRate}% total rate, OA/SA/MA distribution, and take-home pay impact.`,
+    description: `Calculate CPF contributions for employees ${ageGroup.description.toLowerCase()}. See ${totalRate} total rate, OA/SA/MA distribution, and take-home pay impact.`,
     keywords: `CPF calculator ${ageGroup.description.toLowerCase()}, CPF contribution rate ${age}, CPF ${age} years old, Singapore CPF calculator age ${age}`,
     alternates: {
       canonical: `/calculator?age=${age}`,
     },
     openGraph: {
       title: `CPF Calculator for ${ageGroup.description} | Singapore`,
-      description: `Calculate CPF contributions for employees ${ageGroup.description.toLowerCase()}. See ${totalRate}% total rate, OA/SA/MA distribution, and take-home pay impact.`,
+      description: `Calculate CPF contributions for employees ${ageGroup.description.toLowerCase()}. See ${totalRate} total rate, OA/SA/MA distribution, and take-home pay impact.`,
       url: `${BASE_URL}/calculator?age=${age}`,
       images: [
         {
@@ -88,7 +102,7 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title: `CPF Calculator for ${ageGroup.description} | Singapore`,
-      description: `Calculate CPF contributions for employees ${ageGroup.description.toLowerCase()}. See ${totalRate}% total rate, OA/SA/MA distribution, and take-home pay impact.`,
+      description: `Calculate CPF contributions for employees ${ageGroup.description.toLowerCase()}. See ${totalRate} total rate, OA/SA/MA distribution, and take-home pay impact.`,
       images: [`${BASE_URL}/opengraph-image`],
     },
   };
@@ -101,6 +115,7 @@ async function CalculatorAgeContent({
 }) {
   const { age } = await searchParamsCache.parse(searchParams);
   const ageGroup = age ? findAgeGroup(age) : null;
+  const ageGroup2027 = age ? findAgeGroup(age, ageGroups2027) : undefined;
 
   const schema: Graph = {
     "@context": "https://schema.org",
@@ -196,7 +211,9 @@ async function CalculatorAgeContent({
   return (
     <>
       <StructuredData data={schema} />
-      {ageGroup && <CpfAgeSpecificBlock ageGroup={ageGroup} />}
+      {ageGroup && (
+        <CpfAgeSpecificBlock ageGroup={ageGroup} ageGroup2027={ageGroup2027} />
+      )}
     </>
   );
 }

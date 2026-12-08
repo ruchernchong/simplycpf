@@ -92,7 +92,7 @@ Career-long projection logic lives in `src/lib/calculate-cpf-projection.ts`:
 ### Key Data Structures
 
 - **Age Groups** (`src/data/index.ts`): 8 age brackets with varying contribution rates (employee/employer) and distribution rates (OA/SA/MA percentages)
-- **Effective-dated rate tables** (`src/data/index.ts`): `CPF_RATE_TABLES` lists citizen and graduated PR tables by effective date (1 Jan 2026, 1 Jan 2027). `getAgeGroupsForDate(dateOrYear, citizenship)` picks the latest table on or before the date; the newest table carries forward. The projection selects a table per projected calendar year; the calculator store and `/api/cpf/calculate` use the contribution `date` or today's Singapore date (`getSingaporeDate` in `src/lib/date-utils.ts`). `ageGroups` remains the 2026 table for static reference pages
+- **Effective-dated rate tables** (`src/data/index.ts`): `CPF_RATE_TABLES` lists citizen and graduated PR tables by effective date (1 Jan 2026, 1 Jan 2027). `getAgeGroupsForDate(dateOrYear, citizenship)` picks the latest table on or before the date; the newest table carries forward. The projection selects a table per projected calendar year; the calculator store and `/api/cpf/calculate` use the contribution `date` or today's Singapore date (`getSingaporeDate` in `src/lib/date-utils.ts`). The projection's starting year and age both come from one Singapore date. `/api/cpf/age-groups` and `/api/cpf/age-group/find` render per request and use `rateTableCacheHeaders` (`src/lib/cache-headers.ts`), which expires responses at the next table's Singapore midnight. Prerendered references (cheat sheet, `/cpf-rates.md`, `/llms-full.txt`, calculator SEO copy) list every table with its effective date instead of reading the clock; add a new `CPF_RATE_TABLES` entry and deploy before its effective date. `ageGroups` remains the 2026 table
 - **Income Ceilings** (`src/constants/index.ts`): Ceiling values by year following the gradual increase from $6000 (pre-Sept 2023) to $8000 (Sept 2026)
 - **Projection Constants** (`src/constants/cpf-retirement-sums.ts`, `src/constants/cpf-bhs.ts`, `src/constants/cpf-interest-tiers.ts`, `src/data/permanent-resident-rates.ts`): Retirement sums, BHS values, extra interest tiers, and PR graduated rates
 - **Types** (`src/types/index.ts`): `AgeGroup`, `ContributionRate`, `DistributionRate`, `ComputedResult`, `ContributionResult`, `ProjectionParams`, `ProjectionResult`, `YearlyBalance`
@@ -257,10 +257,18 @@ Philosophy: **"Push Down, Not Pull Up"**. Elements push content below them rathe
 
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
